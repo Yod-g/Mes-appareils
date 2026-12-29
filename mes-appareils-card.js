@@ -1144,6 +1144,66 @@ const APPLIANCES = {
 </svg>`,
   },
 
+  pelletstove: {
+    label: 'Poêle à granulés', on: 'En chauffe', off: 'Éteint', threshold: 50, lcd: lcdTemp,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  solarpanels: {
+    label: 'Panneaux solaires', on: 'Production en cours', off: 'Pas de production', threshold: 20, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  inverter: {
+    label: 'Onduleur solaire', on: 'En production', off: 'Au repos', threshold: 20, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  watersoftener: {
+    label: 'Adoucisseur d'eau', on: 'Régénération', off: 'Au repos', threshold: 5, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  smokedetector: {
+    label: 'Détecteur de fumée', on: 'Alerte', off: 'Surveillance', threshold: 0, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  camera: {
+    label: 'Caméra extérieure', on: 'Enregistrement', off: 'En veille', threshold: 2, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  doorbell: {
+    label: 'Sonnette vidéo', on: 'Appel en cours', off: 'En veille', threshold: 2, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  smartlock: {
+    label: 'Serrure connectée', on: 'Déverrouillée', off: 'Verrouillée', threshold: 0, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  thermostat: {
+    label: 'Thermostat', on: 'Chauffe demandée', off: 'Au repos', threshold: 0, lcd: lcdTemp,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  weatherstation: {
+    label: 'Station météo', on: 'Mesures en cours', off: 'Au repos', threshold: 0, lcd: lcdTemp,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  airpurifier: {
+    label: 'Purificateur d'air', on: 'Purification', off: 'Arrêté', threshold: 5, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
+  spa: {
+    label: 'Spa / jacuzzi', on: 'En chauffe', off: 'Au repos', threshold: 200, lcd: lcdTemp,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
+  },
+
 };
 
 // Libellé du champ « entité » dans l'éditeur, selon l'appareil
@@ -1193,6 +1253,18 @@ const ENTITY_LABELS = {
   projector: 'Prise (switch.…) ou état',
   pressurewasher: 'Prise (switch.…)',
   watering: 'Vanne (switch.… ou valve.…)',
+  pelletstove: 'Entité principale',
+  solarpanels: 'Entité principale',
+  inverter: 'Entité principale',
+  watersoftener: 'Entité principale',
+  smokedetector: 'Entité principale',
+  camera: 'Entité principale',
+  doorbell: 'Entité principale',
+  smartlock: 'Entité principale',
+  thermostat: 'Entité principale',
+  weatherstation: 'Entité principale',
+  airpurifier: 'Entité principale',
+  spa: 'Entité principale',
 };
 for (const [k, l] of Object.entries(ENTITY_LABELS)) {
   if (APPLIANCES[k] && !APPLIANCES[k].entityLabel) APPLIANCES[k].entityLabel = l;
@@ -1382,11 +1454,11 @@ const realistic = (svg) => svg.replace(/<svg([^>]*)>/, '<svg$1 filter="url(#ma-s
 /* Illustrations photo-réalistes animées */
 const IMG_BASE = 'https://cdn.jsdelivr.net/gh/Yod-g/Mes-appareils@main/images/';
 const FX_FAMILY = {
-  steam:['oven','airfryer','coffee','radiator','towelrail','boiler','waterheater','hob','microwave','dryer'],
+  steam:['pelletstove','spa','oven','airfryer','coffee','radiator','towelrail','boiler','waterheater','hob','microwave','dryer'],
   bubbles:['aquarium','washer','dishwasher'],
   water:['watering','poolpump','pressurewasher','dehumidifier','freezer','fridge'],
-  air:['ac','vmc','fan','hood','heatpump'],
-  energy:['evcar','evcharger','solarbattery','toolcharger','smartplug','linky','linkytempo','generic'],
+  air:['airpurifier','ac','vmc','fan','hood','heatpump'],
+  energy:['solarpanels','inverter','watersoftener','smokedetector','camera','doorbell','smartlock','thermostat','weatherstation','evcar','evcharger','solarbattery','toolcharger','smartplug','linky','linkytempo','generic'],
   glow:['bulb','colorbulb','tv','projector','speaker','console','pc','homelab','djcontroller'],
   sweep:['printer','gate','garagedoor','shutter','vacuum','mower'],
 };
