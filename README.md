@@ -1,6 +1,6 @@
 # Mes Appareils — cartes Lovelace animées pour Home Assistant
 
-Des cartes **100 % maison**, dessinées en SVG et animées en CSS, pour suivre
+Des cartes **100 % maison**, en illustrations **photo-réalistes animées** (vapeur, bulles, flux d'air, énergie pulsante selon l'appareil), avec repli SVG dessiné à la main, pour suivre
 l'état, la consommation et la température de tes appareils dans Home Assistant.
 Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer.
 
@@ -85,6 +85,7 @@ ou `custom:mes-appareils-djcontroller-card`.
 | `hc` | Heures creuses / pleines (carte Linky Tempo) |
 | `threshold` | Seuil de puissance « en marche » en watts |
 | `hide_controls` | Masquer les commandes |
+| `style` | `photo` (défaut, photo-réaliste animé) ou `svg` (illustration dessinée) |
 
 ## Philosophie
 
