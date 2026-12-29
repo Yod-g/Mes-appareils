@@ -1473,9 +1473,9 @@ const FX_FAMILY = {
 const fxOf = (key) => Object.keys(FX_FAMILY).find((f) => FX_FAMILY[f].includes(key)) || 'glow';
 const photoArt = (key, def) => `
   <div class="photo fx-${fxOf(key)} photo-${key}">
-    <img class="photo-img" src="${IMG_BASE}${key}.webp" data-static="${IMG_BASE}${key}.webp" data-anim="${IMG_BASE}${key}-anim.webp" alt="${def.label}" loading="lazy"
+    <img class="photo-img" src="${IMG_BASE}${key}.webp?v=3" data-static="${IMG_BASE}${key}.webp?v=3" data-anim="${IMG_BASE}${key}-anim.webp?v=3" alt="${def.label}" loading="lazy"
       onerror="this.closest('.photo').style.display='none';this.closest('.art').querySelector('.svg-fallback').style.display='block'">
-    ${['garagedoor','gate','shutter'].includes(key) ? `<img class="photo-open" src="${IMG_BASE}${key}-open.webp" alt="" loading="lazy">` : ''}
+    ${['garagedoor','gate','shutter'].includes(key) ? `<img class="photo-open" src="${IMG_BASE}${key}-open.webp?v=3" alt="" loading="lazy">` : ''}
     <span class="fx-layer"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="lcd-badge" data-lcd-badge>--</span>
   </div>
