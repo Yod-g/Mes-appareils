@@ -1100,7 +1100,7 @@ const BASE_CSS = `
 ha-card{--ac-accent:var(--primary-color);overflow:hidden;cursor:pointer}
 .wrap{display:flex;align-items:center;gap:16px;padding:16px}
 .art{width:110px;flex:none}
-.art svg{width:100%;height:auto;display:block}
+.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .info{min-width:0;flex:1}
 .name{font-size:1.05rem;font-weight:500;color:var(--primary-text-color)}
 .status{font-size:.9rem;margin-top:2px;color:var(--secondary-text-color)}
@@ -1129,13 +1129,13 @@ input[type=color]{width:40px;height:32px;border:none;background:none;padding:0;c
 .sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--divider-color);cursor:pointer;padding:0}
 
 /* Palette des illustrations */
-.body{fill:#f2f4f7;stroke:#aab3bf;stroke-width:1.2}
-.panel{fill:#dde2e9}
+.body{fill:url(#ma-body);stroke:#9aa5b3;stroke-width:1.2}
+.panel{fill:url(#ma-panel)}
 .ring{fill:#c9d0da;stroke:#aab3bf;stroke-width:1.2}
 .screen{fill:#1b2733}
-.dark{fill:#3b4350}
-.mid{fill:#8a94a3}
-.glass{fill:#cfe9f8;stroke:#aab3bf;stroke-width:1}
+.dark{fill:url(#ma-dark)}
+.mid{fill:url(#ma-metal)}
+.glass{fill:url(#ma-glass);stroke:#9aa5b3;stroke-width:1}
 .dglass{fill:#26313d}
 .lcd{fill:#7fe3ff;font-family:monospace;font-weight:700;text-anchor:middle}
 .heat{fill:#cfd5dd;transition:fill .4s}
@@ -1195,6 +1195,33 @@ svg.fixed .rbs{stroke:var(--bulb)}
 .on .anim{animation-play-state:running!important}
 @media (prefers-reduced-motion:reduce){.anim{animation:none!important}}
 `;
+
+
+/* Dégradés et ombres partagés, pour un rendu plus réaliste */
+const SVG_DEFS = `<defs>
+  <linearGradient id="ma-body" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef1f5"/><stop offset="1" stop-color="#cfd6df"/>
+  </linearGradient>
+  <linearGradient id="ma-panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#c3ccd7"/>
+  </linearGradient>
+  <linearGradient id="ma-dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4b5563"/><stop offset=".5" stop-color="#333c47"/><stop offset="1" stop-color="#1f2630"/>
+  </linearGradient>
+  <linearGradient id="ma-glass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e8f6ff"/><stop offset=".5" stop-color="#bfe3f7"/><stop offset="1" stop-color="#8fc7e8"/>
+  </linearGradient>
+  <linearGradient id="ma-metal" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c9d2dd"/><stop offset=".5" stop-color="#8a94a3"/><stop offset="1" stop-color="#6b7685"/>
+  </linearGradient>
+  <radialGradient id="ma-glow" cx=".5" cy=".45" r=".65">
+    <stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffd166"/>
+  </radialGradient>
+  <filter id="ma-shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".35"/>
+  </filter>
+</defs>`;
+const realistic = (svg) => svg.replace(/<svg([^>]*)>/, '<svg$1 filter="url(#ma-shadow)">' + SVG_DEFS);
 
 /* ------------------------------------------------------------------ */
 /*  La carte                                                           */
@@ -1297,7 +1324,7 @@ class MesAppareilsCard extends HTMLElement {
       <style>${BASE_CSS}${def.css || ''}</style>
       <ha-card>
         <div class="wrap">
-          <div class="art">${def.svg}</div>
+          <div class="art">${realistic(def.svg)}</div>
           <div class="info">
             <div class="name"></div>
             <div class="status"></div>
