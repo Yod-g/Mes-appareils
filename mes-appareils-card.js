@@ -75,13 +75,15 @@ const APPLIANCES = {
     label: 'Appareil générique', on: 'En marche', off: 'À l’arrêt', threshold: 5, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="14" y="14" width="72" height="72" rx="14"/>
-  <rect class="screen" x="26" y="22" width="48" height="16" rx="3"/>
-  <text class="lcd" x="50" y="34" font-size="10" data-lcd>--</text>
-  <circle class="ring genring" cx="50" cy="62" r="16"/>
-  <path class="gpower" d="M57.78 55.45a11 11 0 1 1-15.56 0M50 51v11"/>
-  <g class="fx"><circle ${AN('ripple', 50, 62)} cx="50" cy="62" r="18" fill="none" stroke="#4cd964" stroke-width="1.6"/></g>
-  <circle class="led" cx="74" cy="76" r="2.2"/>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect class="dark" x="17" y="15" width="66" height="74" rx="13"/>
+<rect class="body" x="14" y="11" width="66" height="74" rx="13"/><path d="M20 80 L35.3 14 h9.520000000000001 L29.520000000000003 80z" fill="#fff" opacity=".13"/>
+<rect class="panel" x="20" y="17" width="54" height="20" rx="5"/><rect class="screen2" x="28" y="21" width="44" height="12" rx="2"/><text class="lcd" x="50.0" y="30.4" font-size="8" data-lcd>--</text>
+<circle cx="50" cy="61" r="17" fill="url(#ma-panel)" stroke="#8a94a3" stroke-width="1.5"/>
+<circle class="ring genring" cx="50" cy="61" r="13.5"/>
+<path class="gpower" d="M57.8 54.4a11 11 0 1 1-15.6 0M50 50v11"/>
+<g class="fx"><circle ${AN('ripple',50,61)} cx="50" cy="61" r="18" fill="none" stroke="#4cd964" stroke-width="1.6"/></g>
+<circle cx="35" cy="82" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="34.3" cy="81.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="43" cy="82" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="42.3" cy="81.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="51" cy="82" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="50.3" cy="81.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle class="led" cx="70" cy="82" r="2.1"/><circle cx="69.4" cy="81.4" r=".7" fill="#fff" opacity=".85"/><g class="screw"><circle cx="20" cy="17" r="1.7"/><path d="M19 17h2M20 16v2"/></g><g class="screw"><circle cx="74" cy="17" r="1.7"/><path d="M73 17h2M74 16v2"/></g><g class="screw"><circle cx="20" cy="79" r="1.7"/><path d="M19 79h2M20 78v2"/></g><g class="screw"><circle cx="74" cy="79" r="1.7"/><path d="M73 79h2M74 78v2"/></g>
 </svg>`,
     css: `.genring{fill:#e9edf2}
 .gpower{fill:none;stroke:#8a94a3;stroke-width:3;stroke-linecap:round;transition:stroke .4s}
@@ -92,15 +94,18 @@ const APPLIANCES = {
     label: 'Prise connectée', on: 'Alimente un appareil', off: 'Au repos', threshold: 2, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="18" y="10" width="64" height="80" rx="16"/>
-  <circle class="ring plugring" cx="50" cy="40" r="24"/>
-  <circle cx="50" cy="40" r="19" fill="#e9edf2" stroke="#c9d0da"/>
-  <circle class="dark" cx="42" cy="40" r="3.2"/><circle class="dark" cx="58" cy="40" r="3.2"/>
-  <rect class="mid" x="48.5" y="25" width="3" height="7" rx="1.5"/>
-  <g class="fx"><circle ${AN('ripple', 50, 40)} cx="50" cy="40" r="24" fill="none" stroke="#4cd964" stroke-width="1.6"/></g>
-  <rect class="screen" x="30" y="70" width="40" height="13" rx="3"/>
-  <text class="lcd" x="50" y="79.6" font-size="8" data-lcd>--</text>
-  <circle class="led" cx="72" cy="20" r="2.4"/><circle class="mid" cx="28" cy="20" r="3"/>
+<ellipse class="floor" cx="50" cy="94" rx="30" ry="4.5"/>
+<path d="M66 78q16 4 14 14" fill="none" stroke="#26313d" stroke-width="4" stroke-linecap="round"/>
+<rect class="dark" x="21" y="12" width="58" height="78" rx="17"/>
+<rect class="body" x="18" y="8" width="58" height="78" rx="17"/><path d="M24 81 L37.5 11 h8.4 L32.4 81z" fill="#fff" opacity=".13"/>
+<circle cx="47" cy="39" r="24" fill="url(#ma-panel)" stroke="#8a94a3" stroke-width="1.5"/>
+<circle class="ring plugring" cx="47" cy="39" r="19.5"/>
+<circle cx="47" cy="39" r="16" fill="#f7f9fb" stroke="#c9d0da"/>
+<circle class="dark" cx="40" cy="39" r="3.1"/><circle class="dark" cx="54" cy="39" r="3.1"/>
+<rect class="mid" x="45.6" y="24" width="2.8" height="7" rx="1.4"/>
+<path d="M34 52q13 6 26 0" fill="none" stroke="#c9d0da" stroke-width="1.4"/>
+<g class="fx"><circle ${AN('ripple',47,39)} cx="47" cy="39" r="24" fill="none" stroke="#4cd964" stroke-width="1.6"/></g>
+<rect class="screen2" x="27" y="68" width="40" height="13" rx="2"/><text class="lcd" x="47.0" y="78.4" font-size="8" data-lcd>--</text><circle class="led" cx="68" cy="18" r="2.1"/><circle cx="67.4" cy="17.4" r=".7" fill="#fff" opacity=".85"/><circle cx="27" cy="18" r="3" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="26.3" cy="17.2" r="1.0499999999999998" fill="#fff" opacity=".8"/><g class="screw"><circle cx="24" cy="80" r="1.7"/><path d="M23 80h2M24 79v2"/></g>
 </svg>`,
     css: `.plugring{fill:#dfe4ea;transition:stroke .4s}.on .plugring{stroke:#4cd964;stroke-width:2.4}`,
   },
@@ -120,17 +125,17 @@ const APPLIANCES = {
     },
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <g class="fx">
-    <circle class="glow" cx="50" cy="38" r="40"/>
-    <path ${AN('pulse rays')} d="M50 2v6M14 16l4 4M86 16l-4 4M4 40h6M96 40h-6"/>
-  </g>
-  <rect class="bulbglass" x="40" y="56" width="20" height="12"/>
-  <circle class="bulbglass" cx="50" cy="38" r="24"/>
-  <path class="fil" d="M44 66V52l3-6 3 6 3-6 3 6v14"/>
-  <rect class="dark" x="39" y="68" width="22" height="20" rx="3"/>
-  <path d="M39 73h22M39 78h22" stroke="#8a94a3" stroke-width="1.5"/>
-  <text class="lcd" x="50" y="86" font-size="5.5" data-lcd>--</text>
-  <path class="mid" d="M44 88h12l-2 6h-8z"/>
+
+<g class="fx"><circle class="glow" cx="50" cy="37" r="41" fill="#ffd98a"/>
+<path ${AN('pulse rays')} d="M50 1v7M13 14l5 5M87 14l-5 5M3 39h7M97 39h-7M18 68l5-4M82 68l-5-4"/></g>
+<path class="bulbglass" d="M50 12a25 25 0 0 1 14 45c-3 3-4 6-4 10H40c0-4-1-7-4-10A25 25 0 0 1 50 12z"/>
+<ellipse cx="40" cy="27" rx="7" ry="12" fill="#fff" opacity=".45" transform="rotate(-18 40 27)"/>
+<path class="fil" d="M43 66V50l3.5-7 3.5 7 3.5-7L57 50v16"/>
+<path d="M43 66h14" stroke="#8a94a3" stroke-width="1.4"/>
+<rect x="39" y="67" width="22" height="21" rx="3" fill="url(#ma-metal)" stroke="#6b7685"/>
+<path d="M39 72h22M39 77h22M39 82h22" stroke="#7d8794" stroke-width="1.6"/>
+<text class="lcd" x="50" y="87" font-size="5" data-lcd>--</text>
+<path class="mid" d="M44 88h12l-2.5 6h-7z"/>
 </svg>`,
     css: `.bulbglass{fill:#e8ecf1;stroke:#aab3bf;stroke-width:1.2;transition:fill .4s}
 .on .bulbglass{fill:var(--bulb,#ffe28a)}
@@ -156,19 +161,17 @@ const APPLIANCES = {
     },
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <g class="fx">
-    <circle ${AN('rbf glow')} cx="50" cy="38" r="40"/>
-    <g ${AN('rbs')}><path ${AN('pulse crays')} d="M50 2v6M14 16l4 4M86 16l-4 4M4 40h6M96 40h-6"/></g>
-  </g>
-  <rect ${AN('rbf bulbglass')} x="40" y="56" width="20" height="12"/>
-  <circle ${AN('rbf bulbglass')} cx="50" cy="38" r="24"/>
-  <path class="fil" d="M44 66V52l3-6 3 6 3-6 3 6v14"/>
-  <rect class="dark" x="39" y="68" width="22" height="20" rx="3"/>
-  <path d="M39 72h22" stroke="#ff4d4d" stroke-width="1.6"/>
-  <path d="M39 77h22" stroke="#5ee07a" stroke-width="1.6"/>
-  <path d="M39 82h22" stroke="#4dc3ff" stroke-width="1.6"/>
-  <text class="lcd" x="50" y="87.4" font-size="5" data-lcd>--</text>
-  <path class="mid" d="M44 88h12l-2 6h-8z"/>
+
+<g class="fx"><circle ${AN('rbf glow')} cx="50" cy="37" r="41" fill="#ffd98a"/>
+<path ${AN('pulse rays')} d="M50 1v7M13 14l5 5M87 14l-5 5M3 39h7M97 39h-7M18 68l5-4M82 68l-5-4"/></g>
+<path ${AN('rbf bulbglass')} d="M50 12a25 25 0 0 1 14 45c-3 3-4 6-4 10H40c0-4-1-7-4-10A25 25 0 0 1 50 12z"/>
+<ellipse cx="40" cy="27" rx="7" ry="12" fill="#fff" opacity=".45" transform="rotate(-18 40 27)"/>
+<path class="fil" d="M43 66V50l3.5-7 3.5 7 3.5-7L57 50v16"/>
+<path d="M43 66h14" stroke="#8a94a3" stroke-width="1.4"/>
+<rect x="39" y="67" width="22" height="21" rx="3" fill="url(#ma-metal)" stroke="#6b7685"/>
+<path d="M39 71h22" stroke="#ff4d4d" stroke-width="1.7"/><path d="M39 76h22" stroke="#5ee07a" stroke-width="1.7"/><path d="M39 81h22" stroke="#4dc3ff" stroke-width="1.7"/>
+<text class="lcd" x="50" y="87" font-size="5" data-lcd>--</text>
+<path class="mid" d="M44 88h12l-2.5 6h-7z"/>
 </svg>`,
     css: `.bulbglass{fill:#e8ecf1;stroke:#aab3bf;stroke-width:1.2;transition:fill .4s}
 .on .bulbglass{fill:var(--bulb,#ffe28a)}
@@ -197,25 +200,25 @@ const APPLIANCES = {
     },
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <pattern id="slat" width="10" height="7" patternUnits="userSpaceOnUse">
-      <rect width="10" height="7" fill="#d9dee6"/><rect y="5.2" width="10" height="1.8" fill="#aab3bf"/>
-    </pattern>
-    <clipPath id="shc"><rect x="18" y="22" width="64" height="62"/></clipPath>
-  </defs>
-  <rect x="18" y="22" width="64" height="62" fill="#bfe3f7"/>
-  <circle cx="66" cy="38" r="7" fill="#ffd54a"/>
-  <path d="M18 84V68q16-10 32 0t32-4V84z" fill="#7fc067"/>
-  <g clip-path="url(#shc)">
-    <g class="slats">
-      <rect x="18" y="22" width="64" height="58" fill="url(#slat)"/>
-      <rect class="mid" x="18" y="80" width="64" height="4"/>
-    </g>
-  </g>
-  <rect x="18" y="22" width="64" height="62" fill="none" stroke="#8a94a3" stroke-width="2"/>
-  <rect class="body" x="10" y="8" width="80" height="16" rx="3"/>
-  <circle class="led" cx="80" cy="16" r="2.2"/>
-  <rect class="mid" x="12" y="84" width="76" height="5" rx="2"/>
+
+<defs><pattern id="slat" width="10" height="7" patternUnits="userSpaceOnUse">
+<rect width="10" height="7" fill="url(#ma-panel)"/><rect y="4.6" width="10" height="1.1" fill="#fff" opacity=".65"/><rect y="5.7" width="10" height="1.3" fill="#8a94a3"/></pattern>
+<clipPath id="shc"><rect x="19" y="24" width="62" height="60"/></clipPath></defs>
+<ellipse class="floor" cx="50" cy="94" rx="40" ry="4.5"/>
+<rect x="16" y="21" width="68" height="66" fill="url(#ma-glass)"/>
+<circle cx="67" cy="37" r="7" fill="url(#ma-glow)"/>
+<path d="M16 87V69q17-11 34 0t34-5v23z" fill="#69a85c"/><path d="M16 87v-9q20-8 34 0t34-3v12z" fill="#4e8a45"/>
+<path d="M24 58q8-6 16 0M58 52q7-5 14 0" fill="none" stroke="#fff" stroke-width="2" opacity=".8" stroke-linecap="round"/>
+<g clip-path="url(#shc)"><g class="slats">
+<rect x="19" y="24" width="62" height="56" fill="url(#slat)"/>
+<rect x="19" y="24" width="5" height="56" fill="#000" opacity=".12"/><rect x="76" y="24" width="5" height="56" fill="#000" opacity=".12"/>
+<rect class="mid" x="19" y="80" width="62" height="4.5"/><circle cx="50" cy="82" r="1.6" fill="#3b4350"/>
+</g></g>
+<rect x="16" y="21" width="68" height="66" fill="none" stroke="#7d8794" stroke-width="2.5"/>
+<rect class="dark" x="12" y="10" width="76" height="15" rx="4"/>
+<rect class="body" x="10" y="7" width="76" height="15" rx="4"/><rect x="16" y="11" width="44" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/><rect x="16" y="15" width="44" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/>
+<circle class="led" cx="79" cy="14.5" r="2.1"/><circle cx="78.4" cy="13.9" r=".7" fill="#fff" opacity=".85"/><g class="screw"><circle cx="14" cy="11" r="1.7"/><path d="M13 11h2M14 10v2"/></g>
+<rect class="mid" x="12" y="87" width="76" height="5" rx="2"/>
 </svg>`,
     css: `svg{--sy:-32px}.slats{transform:translateY(var(--sy));transition:transform 1s linear}`,
   },
@@ -225,19 +228,27 @@ const APPLIANCES = {
     label: 'Lave-linge', on: 'En cycle', off: 'À l’arrêt', threshold: 10, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <g class="anim shake">${FRONT_LOADER}
-    <circle class="ring" cx="50" cy="60" r="28"/>
-    <circle class="glassbg" cx="50" cy="60" r="23"/>
-    <clipPath id="wm-clip"><circle cx="50" cy="60" r="23"/></clipPath>
-    <g clip-path="url(#wm-clip)">
-      <g ${SP(50, 60)}>
-        <circle cx="40" cy="55" r="7" fill="#ff7b7b"/><circle cx="58" cy="66" r="8" fill="#ffd166"/>
-        <circle cx="53" cy="47" r="6" fill="#6ec1ff"/><circle cx="45" cy="70" r="5" fill="#9be36b"/>
-      </g>
-      <path class="anim wave" d="M-20 70 q5 -5 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 V100 H-20 Z"/>
-    </g>
-    <path class="shine" d="M33 50 A19 19 0 0 1 48 39"/>
-  </g>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<g class="anim shake">
+<rect class="dark" x="16" y="9" width="70" height="83" rx="7"/>
+<rect class="body" x="13" y="5" width="70" height="83" rx="7"/><path d="M18 82 L31.5 8 h8.4 L26.4 82z" fill="#fff" opacity=".13"/>
+<rect class="panel" x="13" y="5" width="70" height="19" rx="7"/><rect class="panel" x="13" y="16" width="70" height="8"/>
+<rect x="17" y="9" width="17" height="11" rx="2" fill="#d7dde6" stroke="#9aa5b3"/><path d="M20 14.5h11" stroke="#9aa5b3" stroke-width="1.4"/>
+<circle cx="42" cy="14.5" r="5.5" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="42" cy="14.5" r="3.41" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M42 14.5 L44.475 11.475" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><rect class="screen2" x="52" y="9.5" width="27" height="10" rx="2"/><text class="lcd" x="65.5" y="16.9" font-size="6.5" data-lcd>--</text><circle class="led" cx="79" cy="14.5" r="2.1"/><circle cx="78.4" cy="13.9" r=".7" fill="#fff" opacity=".85"/>
+<circle cx="50" cy="61" r="29" fill="url(#ma-metal)" stroke="#6b7685" stroke-width="1.5"/>
+<circle cx="50" cy="61" r="24.5" fill="#20303f"/>
+<clipPath id="wm-clip"><circle cx="50" cy="61" r="23"/></clipPath>
+<g clip-path="url(#wm-clip)"><circle cx="50" cy="61" r="23" fill="#bfe0f2"/>
+<g ${SP(50,61)}><path d="M50 40v42M32 50l36 22M68 50L32 72" stroke="#8a94a3" stroke-width="3" opacity=".55"/>
+<circle cx="40" cy="55" r="7.5" fill="#ff7b7b"/><circle cx="59" cy="67" r="8.5" fill="#ffd166"/>
+<circle cx="54" cy="47" r="6.5" fill="#6ec1ff"/><circle cx="44" cy="71" r="5.5" fill="#9be36b"/>
+<path d="M36 52q6-5 11 1M54 63q7-4 11 2" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/></g>
+<path class="anim wave" d="M-20 72 q5 -5 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 V100 H-20 Z"/>
+<g fill="#fff" opacity=".75"><circle cx="38" cy="76" r="2"/><circle cx="47" cy="80" r="1.5"/><circle cx="60" cy="77" r="1.8"/></g></g>
+<path class="shine" d="M32 51 A20 20 0 0 1 47 40"/>
+<rect x="17" y="84" width="62" height="1.6" fill="#c9d0da"/>
+<g class="screw"><circle cx="17" cy="84" r="1.7"/><path d="M16 84h2M17 83v2"/></g><g class="screw"><circle cx="79" cy="84" r="1.7"/><path d="M78 84h2M79 83v2"/></g>
+</g><rect class="dark" x="20" y="89" width="9" height="5" rx="1.5"/><rect class="dark" x="68" y="89" width="9" height="5" rx="1.5"/>
 </svg>`,
     css: `.wave{fill:rgba(70,160,235,.55);animation:wave 1.6s linear infinite}
 .glassbg{fill:#cfe9f8}`,
@@ -247,18 +258,25 @@ const APPLIANCES = {
     label: 'Sèche-linge', on: 'Séchage en cours', off: 'À l’arrêt', threshold: 50, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <g class="anim shake">${FRONT_LOADER}
-    <circle class="ring heatring" cx="50" cy="60" r="28"/>
-    <circle class="dglass" cx="50" cy="60" r="23"/>
-    <clipPath id="dr-clip"><circle cx="50" cy="60" r="23"/></clipPath>
-    <g clip-path="url(#dr-clip)">
-      <g ${SP(50, 60, 'spin-m')}>
-        <circle cx="41" cy="54" r="7" fill="#f4a6c0"/><circle cx="58" cy="64" r="8" fill="#ffd166"/>
-        <circle cx="54" cy="46" r="6" fill="#8fd3c7"/><circle cx="44" cy="70" r="5" fill="#b9a6f4"/>
-      </g>
-    </g>
-    <path class="shine" d="M33 50 A19 19 0 0 1 48 39"/>
-  </g>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<g class="anim shake">
+<rect class="dark" x="16" y="9" width="70" height="83" rx="7"/>
+<rect class="body" x="13" y="5" width="70" height="83" rx="7"/><path d="M18 82 L31.5 8 h8.4 L26.4 82z" fill="#fff" opacity=".13"/>
+<rect class="panel" x="13" y="5" width="70" height="19" rx="7"/><rect class="panel" x="13" y="16" width="70" height="8"/>
+<rect x="17" y="9" width="17" height="11" rx="2" fill="#d7dde6" stroke="#9aa5b3"/><path d="M20 14.5h11" stroke="#9aa5b3" stroke-width="1.4"/>
+<circle cx="42" cy="14.5" r="5.5" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="42" cy="14.5" r="3.41" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M42 14.5 L44.475 11.475" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><rect class="screen2" x="52" y="9.5" width="27" height="10" rx="2"/><text class="lcd" x="65.5" y="16.9" font-size="6.5" data-lcd>--</text><circle class="led" cx="79" cy="14.5" r="2.1"/><circle cx="78.4" cy="13.9" r=".7" fill="#fff" opacity=".85"/>
+<circle class="ring heatring" cx="50" cy="61" r="29"/>
+<circle cx="50" cy="61" r="24.5" fill="#2a211c"/>
+<clipPath id="dr-clip"><circle cx="50" cy="61" r="23"/></clipPath>
+<g clip-path="url(#dr-clip)"><circle cx="50" cy="61" r="23" fill="#4a3a30"/>
+<g ${SP(50,61,'spin-m')}><path d="M50 40v42M32 50l36 22M68 50L32 72" stroke="#c9b8a6" stroke-width="3" opacity=".6"/>
+<circle cx="41" cy="54" r="7.5" fill="#f4a6c0"/><circle cx="59" cy="65" r="8.5" fill="#ffd166"/>
+<circle cx="54" cy="46" r="6.5" fill="#8fd3c7"/><circle cx="44" cy="71" r="5.5" fill="#b9a6f4"/></g>
+<path class="hotair fx" ${AN('rise')} d="M38 76q4-6 0-12M52 78q4-6 0-12M64 76q4-6 0-12"/></g>
+<path class="shine" d="M32 51 A20 20 0 0 1 47 40"/>
+<rect x="17" y="84" width="62" height="1.6" fill="#c9d0da"/>
+<g class="screw"><circle cx="17" cy="84" r="1.7"/><path d="M16 84h2M17 83v2"/></g><g class="screw"><circle cx="79" cy="84" r="1.7"/><path d="M78 84h2M79 83v2"/></g>
+</g><rect class="dark" x="20" y="89" width="9" height="5" rx="1.5"/><rect class="dark" x="68" y="89" width="9" height="5" rx="1.5"/>
 </svg>`,
     css: `.heatring{transition:stroke .4s}.on .heatring{stroke:#ff8a3d;stroke-width:2.5}`,
   },
@@ -267,22 +285,20 @@ const APPLIANCES = {
     label: 'Lave-vaisselle', on: 'Lavage en cours', off: 'À l’arrêt', threshold: 10, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="14" y="6" width="72" height="88" rx="6"/>
-  <rect class="panel" x="14" y="6" width="72" height="18" rx="6"/>
-  <rect class="panel" x="14" y="15" width="72" height="9"/>
-  <rect class="screen" x="22" y="10" width="28" height="9" rx="2"/>
-  <text class="lcd" x="36" y="16.6" font-size="6" data-lcd>--</text>
-  <circle class="led" cx="62" cy="14.5" r="2.5"/><circle class="led" cx="72" cy="14.5" r="2.5"/>
-  <rect class="dglass" x="22" y="30" width="56" height="50" rx="4"/>
-  <path d="M26 72H74" stroke="#8a94a3" stroke-width="1.5"/>
-  ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${29 + i * 8}" y="57" width="3" height="15" rx="1.5" fill="#e8ecf1"/>`).join('')}
-  <rect ${AN('arm', 50, 47)} x="30" y="45.5" width="40" height="3.5" rx="1.7" fill="#9aa5b3"/>
-  <g class="fx">
-    <circle ${AN('fall water')} cx="38" cy="50" r="1.6"/>
-    <circle ${AN('fall water d1')} cx="50" cy="50" r="1.6"/>
-    <circle ${AN('fall water d2')} cx="62" cy="50" r="1.6"/>
-  </g>
-  <rect class="mid" x="38" y="85" width="24" height="4" rx="2"/>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect class="dark" x="16" y="9" width="70" height="83" rx="6"/>
+<rect class="body" x="13" y="5" width="70" height="83" rx="6"/><path d="M18 82 L30.6 8 h7.840000000000001 L25.84 82z" fill="#fff" opacity=".13"/>
+<rect class="panel" x="13" y="5" width="70" height="19" rx="6"/><rect class="panel" x="13" y="16" width="70" height="8"/>
+<rect class="screen2" x="19" y="9.5" width="28" height="10" rx="2"/><text class="lcd" x="33.0" y="16.9" font-size="6" data-lcd>--</text><circle cx="56" cy="14.5" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="55.3" cy="13.7" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="65" cy="14.5" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="64.3" cy="13.7" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="74" cy="14.5" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="73.3" cy="13.7" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle class="led" cx="79" cy="14.5" r="2.1"/><circle cx="78.4" cy="13.9" r=".7" fill="#fff" opacity=".85"/>
+<rect x="20" y="28" width="56" height="54" rx="4" fill="#26313d"/>
+<rect x="23" y="31" width="50" height="48" rx="3" fill="#33414f"/>
+<path d="M26 74h44M26 64h44" stroke="#8a94a3" stroke-width="1.6"/>
+<rect x="28.0" y="56" width="3.2" height="17" rx="1.6" fill="#f2f4f7"/><rect x="35.5" y="56" width="3.2" height="17" rx="1.6" fill="#f2f4f7"/><rect x="43.0" y="56" width="3.2" height="17" rx="1.6" fill="#f2f4f7"/><rect x="50.5" y="56" width="3.2" height="17" rx="1.6" fill="#f2f4f7"/><rect x="58.0" y="56" width="3.2" height="17" rx="1.6" fill="#f2f4f7"/><rect x="65.5" y="56" width="3.2" height="17" rx="1.6" fill="#f2f4f7"/>
+<ellipse cx="36" cy="50" rx="7" ry="3" fill="#dfeaf2"/><ellipse cx="52" cy="50" rx="7" ry="3" fill="#dfeaf2"/><ellipse cx="66" cy="50" rx="5" ry="2.6" fill="#dfeaf2"/>
+<rect ${AN('arm',50,42)} x="29" y="40.5" width="42" height="3.6" rx="1.8" fill="url(#ma-metal)"/>
+<g class="fx"><circle ${AN('fall water')} cx="36" cy="46" r="1.7"/><circle ${AN('fall water d1')} cx="50" cy="46" r="1.7"/><circle ${AN('fall water d2')} cx="64" cy="46" r="1.7"/></g>
+<path class="shine" d="M27 78 L42 32h6L34 78z"/>
+<rect class="mid" x="36" y="84" width="26" height="4" rx="2"/><g class="screw"><circle cx="17" cy="84" r="1.7"/><path d="M16 84h2M17 83v2"/></g><g class="screw"><circle cx="79" cy="84" r="1.7"/><path d="M78 84h2M79 83v2"/></g><g class="screw"><circle cx="17" cy="84" r="1.7"/><path d="M16 84h2M17 83v2"/></g><g class="screw"><circle cx="79" cy="84" r="1.7"/><path d="M78 84h2M79 83v2"/></g>
 </svg>`,
   },
 
@@ -292,21 +308,19 @@ const APPLIANCES = {
     openLabel: 'Porte ouverte', lcd: lcdTemp,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="24" y="5" width="52" height="90" rx="6"/>
-  <rect class="inside" x="28" y="9" width="44" height="82" rx="3"/>
-  <path class="shelf" d="M28 38H72M28 58H72M28 76H72"/>
-  <rect x="34" y="44" width="8" height="14" rx="2" fill="#7fd1ae"/>
-  <rect x="46" y="48" width="9" height="10" rx="2" fill="#ffb74d"/>
-  <rect x="58" y="62" width="9" height="14" rx="2" fill="#ef7b7b"/>
-  <g class="door">
-    <rect class="body" x="24" y="5" width="52" height="30" rx="6"/>
-    <rect class="body" x="24" y="37" width="52" height="58" rx="6"/>
-    <rect class="screen" x="37" y="12" width="26" height="11" rx="2"/>
-    <text class="lcd" x="50" y="20.4" font-size="7" data-lcd>--</text>
-    <rect class="mid" x="68" y="16" width="2.6" height="12" rx="1.3"/>
-    <rect class="mid" x="68" y="44" width="2.6" height="22" rx="1.3"/>
-    <g ${SP(50, 73, 'spin-s flake')}><path d="M50 62v22M40.5 67.5l19 11M40.5 78.5l19-11"/></g>
-  </g>
+<ellipse class="floor" cx="50" cy="94" rx="30" ry="4.5"/>
+<rect class="dark" x="27" y="7" width="50" height="86" rx="7"/>
+<rect class="body" x="24" y="4" width="50" height="86" rx="7"/><path d="M29 83 L38.9 7 h6.16 L35.16 83z" fill="#fff" opacity=".13"/>
+<path d="M24 34h50" stroke="#9aa5b3" stroke-width="1.8"/>
+<rect x="66" y="14" width="3.4" height="15" rx="1.7" fill="url(#ma-metal)"/>
+<rect x="66" y="39" width="3.4" height="24" rx="1.7" fill="url(#ma-metal)"/>
+<rect class="screen2" x="31" y="11" width="24" height="12" rx="2"/>
+<text class="lcd" x="43" y="19.6" font-size="6.5" data-lcd>--</text>
+<circle class="led" cx="61" cy="17" r="2.1"/><circle cx="60.4" cy="16.4" r=".7" fill="#fff" opacity=".85"/>
+<g class="fx"><path class="air" ${AN("flow")} d="M38 40q12 6 24 0M38 50q12 6 24 0"/></g>
+<path d="M31 72h36" stroke="#c9d0da" stroke-width="1.6"/><rect x="31" y="78" width="36" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/><rect x="31" y="82" width="36" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/>
+<g class="screw"><circle cx="28" cy="87" r="1.7"/><path d="M27 87h2M28 86v2"/></g><g class="screw"><circle cx="70" cy="87" r="1.7"/><path d="M69 87h2M70 86v2"/></g>
+<rect class="dark" x="30" y="90" width="8" height="4" rx="1.2"/><rect class="dark" x="60" y="90" width="8" height="4" rx="1.2"/>
 </svg>`,
     css: `.inside{fill:#fff4d3}.shelf{stroke:#d9c98e;stroke-width:1;fill:none}
 .door{transform-box:view-box;transform-origin:24px 50px;transition:transform .45s ease}
@@ -320,19 +334,19 @@ const APPLIANCES = {
     openLabel: 'Tiroir ouvert', lcd: lcdTemp,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="24" y="5" width="52" height="90" rx="6"/>
-  <rect class="dglass" x="27" y="8" width="46" height="26" rx="3"/>
-  <rect class="body" x="27" y="36" width="46" height="26" rx="3"/>
-  <rect class="mid" x="38" y="54" width="24" height="3" rx="1.5"/>
-  <g ${SP(50, 49, 'spin-s flake')}><path d="M50 40v18M42.2 44.5l15.6 9M42.2 53.5l15.6-9"/></g>
-  <rect class="body" x="27" y="64" width="46" height="26" rx="3"/>
-  <rect class="mid" x="38" y="82" width="24" height="3" rx="1.5"/>
-  <g class="drawer1">
-    <rect class="body" x="27" y="8" width="46" height="26" rx="3"/>
-    <rect class="screen" x="37" y="12" width="26" height="10" rx="2"/>
-    <text class="lcd" x="50" y="19.6" font-size="6.5" data-lcd>--</text>
-    <rect class="mid" x="38" y="26" width="24" height="3" rx="1.5"/>
-  </g>
+<ellipse class="floor" cx="50" cy="94" rx="30" ry="4.5"/>
+<rect class="dark" x="27" y="7" width="50" height="86" rx="7"/>
+<rect class="body" x="24" y="4" width="50" height="86" rx="7"/><path d="M29 83 L38.9 7 h6.16 L35.16 83z" fill="#fff" opacity=".13"/>
+<path d="M24 34h50" stroke="#9aa5b3" stroke-width="1.8"/>
+<rect x="66" y="14" width="3.4" height="15" rx="1.7" fill="url(#ma-metal)"/>
+<rect x="66" y="39" width="3.4" height="24" rx="1.7" fill="url(#ma-metal)"/>
+<rect class="screen2" x="31" y="11" width="24" height="12" rx="2"/>
+<text class="lcd" x="43" y="19.6" font-size="6.5" data-lcd>--</text>
+<circle class="led" cx="61" cy="17" r="2.1"/><circle cx="60.4" cy="16.4" r=".7" fill="#fff" opacity=".85"/>
+<g class="fx" stroke="#bfe3f7" stroke-width="1.8" stroke-linecap="round"><path ${AN("pulse")} d="M50 34v16M43 38l14 8M57 38l-14 8"/></g>
+<path d="M31 72h36" stroke="#c9d0da" stroke-width="1.6"/><rect x="31" y="78" width="36" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/><rect x="31" y="82" width="36" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/>
+<g class="screw"><circle cx="28" cy="87" r="1.7"/><path d="M27 87h2M28 86v2"/></g><g class="screw"><circle cx="70" cy="87" r="1.7"/><path d="M69 87h2M70 86v2"/></g>
+<rect class="dark" x="30" y="90" width="8" height="4" rx="1.2"/><rect class="dark" x="60" y="90" width="8" height="4" rx="1.2"/>
 </svg>`,
     css: `.drawer1{transition:transform .4s ease}.open .drawer1{transform:translateY(8px)}
 .flake{opacity:.25;fill:none;stroke:var(--ac-accent);stroke-width:2.2;stroke-linecap:round;transition:opacity .4s}
@@ -344,21 +358,16 @@ const APPLIANCES = {
     label: 'Ballon thermodynamique', on: 'Chauffe', off: 'En veille', threshold: 30, lcd: lcdTemp,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="26" y="26" width="48" height="66" rx="8"/>
-  <rect class="water" x="30" y="48" width="40" height="40" rx="5" opacity=".35"/>
-  <rect class="heat" x="30" y="30" width="40" height="18" rx="5" opacity=".5"/>
-  <rect class="screen" x="38" y="34" width="24" height="9" rx="2"/>
-  <text class="lcd" x="50" y="41" font-size="6.5" data-lcd>--</text>
-  <g class="fx">
-    <circle ${AN('rise')} cx="40" cy="80" r="1.6" fill="#fff"/>
-    <circle ${AN('rise d1')} cx="52" cy="82" r="1.3" fill="#fff"/>
-    <circle ${AN('rise d2')} cx="62" cy="78" r="1.8" fill="#fff"/>
-  </g>
-  <rect class="body" x="30" y="6" width="40" height="22" rx="4"/>
-  <circle class="dglass" cx="50" cy="17" r="8.5"/>
-  <g ${SP(50, 17, 'spin-f')}>${blades(50, 17, 7.5, 4)}</g>
-  <circle class="mid" cx="50" cy="17" r="1.8"/>
-  <rect class="mid" x="34" y="92" width="6" height="5" rx="1"/><rect class="mid" x="60" y="92" width="6" height="5" rx="1"/>
+<ellipse class="floor" cx="50" cy="94" rx="30" ry="4.5"/>
+<path d="M38 8V2M62 8V2" stroke="#b87333" stroke-width="4" stroke-linecap="round"/>
+<rect class="dark" x="29" y="11" width="46" height="80" rx="15"/>
+<rect class="body" x="26" y="8" width="46" height="80" rx="15"/><path d="M31 80 L40.0 12 h5.6000000000000005 L36.6 80z" fill="#fff" opacity=".13"/>
+<path d="M26 26q23 7 46 0M26 76q23 7 46 0" fill="none" stroke="#c9d0da" stroke-width="1.6"/>
+<circle cx="49" cy="40" r="13" fill="url(#ma-panel)" stroke="#8a94a3"/>
+<g ${SP(49,40,'spin-m')}>${blades(49,40,10,5,'#7aa7d8')}</g><circle class="mid" cx="49" cy="40" r="3"/>
+<rect class="screen2" x="36" y="58" width="26" height="11" rx="2"/><text class="lcd" x="49.0" y="66.4" font-size="7" data-lcd>--</text><circle cx="49" cy="78" r="5" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="49" cy="78" r="3.1" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M49 78 L51.25 75.25" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><circle class="led" cx="64" cy="64" r="2.1"/><circle cx="63.4" cy="63.4" r=".7" fill="#fff" opacity=".85"/>
+<path class="hotair fx" ${AN('rise')} d="M36 54q4-6 0-11M62 54q4-6 0-11"/>
+<g class="screw"><circle cx="31" cy="84" r="1.7"/><path d="M30 84h2M31 83v2"/></g><g class="screw"><circle cx="67" cy="84" r="1.7"/><path d="M66 84h2M67 83v2"/></g>
 </svg>`,
   },
 
@@ -366,19 +375,18 @@ const APPLIANCES = {
     label: 'Four', on: 'En chauffe', off: 'Éteint', threshold: 100, lcd: lcdTemp,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="10" y="12" width="80" height="80" rx="6"/>
-  <rect class="panel" x="10" y="12" width="80" height="16" rx="6"/>
-  <rect class="panel" x="10" y="20" width="80" height="8"/>
-  <circle class="mid" cx="20" cy="20" r="4"/><circle class="mid" cx="32" cy="20" r="4"/><circle class="mid" cx="80" cy="20" r="4"/>
-  <rect class="screen" x="42" y="15" width="26" height="10" rx="2"/>
-  <text class="lcd" x="55" y="22.4" font-size="6.5" data-lcd>--</text>
-  <rect class="dglass" x="18" y="34" width="64" height="44" rx="4"/>
-  <g class="fx"><rect ${AN('pulse')} x="18" y="34" width="64" height="44" rx="4" fill="#ff7a2e" fill-opacity=".35"/></g>
-  <rect class="heat" x="24" y="38" width="52" height="2.5" rx="1.2"/>
-  <rect class="heat" x="24" y="73" width="52" height="2.5" rx="1.2"/>
-  <path d="M22 62H78" stroke="#8a94a3" stroke-width="1.5"/>
-  <rect x="40" y="52" width="20" height="10" rx="4.5" fill="#d9a066"/>
-  <rect class="mid" x="30" y="81" width="40" height="4" rx="2"/>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect class="dark" x="15" y="12" width="72" height="80" rx="7"/>
+<rect class="body" x="12" y="8" width="72" height="80" rx="7"/><path d="M17 81 L29.6 11 h7.840000000000001 L24.84 81z" fill="#fff" opacity=".13"/>
+<rect class="panel" x="12" y="8" width="72" height="20" rx="7"/><rect class="panel" x="12" y="20" width="72" height="8"/>
+<circle cx="24" cy="18" r="6" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="24" cy="18" r="3.7199999999999998" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M24 18 L26.7 14.7" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><circle cx="72" cy="18" r="6" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="72" cy="18" r="3.7199999999999998" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M72 18 L74.7 14.7" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><rect class="screen2" x="37" y="12.5" width="26" height="11" rx="2"/><text class="lcd" x="50.0" y="20.9" font-size="7" data-lcd>--</text>
+<rect x="18" y="34" width="60" height="5" rx="2.5" fill="url(#ma-metal)"/>
+<rect x="18" y="42" width="60" height="38" rx="4" fill="#1d1410"/>
+<rect x="21" y="45" width="54" height="32" rx="3" fill="#332016"/>
+<g class="fx"><path ${AN('pulse')} d="M32 74q3-9 8-12q0 6 4 8q5-7 4-14q8 7 7 18zM54 74q3-8 7-11q1 5 4 7q4-6 3-12q7 6 6 16z" fill="url(#ma-fire)"/></g>
+<path d="M24 62h52M24 69h52" stroke="#8a94a3" stroke-width="1.6"/>
+<path class="shine" d="M26 78 L42 44h7L34 78z"/>
+<rect x="24" y="83" width="52" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/><circle class="led" cx="78" cy="84" r="2.1"/><circle cx="77.4" cy="83.4" r=".7" fill="#fff" opacity=".85"/><g class="screw"><circle cx="16" cy="84" r="1.7"/><path d="M15 84h2M16 83v2"/></g><g class="screw"><circle cx="80" cy="84" r="1.7"/><path d="M79 84h2M80 83v2"/></g><g class="screw"><circle cx="16" cy="84" r="1.7"/><path d="M15 84h2M16 83v2"/></g><g class="screw"><circle cx="80" cy="84" r="1.7"/><path d="M79 84h2M80 83v2"/></g>
 </svg>`,
   },
 
@@ -386,19 +394,21 @@ const APPLIANCES = {
     label: 'Micro-ondes', on: 'En marche', off: 'Éteint', threshold: 100, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="8" y="22" width="84" height="56" rx="6"/>
-  <rect class="dglass" x="14" y="28" width="54" height="44" rx="4"/>
-  <ellipse class="mid" cx="41" cy="65" rx="22" ry="3.5"/>
-  <g ${AN('slide')}>
-    <path d="M31 61a10 5 0 0 0 20 0z" fill="#e8ecf1"/>
-    <ellipse cx="41" cy="60" rx="8" ry="3" fill="#e9a35f"/>
-  </g>
-  <g class="fx"><rect ${AN('pulse')} x="14" y="28" width="54" height="44" rx="4" fill="#ffd54a" fill-opacity=".3"/></g>
-  <rect class="panel" x="72" y="28" width="14" height="44" rx="3"/>
-  <rect class="screen" x="74" y="31" width="10" height="7" rx="1.5"/>
-  <text class="lcd" x="79" y="36.3" font-size="4.4" data-lcd>--</text>
-  <circle class="mid" cx="79" cy="46" r="2.3"/><circle class="mid" cx="79" cy="53" r="2.3"/>
-  <circle class="mid" cx="79" cy="60" r="2.3"/><circle class="led" cx="79" cy="67" r="2"/>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect class="dark" x="11" y="24" width="80" height="56" rx="7"/>
+<rect class="body" x="8" y="20" width="80" height="56" rx="7"/><path d="M13 69 L26.5 23 h8.4 L21.4 69z" fill="#fff" opacity=".13"/>
+<rect x="14" y="27" width="50" height="42" rx="4" fill="#1d242e"/>
+<rect x="17" y="30" width="44" height="36" rx="3" fill="#2c3947"/>
+<g fill="#46566a"><circle cx="21" cy="34" r="1.1"/><circle cx="21" cy="41" r="1.1"/><circle cx="21" cy="48" r="1.1"/><circle cx="21" cy="55" r="1.1"/><circle cx="21" cy="62" r="1.1"/><circle cx="27" cy="34" r="1.1"/><circle cx="27" cy="41" r="1.1"/><circle cx="27" cy="48" r="1.1"/><circle cx="27" cy="55" r="1.1"/><circle cx="27" cy="62" r="1.1"/><circle cx="33" cy="34" r="1.1"/><circle cx="33" cy="41" r="1.1"/><circle cx="33" cy="48" r="1.1"/><circle cx="33" cy="55" r="1.1"/><circle cx="33" cy="62" r="1.1"/><circle cx="39" cy="34" r="1.1"/><circle cx="39" cy="41" r="1.1"/><circle cx="39" cy="48" r="1.1"/><circle cx="39" cy="55" r="1.1"/><circle cx="39" cy="62" r="1.1"/><circle cx="45" cy="34" r="1.1"/><circle cx="45" cy="41" r="1.1"/><circle cx="45" cy="48" r="1.1"/><circle cx="45" cy="55" r="1.1"/><circle cx="45" cy="62" r="1.1"/><circle cx="51" cy="34" r="1.1"/><circle cx="51" cy="41" r="1.1"/><circle cx="51" cy="48" r="1.1"/><circle cx="51" cy="55" r="1.1"/><circle cx="51" cy="62" r="1.1"/><circle cx="57" cy="34" r="1.1"/><circle cx="57" cy="41" r="1.1"/><circle cx="57" cy="48" r="1.1"/><circle cx="57" cy="55" r="1.1"/><circle cx="57" cy="62" r="1.1"/></g>
+<ellipse cx="39" cy="61" rx="15" ry="3.4" fill="#8a94a3"/>
+<g ${SP(39,58,'spin-s')}><path d="M28 58q11-7 22 0q-3 4-11 4t-11-4z" fill="#dfeaf2"/><circle cx="39" cy="55" r="4" fill="#ffb35c"/></g>
+<path class="steam fx" ${AN('rise')} d="M34 46q3-5 0-9M44 46q3-5 0-9"/>
+<path class="shine" d="M20 66 L34 30h6L27 66z"/>
+<rect class="panel" x="67" y="27" width="16" height="42" rx="3"/>
+<rect class="screen2" x="69" y="30" width="12" height="9" rx="2"/><text class="lcd" x="75.0" y="36.4" font-size="5" data-lcd>--</text>
+<circle cx="72" cy="46" r="2.2" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="71.3" cy="45.2" r="0.77" fill="#fff" opacity=".8"/><circle cx="79" cy="46" r="2.2" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="78.3" cy="45.2" r="0.77" fill="#fff" opacity=".8"/><circle cx="72" cy="54" r="2.2" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="71.3" cy="53.2" r="0.77" fill="#fff" opacity=".8"/><circle cx="79" cy="54" r="2.2" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="78.3" cy="53.2" r="0.77" fill="#fff" opacity=".8"/><circle cx="72" cy="62" r="2.2" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="71.3" cy="61.2" r="0.77" fill="#fff" opacity=".8"/><circle cx="79" cy="62" r="2.2" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="78.3" cy="61.2" r="0.77" fill="#fff" opacity=".8"/>
+<circle cx="75" cy="64" r="4.5" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="75" cy="64" r="2.79" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M75 64 L77.025 61.525" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/>
+<rect class="dark" x="18" y="77" width="10" height="5" rx="1.5"/><rect class="dark" x="68" y="77" width="10" height="5" rx="1.5"/>
 </svg>`,
   },
 
@@ -406,21 +416,17 @@ const APPLIANCES = {
     label: 'Plaque à induction', on: 'En cuisson', off: 'Éteinte', threshold: 50, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="dark" x="8" y="14" width="84" height="72" rx="6"/>
-  ${[[30, 36], [70, 36], [30, 64], [70, 64]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="#5a6472" stroke-width="1.2"/>`).join('')}
-  <g class="fx">
-    <circle ${AN('pulse')} cx="30" cy="36" r="11" fill="#ff4d3a" fill-opacity=".55"/>
-    <circle ${AN('ripple', 30, 36)} cx="30" cy="36" r="12" fill="none" stroke="#ff7a5a" stroke-width="1.5"/>
-    <circle ${AN('pulse d1')} cx="70" cy="64" r="11" fill="#ff4d3a" fill-opacity=".55"/>
-    <circle ${AN('ripple', 70, 64)} cx="70" cy="64" r="12" fill="none" stroke="#ff7a5a" stroke-width="1.5"/>
-  </g>
-  <circle cx="30" cy="36" r="9" fill="#c9d0da" stroke="#8a94a3"/>
-  <rect x="39" y="35" width="8" height="2.6" rx="1.3" fill="#8a94a3"/>
-  <g class="fx">
-    <path ${AN('rise steam')} d="M27 27q-2-3 0-6"/><path ${AN('rise steam d1')} d="M33 27q2-3 0-6"/>
-  </g>
-  <rect class="screen" x="40" y="77" width="20" height="7" rx="2"/>
-  <text class="lcd" x="50" y="82.3" font-size="5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect class="dark" x="10" y="24" width="82" height="56" rx="9"/>
+<rect x="7" y="20" width="82" height="56" rx="9" fill="url(#ma-dark)" stroke="#11161d"/>
+<path d="M12 25h72" stroke="#fff" stroke-width="1.4" opacity=".22"/>
+<circle cx="28" cy="40" r="13" fill="none" stroke="#5b6675" stroke-width="2"/><circle cx="28" cy="40" r="8.06" fill="none" stroke="#46505e" stroke-width="1.4"/><circle cx="66" cy="38" r="10" fill="none" stroke="#5b6675" stroke-width="2"/><circle cx="66" cy="38" r="6.2" fill="none" stroke="#46505e" stroke-width="1.4"/><circle cx="30" cy="64" r="9" fill="none" stroke="#5b6675" stroke-width="2"/><circle cx="30" cy="64" r="5.58" fill="none" stroke="#46505e" stroke-width="1.4"/><circle cx="64" cy="62" r="14" fill="none" stroke="#5b6675" stroke-width="2"/><circle cx="64" cy="62" r="8.68" fill="none" stroke="#46505e" stroke-width="1.4"/>
+<g class="fx"><circle ${AN('pulse')} cx="64" cy="62" r="14" fill="none" stroke="#ff5a36" stroke-width="2.4"/>
+<circle ${AN('pulse d1')} cx="28" cy="40" r="13" fill="none" stroke="#ff8a3d" stroke-width="2"/></g>
+<path d="M50 50q14-12 24-8" fill="none" stroke="#8a94a3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="64" cy="62" r="11" fill="#39434f" stroke="#8a94a3"/><ellipse cx="64" cy="60" rx="8" ry="3" fill="#5b6675"/>
+<path class="steam fx" ${AN('rise')} d="M58 52q3-6 0-10M68 52q3-6 0-10"/>
+<rect class="screen2" x="38" y="80" width="24" height="10" rx="2"/><text class="lcd" x="50.0" y="87.4" font-size="6.5" data-lcd>--</text><circle cx="18" cy="85" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="17.3" cy="84.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="26" cy="85" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="25.3" cy="84.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="72" cy="85" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="71.3" cy="84.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="80" cy="85" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="79.3" cy="84.2" r="0.9099999999999999" fill="#fff" opacity=".8"/>
 </svg>`,
   },
 
@@ -428,22 +434,21 @@ const APPLIANCES = {
     label: 'Cafetière', on: 'Préparation du café', off: 'En veille', threshold: 100, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="22" y="8" width="56" height="84" rx="7"/>
-  <rect class="glass" x="26" y="12" width="26" height="30" rx="4"/>
-  <rect class="water" x="27.5" y="22" width="23" height="18" rx="3" opacity=".6"/>
-  <rect class="screen" x="57" y="14" width="16" height="9" rx="2"/>
-  <text class="lcd" x="65" y="20.6" font-size="5" data-lcd>--</text>
-  <circle class="led" cx="65" cy="32" r="2.5"/>
-  <rect class="mid" x="30" y="46" width="40" height="8" rx="3"/>
-  <rect class="mid" x="47" y="54" width="6" height="5"/>
-  <g class="fx">
-    <rect x="49.2" y="59" width="1.6" height="11" fill="#5a3a22"/>
-    <circle ${AN('fall')} cx="50" cy="60" r="1.5" fill="#5a3a22"/>
-    <path ${AN('rise steam')} d="M43 68q-2-3 0-6"/><path ${AN('rise steam d1')} d="M57 68q2-3 0-6"/>
-  </g>
-  <path d="M38 70h24v12q0 6-6 6h-12q-6 0-6-6z" fill="#fff" stroke="#aab3bf"/>
-  <path d="M62 74h3q4 0 4 4t-4 4h-3" fill="none" stroke="#aab3bf" stroke-width="2"/>
-  <rect ${AN('fillup', 50, 86)} x="40" y="72" width="20" height="14" rx="3" fill="#5a3a22"/>
+<ellipse class="floor" cx="50" cy="94" rx="30" ry="4.5"/>
+<rect class="dark" x="27" y="13" width="48" height="78" rx="9"/>
+<rect class="body" x="24" y="9" width="48" height="78" rx="9"/><path d="M29 78 L38.0 12 h5.6000000000000005 L34.6 78z" fill="#fff" opacity=".13"/>
+<rect class="panel" x="24" y="9" width="48" height="17" rx="9"/><rect class="panel" x="24" y="19" width="48" height="7"/>
+<rect class="screen2" x="34" y="13" width="24" height="10" rx="2"/><text class="lcd" x="46.0" y="20.4" font-size="6.5" data-lcd>--</text><circle class="led" cx="65" cy="18" r="2.1"/><circle cx="64.4" cy="17.4" r=".7" fill="#fff" opacity=".85"/>
+<rect x="30" y="30" width="36" height="20" rx="4" fill="url(#ma-dark)"/>
+<rect x="42" y="48" width="12" height="7" rx="2" fill="url(#ma-metal)"/>
+<path d="M54 51h10" stroke="#3b4350" stroke-width="3.4" stroke-linecap="round"/>
+<g class="fx"><path ${AN('flow')} d="M48 56v13" stroke="#7a4a21" stroke-width="2.6" stroke-linecap="round"/></g>
+<path d="M38 70h20l-2.4 13H40.4z" fill="#f7f9fb" stroke="#9aa5b3"/>
+<path d="M58 73q8 1 6 6q-1.6 4-7 3" fill="none" stroke="#9aa5b3" stroke-width="2"/>
+<ellipse cx="48" cy="71.5" rx="9" ry="2" fill="#7a4a21"/>
+<path class="steam fx" ${AN('rise')} d="M43 66q3-5 0-9M53 66q3-5 0-9"/>
+<rect class="dark" x="30" y="85" width="36" height="4" rx="2"/><rect x="33" y="86.2" width="30" height="1.8" rx=".9" fill="#8a94a3" opacity=".75"/>
+<g class="screw"><circle cx="28" cy="82" r="1.7"/><path d="M27 82h2M28 81v2"/></g><g class="screw"><circle cx="68" cy="82" r="1.7"/><path d="M67 82h2M68 81v2"/></g>
 </svg>`,
   },
 
@@ -451,14 +456,18 @@ const APPLIANCES = {
     label: 'Hotte aspirante', on: 'Aspiration', off: 'Éteinte', threshold: 20,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="38" y="4" width="24" height="34" rx="2"/>
-  <path class="body" d="M10 62L32 36H68L90 62Z"/>
-  <rect class="panel" x="10" y="62" width="80" height="6" rx="2"/>
-  <circle class="led" cx="24" cy="65" r="2"/><circle class="led" cx="32" cy="65" r="2"/>
-  <g class="fx">
-    <path ${AN('pulse')} d="M16 68L10 94H90L84 68Z" fill="#ffe28a" fill-opacity=".35"/>
-    <path ${AN('flow air')} d="M30 92V72"/><path ${AN('flow air')} d="M50 92V72"/><path ${AN('flow air')} d="M70 92V72"/>
-  </g>
+
+<rect class="dark" x="39" y="6" width="24" height="34" rx="3"/>
+<rect x="36" y="3" width="24" height="34" rx="3" fill="url(#ma-metal)" stroke="#6b7685"/>
+<rect x="41" y="9" width="14" height="1.8" rx=".9" fill="#6b7685" opacity=".75"/><rect x="41" y="14" width="14" height="1.8" rx=".9" fill="#6b7685" opacity=".75"/><rect x="41" y="19" width="14" height="1.8" rx=".9" fill="#6b7685" opacity=".75"/><rect x="41" y="24" width="14" height="1.8" rx=".9" fill="#6b7685" opacity=".75"/><rect x="41" y="29" width="14" height="1.8" rx=".9" fill="#6b7685" opacity=".75"/>
+<path d="M14 66 L34 38h28L82 66z" fill="url(#ma-metal)" stroke="#6b7685" stroke-width="1.2"/>
+<path d="M20 62 L38 42h6L28 62z" fill="#fff" opacity=".28"/>
+<rect class="dark" x="10" y="66" width="76" height="11" rx="4"/>
+<rect x="16" y="69" width="64" height="5" rx="2.5" fill="#202833"/>
+<path d="M20 69v5" stroke="#5b6675" stroke-width="1.4"/><path d="M28 69v5" stroke="#5b6675" stroke-width="1.4"/><path d="M36 69v5" stroke="#5b6675" stroke-width="1.4"/><path d="M44 69v5" stroke="#5b6675" stroke-width="1.4"/><path d="M52 69v5" stroke="#5b6675" stroke-width="1.4"/><path d="M60 69v5" stroke="#5b6675" stroke-width="1.4"/><path d="M68 69v5" stroke="#5b6675" stroke-width="1.4"/><path d="M76 69v5" stroke="#5b6675" stroke-width="1.4"/>
+<circle class="fx" cx="30" cy="71.5" r="2.2" fill="url(#ma-glow)"/><circle class="fx" cx="66" cy="71.5" r="2.2" fill="url(#ma-glow)"/>
+<circle cx="42" cy="62" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="41.3" cy="61.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="50" cy="62" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="49.3" cy="61.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="58" cy="62" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="57.3" cy="61.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle class="led" cx="76" cy="62" r="2.1"/><circle cx="75.4" cy="61.4" r=".7" fill="#fff" opacity=".85"/>
+<g class="fx"><path class="steam" ${AN('rise')} d="M34 94q5-7 0-13M50 95q5-7 0-13M66 94q5-7 0-13"/></g>
 </svg>`,
   },
 
@@ -467,14 +476,16 @@ const APPLIANCES = {
     label: 'Radiateur', on: 'Chauffe', off: 'Éteint', threshold: 50,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  ${[0, 1, 2, 3, 4, 5].map((i) => `<rect class="heat" x="${14 + i * 13}" y="30" width="9" height="54" rx="4"/>`).join('')}
-  <rect class="mid" x="12" y="26" width="76" height="6" rx="3"/>
-  <rect class="mid" x="12" y="80" width="76" height="6" rx="3"/>
-  <rect class="mid" x="20" y="86" width="4" height="8"/><rect class="mid" x="76" y="86" width="4" height="8"/>
-  <g class="fx">
-    <path ${AN('rise hotair')} d="M26 20q-3-3 0-6"/><path ${AN('rise hotair d1')} d="M50 20q-3-3 0-6"/>
-    <path ${AN('rise hotair d2')} d="M74 20q-3-3 0-6"/>
-  </g>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<path d="M18 88V78M82 88V78" stroke="#8a94a3" stroke-width="4" stroke-linecap="round"/>
+<rect x="14" y="24" width="7" height="56" rx="3.5" fill="url(#ma-body)" stroke="#9aa5b3"/><rect x="23" y="24" width="7" height="56" rx="3.5" fill="url(#ma-body)" stroke="#9aa5b3"/><rect x="32" y="24" width="7" height="56" rx="3.5" fill="url(#ma-body)" stroke="#9aa5b3"/><rect x="41" y="24" width="7" height="56" rx="3.5" fill="url(#ma-body)" stroke="#9aa5b3"/><rect x="50" y="24" width="7" height="56" rx="3.5" fill="url(#ma-body)" stroke="#9aa5b3"/><rect x="59" y="24" width="7" height="56" rx="3.5" fill="url(#ma-body)" stroke="#9aa5b3"/><rect x="68" y="24" width="7" height="56" rx="3.5" fill="url(#ma-body)" stroke="#9aa5b3"/><rect x="77" y="24" width="7" height="56" rx="3.5" fill="url(#ma-body)" stroke="#9aa5b3"/>
+<path d="M17.5 30v44" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M26.5 30v44" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M35.5 30v44" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M44.5 30v44" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M53.5 30v44" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M62.5 30v44" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M71.5 30v44" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M80.5 30v44" stroke="#fff" stroke-width="1.6" opacity=".65"/>
+<rect x="12" y="20" width="76" height="7" rx="3.5" fill="url(#ma-panel)" stroke="#9aa5b3"/>
+<rect x="12" y="78" width="76" height="7" rx="3.5" fill="url(#ma-panel)" stroke="#9aa5b3"/>
+<path d="M88 74h7M91.5 68v12" stroke="#b87333" stroke-width="3" stroke-linecap="round"/>
+<circle cx="88" cy="62" r="5" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="88" cy="62" r="3.1" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M88 62 L90.25 59.25" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/>
+<g class="fx"><path class="hotair" ${AN('rise')} d="M30 16q5-7 0-13M50 16q5-7 0-13M70 16q5-7 0-13"/></g>
+<circle class="led" cx="84" cy="23.5" r="2.1"/><circle cx="83.4" cy="22.9" r=".7" fill="#fff" opacity=".85"/>
 </svg>`,
   },
 
@@ -482,13 +493,16 @@ const APPLIANCES = {
     label: 'Sèche-serviettes', on: 'Chauffe', off: 'Éteint', threshold: 30,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  ${[14, 26, 38, 50, 62, 74].map((y) => `<rect class="heat" x="12" y="${y}" width="63" height="5" rx="2.5"/>`).join('')}
-  <rect class="mid" x="12" y="8" width="5" height="84" rx="2.5"/><rect class="mid" x="70" y="8" width="5" height="84" rx="2.5"/>
-  <rect x="24" y="35" width="40" height="30" rx="3" fill="#e8b4c8"/>
-  <path d="M24 44h40M24 54h40" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
-  <g class="fx">
-    <path ${AN('rise hotair')} d="M84 70q-3-4 0-8q3-4 0-8"/><path ${AN('rise hotair d2')} d="M92 66q-3-4 0-8q3-4 0-8"/>
-  </g>
+<ellipse class="floor" cx="50" cy="94" rx="28" ry="4.5"/>
+<path d="M24 88V80M76 88V80" stroke="#8a94a3" stroke-width="4" stroke-linecap="round"/>
+<rect x="22" y="16" width="56" height="5.5" rx="2.7" fill="url(#ma-metal)" stroke="#6b7685"/><rect x="22" y="26" width="56" height="5.5" rx="2.7" fill="url(#ma-metal)" stroke="#6b7685"/><rect x="22" y="36" width="56" height="5.5" rx="2.7" fill="url(#ma-metal)" stroke="#6b7685"/><rect x="22" y="46" width="56" height="5.5" rx="2.7" fill="url(#ma-metal)" stroke="#6b7685"/><rect x="22" y="56" width="56" height="5.5" rx="2.7" fill="url(#ma-metal)" stroke="#6b7685"/><rect x="22" y="66" width="56" height="5.5" rx="2.7" fill="url(#ma-metal)" stroke="#6b7685"/><rect x="22" y="76" width="56" height="5.5" rx="2.7" fill="url(#ma-metal)" stroke="#6b7685"/>
+<rect x="22" y="13" width="5" height="70" rx="2.5" fill="url(#ma-metal)"/>
+<rect x="73" y="13" width="5" height="70" rx="2.5" fill="url(#ma-metal)"/>
+<path d="M34 19h30v34q-15 6-30 0z" fill="#7cc4ff" opacity=".92"/>
+<path d="M34 27h30M34 45q15 6 30 0" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>
+<path d="M40 19v36M58 19v36" stroke="#5aa7dd" stroke-width="2" opacity=".7"/>
+<g class="fx"><path class="steam" ${AN('rise')} d="M42 12q4-6 0-10M58 12q4-6 0-10"/></g>
+<circle cx="82" cy="78" r="5" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="82" cy="78" r="3.1" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M82 78 L84.25 75.25" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><circle class="led" cx="82" cy="66" r="2.1"/><circle cx="81.4" cy="65.4" r=".7" fill="#fff" opacity=".85"/>
 </svg>`,
   },
 
@@ -496,17 +510,15 @@ const APPLIANCES = {
     label: 'Climatisation', on: 'Climatisation active', off: 'Éteinte', threshold: 50, lcd: lcdTemp,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="6" y="14" width="88" height="34" rx="8"/>
-  <rect class="panel" x="12" y="20" width="76" height="6" rx="3"/>
-  <rect class="dglass" x="12" y="39" width="76" height="6" rx="3"/>
-  <rect class="screen" x="68" y="28" width="18" height="8" rx="2"/>
-  <text class="lcd" x="77" y="34" font-size="5.5" data-lcd>--</text>
-  <circle class="led" cx="16" cy="32" r="2"/>
-  <g class="fx">
-    <path ${AN('fall air')} d="M20 48q-2 8 2 16"/><path ${AN('fall air d1')} d="M34 48q-2 8 2 16"/>
-    <path ${AN('fall air d2')} d="M48 48q-2 8 2 16"/><path ${AN('fall air d1')} d="M62 48q-2 8 2 16"/>
-    <path ${AN('fall air')} d="M76 48q-2 8 2 16"/>
-  </g>
+
+<rect class="dark" x="11" y="24" width="80" height="38" rx="11"/>
+<rect class="body" x="8" y="20" width="80" height="38" rx="11"/><path d="M14 51 L30.2 23 h10.080000000000002 L24.080000000000002 51z" fill="#fff" opacity=".13"/>
+<path d="M14 48h68" stroke="#c9d0da" stroke-width="1.8"/>
+<rect x="14" y="51" width="68" height="5" rx="2.5" fill="url(#ma-panel)" stroke="#9aa5b3"/>
+<path d="M20 51v5" stroke="#8a94a3" stroke-width="1.3"/><path d="M28 51v5" stroke="#8a94a3" stroke-width="1.3"/><path d="M36 51v5" stroke="#8a94a3" stroke-width="1.3"/><path d="M44 51v5" stroke="#8a94a3" stroke-width="1.3"/><path d="M52 51v5" stroke="#8a94a3" stroke-width="1.3"/><path d="M60 51v5" stroke="#8a94a3" stroke-width="1.3"/><path d="M68 51v5" stroke="#8a94a3" stroke-width="1.3"/><path d="M76 51v5" stroke="#8a94a3" stroke-width="1.3"/>
+<rect class="screen2" x="66" y="29" width="16" height="10" rx="2"/><text class="lcd" x="74.0" y="36.4" font-size="6" data-lcd>--</text><circle class="led" cx="18" cy="34" r="2.1"/><circle cx="17.4" cy="33.4" r=".7" fill="#fff" opacity=".85"/><rect x="24" y="30" width="30" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/><rect x="24" y="34" width="30" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/><rect x="24" y="38" width="30" height="1.8" rx=".9" fill="#9aa5b3" opacity=".75"/>
+<g class="fx"><path class="air" ${AN('flow')} d="M28 62q-4 12 2 24M50 63v25M72 62q4 12-2 24"/>
+<path ${AN('fall')} d="M39 72l3 5M61 72l-3 5" stroke="#bfe3f7" stroke-width="2" stroke-linecap="round"/></g>
 </svg>`,
   },
 
@@ -514,14 +526,16 @@ const APPLIANCES = {
     label: 'VMC', on: 'Ventilation active', off: 'Arrêtée', threshold: 10,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="mid" x="30" y="10" width="14" height="10" rx="2"/><rect class="mid" x="56" y="10" width="14" height="10" rx="2"/>
-  <rect class="body" x="12" y="20" width="76" height="60" rx="8"/>
-  <circle class="ring" cx="38" cy="50" r="20"/><circle class="dglass" cx="38" cy="50" r="16"/>
-  <g ${SP(38, 50, 'spin-f')}>${blades(38, 50, 14, 5, '#9aa5b3')}</g>
-  <circle class="mid" cx="38" cy="50" r="3"/>
-  <path d="M66 36h16M66 44h16M66 52h16M66 60h16" stroke="#aab3bf" stroke-width="2.5" stroke-linecap="round"/>
-  <circle class="led" cx="80" cy="28" r="2.5"/>
-  <g class="fx"><path ${AN('flow air')} d="M14 90H86"/></g>
+<ellipse class="floor" cx="50" cy="94" rx="32" ry="4.5"/>
+<path d="M14 30H4M86 30h10M50 14V4" stroke="url(#ma-metal)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="50" cy="52" r="34" fill="url(#ma-dark)" stroke="#11161d"/>
+<circle cx="50" cy="52" r="29" fill="#26313d" stroke="#5b6675"/>
+<g ${SP(50,52,'spin-m')}>${blades(50,52,24,7,'#7aa7d8')}</g>
+<circle cx="50" cy="52" r="8" fill="url(#ma-metal)" stroke="#6b7685"/>
+<circle cx="50" cy="52" r="3" fill="#3b4350"/>
+<circle cx="79.0" cy="52.0" r="1.6" fill="#c9d2dd"/><circle cx="70.5" cy="72.5" r="1.6" fill="#c9d2dd"/><circle cx="50.0" cy="81.0" r="1.6" fill="#c9d2dd"/><circle cx="29.5" cy="72.5" r="1.6" fill="#c9d2dd"/><circle cx="21.0" cy="52.0" r="1.6" fill="#c9d2dd"/><circle cx="29.5" cy="31.5" r="1.6" fill="#c9d2dd"/><circle cx="50.0" cy="23.0" r="1.6" fill="#c9d2dd"/><circle cx="70.5" cy="31.5" r="1.6" fill="#c9d2dd"/>
+<g class="fx"><path class="air" ${AN('flow')} d="M18 88q16-7 32 0t32 0"/></g>
+<circle class="led" cx="78" cy="26" r="2.1"/><circle cx="77.4" cy="25.4" r=".7" fill="#fff" opacity=".85"/>
 </svg>`,
   },
 
@@ -529,17 +543,17 @@ const APPLIANCES = {
     label: 'Pompe de piscine', on: 'Filtration en cours', off: 'À l’arrêt', threshold: 50,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="mid" x="2" y="72" width="96" height="9" rx="4"/>
-  <g class="fx"><path ${AN('flow')} d="M4 76.5H96" fill="none" stroke="#5fb4ff" stroke-width="3"/></g>
-  <rect class="body" x="58" y="38" width="36" height="32" rx="6"/>
-  <path d="M66 40v28M74 40v28M82 40v28M88 40v28" stroke="#c9d0da" stroke-width="2"/>
-  <circle class="body" cx="50" cy="58" r="14"/>
-  <circle class="dglass" cx="50" cy="58" r="10"/>
-  <g ${SP(50, 58, 'spin-f')}>${blades(50, 58, 9, 5, '#6fb7ec')}</g>
-  <rect class="glass" x="10" y="44" width="26" height="30" rx="5"/>
-  <rect class="water" x="12" y="58" width="22" height="14" rx="3" opacity=".5"/>
-  <path d="M16 50h14M16 56h14M16 62h14M16 68h14" stroke="#9fc6e6" stroke-width="1.2"/>
-  <rect class="mid" x="8" y="40" width="30" height="6" rx="3"/>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<path d="M12 44H4M76 36h16v14" fill="none" stroke="#7cc4ff" stroke-width="7" stroke-linecap="round"/>
+<rect x="14" y="30" width="34" height="42" rx="8" fill="url(#ma-glass)" stroke="#6b9dbd"/>
+<path class="water" opacity=".65" d="M16 52q8-5 16 0t14 0v18H16z"/>
+<g class="fx"><circle ${AN('rise')} cx="26" cy="64" r="2.4" fill="#dff3ff"/><circle ${AN('rise d1')} cx="36" cy="66" r="1.8" fill="#dff3ff"/></g>
+<rect class="dark" x="48" y="38" width="38" height="34" rx="8"/>
+<path d="M54 42v26" stroke="#5b6675" stroke-width="2.4"/><path d="M60 42v26" stroke="#5b6675" stroke-width="2.4"/><path d="M66 42v26" stroke="#5b6675" stroke-width="2.4"/><path d="M72 42v26" stroke="#5b6675" stroke-width="2.4"/><path d="M78 42v26" stroke="#5b6675" stroke-width="2.4"/>
+<circle cx="67" cy="55" r="10" fill="#26313d" stroke="#8a94a3"/>
+<g ${SP(67,55,'spin-f')}>${blades(67,55,8,5,'#9aa5b3')}</g>
+<rect class="dark" x="18" y="74" width="64" height="8" rx="3"/>
+<rect class="screen2" x="38" y="84" width="24" height="10" rx="2"/><text class="lcd" x="50.0" y="91.4" font-size="6.5" data-lcd>--</text><circle class="led" cx="80" cy="44" r="2.1"/><circle cx="79.4" cy="43.4" r=".7" fill="#fff" opacity=".85"/><g class="screw"><circle cx="52" cy="42" r="1.7"/><path d="M51 42h2M52 41v2"/></g><g class="screw"><circle cx="82" cy="42" r="1.7"/><path d="M81 42h2M82 41v2"/></g><g class="screw"><circle cx="52" cy="68" r="1.7"/><path d="M51 68h2M52 67v2"/></g><g class="screw"><circle cx="82" cy="68" r="1.7"/><path d="M81 68h2M82 67v2"/></g>
 </svg>`,
   },
 
@@ -549,22 +563,17 @@ const APPLIANCES = {
     activeStates: ['on', 'playing', 'paused', 'idle', 'buffering'],
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="tvg" x1="0" y1="0" x2=".5" y2="0" spreadMethod="repeat">
-      <stop offset="0" stop-color="#ff5ea8"/><stop offset=".33" stop-color="#5eb8ff"/>
-      <stop offset=".66" stop-color="#7cffb0"/><stop offset="1" stop-color="#ff5ea8"/>
-    </linearGradient>
-    <clipPath id="tvc"><rect x="9" y="21" width="82" height="48" rx="2"/></clipPath>
-  </defs>
-  <rect class="dark" x="6" y="18" width="88" height="54" rx="4"/>
-  <rect x="9" y="21" width="82" height="48" rx="2" fill="#10151c"/>
-  <g class="fx" clip-path="url(#tvc)">
-    <rect ${AN('pan')} x="9" y="21" width="164" height="48" fill="url(#tvg)"/>
-    <circle ${AN('slide')} cx="50" cy="45" r="11" fill="#fff" fill-opacity=".3"/>
-  </g>
-  <text class="lcd" x="50" y="48.5" font-size="9" style="fill:#fff" data-lcd>--</text>
-  <path class="mid" d="M40 72h20l4 11H36z"/><rect class="mid" x="28" y="83" width="44" height="4" rx="2"/>
-  <circle class="led" cx="50" cy="70" r="1.3"/>
+<ellipse class="floor" cx="50" cy="95" rx="34" ry="4.5"/>
+<rect class="dark" x="8" y="14" width="84" height="54" rx="5"/>
+<rect x="11" y="17" width="78" height="48" rx="3" fill="#101a26"/>
+<path d="M11 52q20-18 38-8t40-16v37H11z" fill="#1d4e6e"/>
+<circle cx="70" cy="30" r="7" fill="url(#ma-glow)"/>
+<path d="M11 58q24-12 44-4t34-8v19H11z" fill="#2e7d5b"/>
+<g class="fx"><path ${AN('pan')} d="M-30 24h18M-52 34h26M-24 44h14" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round"/></g>
+<path class="shine" d="M20 65 L44 17h9L31 65z"/>
+<rect x="44" y="68" width="12" height="12" fill="url(#ma-dark)"/>
+<path d="M28 84h44l4 6H24z" fill="url(#ma-dark)"/>
+<rect class="screen2" x="38" y="86" width="24" height="9" rx="2"/><text class="lcd" x="50.0" y="92.4" font-size="6" data-lcd>--</text><circle class="led" cx="84" cy="72" r="2.1"/><circle cx="83.4" cy="71.4" r=".7" fill="#fff" opacity=".85"/>
 </svg>`,
   },
 
@@ -572,18 +581,16 @@ const APPLIANCES = {
     label: 'Baie homelab', on: 'Sous tension', off: 'Hors tension', threshold: 20, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="dark" x="16" y="4" width="68" height="92" rx="4"/>
-  <rect class="unit" x="21" y="9" width="58" height="17" rx="2"/>
-  <rect class="screen" x="45" y="13" width="28" height="9" rx="1.5"/>
-  <text class="lcd" x="59" y="19.6" font-size="6" data-lcd>--</text>
-  <circle class="led" cx="27" cy="17.5" r="1.8"/><circle ${AN('blink led')} cx="33" cy="17.5" r="1.8"/>
-  <rect class="unit" x="21" y="30" width="58" height="17" rx="2"/>
-  <circle cx="35" cy="38.5" r="6.5" fill="#1b2733"/><g ${SP(35, 38.5, 'spin-f')}>${blades(35, 38.5, 6, 5, '#8a94a3')}</g>
-  <circle cx="63" cy="38.5" r="6.5" fill="#1b2733"/><g ${SP(63, 38.5, 'spin-f')}>${blades(63, 38.5, 6, 5, '#8a94a3')}</g>
-  <rect class="unit" x="21" y="51" width="58" height="17" rx="2"/>
-  ${[0, 1, 2, 3].map((i) => `<rect x="${25 + i * 13.5}" y="55" width="11" height="9" rx="1.5" fill="#1b2733"/><circle ${AN('blink led d' + (i % 3 + 1))} cx="${27.5 + i * 13.5}" cy="60" r="1.2"/>`).join('')}
-  <rect class="unit" x="21" y="72" width="58" height="17" rx="2"/>
-  ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${26 + i * 8.5}" y="77" width="6" height="6" rx="1" fill="#1b2733"/><circle ${AN('blink led d' + (i % 3 + 1))} cx="${29 + i * 8.5}" cy="86" r="1"/>`).join('')}
+<ellipse class="floor" cx="50" cy="94" rx="30" ry="4.5"/>
+<rect class="dark" x="24" y="8" width="54" height="84" rx="6"/>
+<rect x="21" y="5" width="54" height="84" rx="6" fill="#202833" stroke="#11161d"/>
+<rect x="26" y="11" width="44" height="12" rx="2.5" fill="url(#ma-dark)" stroke="#46505e"/><rect x="26" y="26" width="44" height="12" rx="2.5" fill="url(#ma-dark)" stroke="#46505e"/><rect x="26" y="41" width="44" height="12" rx="2.5" fill="url(#ma-dark)" stroke="#46505e"/><rect x="26" y="56" width="44" height="12" rx="2.5" fill="url(#ma-dark)" stroke="#46505e"/><rect x="26" y="71" width="44" height="12" rx="2.5" fill="url(#ma-dark)" stroke="#46505e"/>
+<rect x="31" y="14.0" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="31" y="17.4" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="31" y="29.0" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="31" y="32.4" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="31" y="44.0" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="31" y="47.4" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="31" y="59.0" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="31" y="62.4" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="31" y="74.0" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="31" y="77.4" width="20" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/>
+<circle class="led" cx="64" cy="17" r="1.9"/><circle class="led" cx="64" cy="32" r="1.9"/><circle class="led" cx="64" cy="47" r="1.9"/><circle class="led" cx="64" cy="62" r="1.9"/><circle class="led" cx="64" cy="77" r="1.9"/>
+<circle ${AN('blink d0')} cx="58" cy="17" r="1.5" fill="#ffb300"/><circle ${AN('blink d1')} cx="58" cy="32" r="1.5" fill="#ffb300"/><circle ${AN('blink d2')} cx="58" cy="47" r="1.5" fill="#ffb300"/><circle ${AN('blink d0')} cx="58" cy="62" r="1.5" fill="#ffb300"/><circle ${AN('blink d1')} cx="58" cy="77" r="1.5" fill="#ffb300"/>
+<path d="M26 86h44" stroke="#46505e" stroke-width="1.6"/>
+<rect class="screen2" x="36" y="80" width="24" height="9" rx="2"/><text class="lcd" x="48.0" y="86.4" font-size="6" data-lcd>--</text>
+<g class="screw"><circle cx="24" cy="9" r="1.7"/><path d="M23 9h2M24 8v2"/></g><g class="screw"><circle cx="72" cy="9" r="1.7"/><path d="M71 9h2M72 8v2"/></g><g class="screw"><circle cx="24" cy="85" r="1.7"/><path d="M23 85h2M24 84v2"/></g><g class="screw"><circle cx="72" cy="85" r="1.7"/><path d="M71 85h2M72 84v2"/></g>
 </svg>`,
     css: `.unit{fill:#2d3642;stroke:#4b5666}`,
   },
@@ -592,15 +599,15 @@ const APPLIANCES = {
     label: 'PC fixe', on: 'Allumé', off: 'Éteint', threshold: 30, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="dark" x="26" y="6" width="48" height="88" rx="5"/>
-  <rect x="31" y="11" width="38" height="78" rx="3" fill="#10151c"/>
-  ${[[23, '#ff4fd8'], [44, '#4fd8ff'], [65, '#7cff7c']].map(([y, c], i) => `
-  <circle cx="50" cy="${y}" r="10" fill="#1b2733" stroke="#4b5666"/>
-  <g ${SP(50, y, 'spin-f')}>${blades(50, y, 9, 7, '#6b7685')}</g>
-  <g class="fx"><circle ${AN('pulse d' + i)} cx="50" cy="${y}" r="10" fill="none" stroke="${c}" stroke-width="1.8"/></g>`).join('')}
-  <rect x="31" y="77" width="38" height="12" fill="#1b2733"/>
-  <text class="lcd" x="50" y="85" font-size="6" data-lcd>--</text>
-  <circle class="led" cx="50" cy="8.5" r="1.5"/>
+<ellipse class="floor" cx="50" cy="94" rx="28" ry="4.5"/>
+<rect class="dark" x="28" y="7" width="46" height="86" rx="6"/>
+<rect x="25" y="4" width="46" height="86" rx="6" fill="#141a22" stroke="#05080c"/>
+<rect x="29" y="8" width="38" height="66" rx="4" fill="#0d141d" stroke="#33404f"/>
+<circle cx="48" cy="21" r="10.5" fill="#1b2733" stroke="#4b5666"/><g ${SP(48,21,"spin-f")}>${blades(48,21,9,7,"#6b7685")}</g><g class="fx"><circle ${AN("pulse d0")} cx="48" cy="21" r="10.5" fill="none" stroke="#ff4fd8" stroke-width="1.9"/></g><circle cx="48" cy="43" r="10.5" fill="#1b2733" stroke="#4b5666"/><g ${SP(48,43,"spin-f")}>${blades(48,43,9,7,"#6b7685")}</g><g class="fx"><circle ${AN("pulse d1")} cx="48" cy="43" r="10.5" fill="none" stroke="#4fd8ff" stroke-width="1.9"/></g><circle cx="48" cy="65" r="10.5" fill="#1b2733" stroke="#4b5666"/><g ${SP(48,65,"spin-f")}>${blades(48,65,9,7,"#6b7685")}</g><g class="fx"><circle ${AN("pulse d2")} cx="48" cy="65" r="10.5" fill="none" stroke="#7cff7c" stroke-width="1.9"/></g>
+<path class="shine" d="M33 72 L48 9h6L40 72z"/>
+<rect x="29" y="76" width="38" height="11" fill="#1b2733"/>
+<rect class="screen2" x="36" y="77.5" width="24" height="8.5" rx="2"/><text class="lcd" x="48.0" y="83.4" font-size="6" data-lcd>--</text>
+<circle class="led" cx="48" cy="6.5" r="2.1"/><circle cx="47.4" cy="5.9" r=".7" fill="#fff" opacity=".85"/><g class="screw"><circle cx="28" cy="8" r="1.7"/><path d="M27 8h2M28 7v2"/></g><g class="screw"><circle cx="68" cy="8" r="1.7"/><path d="M67 8h2M68 7v2"/></g><g class="screw"><circle cx="28" cy="86" r="1.7"/><path d="M27 86h2M28 85v2"/></g><g class="screw"><circle cx="68" cy="86" r="1.7"/><path d="M67 86h2M68 85v2"/></g>
 </svg>`,
   },
 
@@ -610,17 +617,21 @@ const APPLIANCES = {
     lcd: (v) => (v.power !== null ? `${Math.round(v.power)}W` : '--'),
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="22" y="8" width="56" height="84" rx="6"/>
-  <rect x="22" y="8" width="56" height="14" rx="6" fill="#8bc34a"/><rect x="22" y="16" width="56" height="6" fill="#8bc34a"/>
-  <text x="50" y="18.5" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="sans-serif">linky</text>
-  <rect class="screen" x="28" y="28" width="44" height="20" rx="2"/>
-  <text class="lcd" x="50" y="42" font-size="11" data-lcd>--</text>
-  <circle class="led" cx="34" cy="58" r="2.5"/>
-  <circle ${AN('blink led2')} cx="46" cy="58" r="2.5"/>
-  <circle class="mid" cx="66" cy="58" r="3"/>
-  <rect class="dark" x="30" y="72" width="40" height="14" rx="2"/>
-  <path d="M38 76v6M50 76v6M62 76v6" stroke="#8a94a3" stroke-width="2"/>
-  <g class="fx"><path ${AN('flow')} d="M50 98V88" fill="none" stroke="#ffb300" stroke-width="2.4"/></g>
+<ellipse class="floor" cx="50" cy="95" rx="28" ry="4.5"/>
+<rect class="dark" x="25" y="9" width="54" height="84" rx="7"/>
+<rect class="body" x="22" y="6" width="54" height="84" rx="7"/><path d="M27 81 L36.9 9 h6.16 L33.16 81z" fill="#fff" opacity=".13"/>
+<path d="M22 13a7 7 0 0 1 7-7h40a7 7 0 0 1 7 7v7H22z" fill="#7fb84a"/>
+<path d="M22 20h54" stroke="#5d9436" stroke-width="1.6"/>
+<text x="49" y="17" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="sans-serif">linky</text>
+<rect class="screen2" x="28" y="26" width="42" height="18" rx="2.5"/>
+<text class="lcd" x="49" y="39" font-size="10.5" data-lcd>--</text>
+<path d="M31 29l10 12" stroke="#fff" stroke-width="2" opacity=".16"/>
+<circle class="led" cx="34" cy="58" r="2.1"/><circle cx="33.4" cy="57.4" r=".7" fill="#fff" opacity=".85"/><circle ${AN('blink led2')} cx="46" cy="58" r="2.5"/>
+<circle cx="66" cy="58" r="3.4" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="65.3" cy="57.2" r="1.19" fill="#fff" opacity=".8"/>
+<rect class="dark" x="30" y="70" width="40" height="16" rx="3"/>
+<path d="M38 74v8M50 74v8M62 74v8" stroke="#8a94a3" stroke-width="2.2"/>
+<g class="fx"><path ${AN('flow')} d="M50 98V88" fill="none" stroke="#ffb300" stroke-width="2.6"/></g>
+<g class="screw"><circle cx="26" cy="24" r="1.7"/><path d="M25 24h2M26 23v2"/></g><g class="screw"><circle cx="72" cy="24" r="1.7"/><path d="M71 24h2M72 23v2"/></g><g class="screw"><circle cx="26" cy="86" r="1.7"/><path d="M25 86h2M26 85v2"/></g><g class="screw"><circle cx="72" cy="86" r="1.7"/><path d="M71 86h2M72 85v2"/></g>
 </svg>`,
     css: `.led2{fill:#9aa5b3}.on .led2{fill:#ffb300}`,
   },
@@ -643,15 +654,21 @@ const APPLIANCES = {
     },
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="22" y="6" width="56" height="88" rx="6"/>
-  <rect x="22" y="6" width="56" height="14" rx="6" fill="#8bc34a"/><rect x="22" y="14" width="56" height="6" fill="#8bc34a"/>
-  <text x="50" y="16.5" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="sans-serif">linky</text>
-  <rect class="screen" x="28" y="25" width="44" height="17" rx="2"/>
-  <text class="lcd" x="50" y="37.5" font-size="10" data-lcd>--</text>
-  <text class="tlabel" x="38" y="51">AUJ.</text><text class="tlabel" x="62" y="51">DEM.</text>
-  <circle class="tday" cx="38" cy="62" r="9"/><circle class="tday2" cx="62" cy="62" r="9"/>
-  <rect class="hpc" x="34" y="76" width="32" height="12" rx="6"/>
-  <text class="hpctxt" x="50" y="85" data-hphc>--</text>
+<ellipse class="floor" cx="50" cy="95" rx="28" ry="4.5"/>
+<rect class="dark" x="25" y="9" width="54" height="84" rx="7"/>
+<rect class="body" x="22" y="6" width="54" height="84" rx="7"/><path d="M27 81 L36.9 9 h6.16 L33.16 81z" fill="#fff" opacity=".13"/>
+<path d="M22 13a7 7 0 0 1 7-7h40a7 7 0 0 1 7 7v7H22z" fill="#7fb84a"/>
+<path d="M22 20h54" stroke="#5d9436" stroke-width="1.6"/>
+<text x="49" y="17" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="sans-serif">linky</text>
+<rect class="screen2" x="28" y="26" width="42" height="18" rx="2.5"/>
+<text class="lcd" x="49" y="39" font-size="10.5" data-lcd>--</text>
+<path d="M31 29l10 12" stroke="#fff" stroke-width="2" opacity=".16"/>
+<text class="tlabel" x="38" y="55">AUJ.</text><text class="tlabel" x="62" y="55">DEM.</text>
+<circle class="tday" cx="38" cy="66" r="9" fill="#2f7bff"/><circle class="tday2" cx="62" cy="66" r="9" fill="#ff3b30"/>
+<circle cx="35" cy="63" r="2.6" fill="#fff" opacity=".55"/><circle cx="59" cy="63" r="2.6" fill="#fff" opacity=".55"/>
+<rect class="hpc" fill="#dde2e9" x="34" y="80" width="32" height="11" rx="5.5"/>
+<text class="hpctxt" x="50" y="88.4" data-hphc>--</text>
+<g class="screw"><circle cx="26" cy="24" r="1.7"/><path d="M25 24h2M26 23v2"/></g><g class="screw"><circle cx="72" cy="24" r="1.7"/><path d="M71 24h2M72 23v2"/></g><g class="screw"><circle cx="26" cy="86" r="1.7"/><path d="M25 86h2M26 85v2"/></g><g class="screw"><circle cx="72" cy="86" r="1.7"/><path d="M71 86h2M72 85v2"/></g>
 </svg>`,
     css: `.tlabel{font:600 5px sans-serif;text-anchor:middle;fill:#6b7685}
 .tday{fill:var(--t1,#9aa5b3);stroke:#8a94a3;stroke-width:1.2}
@@ -666,14 +683,18 @@ const APPLIANCES = {
       svg.style.setProperty('--p', Math.max(0, Math.min(1, (v.prog ?? 50) / 100))),
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="mid" x="28" y="16" width="12" height="8" rx="2"/><rect class="mid" x="60" y="16" width="12" height="8" rx="2"/>
-  <rect class="body" x="14" y="24" width="72" height="68" rx="8"/>
-  <rect class="dglass" x="20" y="32" width="60" height="46" rx="4"/>
-  <rect class="lvl" x="22" y="34" width="56" height="42" rx="3"/>
-  <path d="M22 44.5h56M22 55h56M22 65.5h56" stroke="#26313d" stroke-width="1.5"/>
-  <g class="fx"><path ${AN('pulse')} d="M52 38L42 56H50L47 72L60 50H52Z" fill="#fff"/></g>
-  <rect class="screen" x="36" y="81" width="28" height="8" rx="2"/>
-  <text class="lcd" x="50" y="87.2" font-size="6" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<path d="M14 22 L34 8h32l20 14z" fill="#1d4e6e" stroke="#12344a"/>
+<path d="M24 11 L18 21" stroke="#7cc4ff" stroke-width="1.4" opacity=".8"/><path d="M37 11 L31 21" stroke="#7cc4ff" stroke-width="1.4" opacity=".8"/><path d="M50 11 L44 21" stroke="#7cc4ff" stroke-width="1.4" opacity=".8"/><path d="M63 11 L57 21" stroke="#7cc4ff" stroke-width="1.4" opacity=".8"/><path d="M76 11 L70 21" stroke="#7cc4ff" stroke-width="1.4" opacity=".8"/>
+<circle cx="82" cy="12" r="6" fill="url(#ma-glow)"/>
+<rect class="mid" x="29" y="25" width="12" height="8" rx="2"/><rect class="mid" x="59" y="25" width="12" height="8" rx="2"/>
+<rect class="dark" x="16" y="34" width="70" height="56" rx="9"/>
+<rect class="body" x="13" y="31" width="70" height="56" rx="9"/><path d="M18 80 L30.6 34 h7.840000000000001 L25.84 80z" fill="#fff" opacity=".13"/>
+<rect x="19" y="38" width="58" height="38" rx="5" fill="#20303f"/>
+<rect class="lvl" fill="#4cd964" x="21" y="40" width="54" height="34" rx="4"/>
+<path d="M21 48.5h54M21 57h54M21 65.5h54" stroke="#20303f" stroke-width="1.6"/>
+<g class="fx"><path ${AN('pulse')} d="M52 43L42 59h8l-3 14 13-20h-8z" fill="#fff"/></g>
+<rect class="screen2" x="35" y="79" width="26" height="9" rx="2"/><text class="lcd" x="48.0" y="85.4" font-size="6.5" data-lcd>--</text><circle class="led" cx="74" cy="83" r="2.1"/><circle cx="73.4" cy="82.4" r=".7" fill="#fff" opacity=".85"/><g class="screw"><circle cx="17" cy="35" r="1.7"/><path d="M16 35h2M17 34v2"/></g><g class="screw"><circle cx="79" cy="35" r="1.7"/><path d="M78 35h2M79 34v2"/></g><g class="screw"><circle cx="17" cy="83" r="1.7"/><path d="M16 83h2M17 82v2"/></g><g class="screw"><circle cx="79" cy="83" r="1.7"/><path d="M78 83h2M79 82v2"/></g>
 </svg>`,
     css: `svg{--p:.5}.lvl{fill:#4cd964;transform-box:view-box;transform-origin:50px 76px;
   transform:scaleY(var(--p));transition:transform 1s ease}`,
@@ -684,15 +705,20 @@ const APPLIANCES = {
     lcd: (v) => (v.on && v.power !== null ? `${v.fmt(v.power / 1000)}kW` : '--'),
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="8" y="14" width="26" height="58" rx="6"/>
-  <circle ${AN('pulse ledring')} cx="21" cy="30" r="7" fill="none" stroke-width="3"/>
-  <rect class="screen" x="12" y="44" width="18" height="9" rx="2"/>
-  <text class="lcd" x="21" y="50.6" font-size="5.5" data-lcd>--</text>
-  <path d="M34 62C48 62 44 77 58 77" fill="none" stroke="#3b4350" stroke-width="3" stroke-linecap="round"/>
-  <g class="fx"><path ${AN('flow')} d="M34 62C48 62 44 77 58 77" fill="none" stroke="#4cd964" stroke-width="1.6"/></g>
-  <path d="M58 84V76Q58 71 63 70L70 62Q71 60 74 60H86Q89 60 91 63L95 70Q98 71 98 76V84Z" fill="#6aa5e8"/>
-  <path class="glass" d="M72 63H86L90 69H68Z"/>
-  <circle cx="68" cy="85" r="5" fill="#3b4350"/><circle cx="90" cy="85" r="5" fill="#3b4350"/>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect class="dark" x="10" y="16" width="28" height="60" rx="8"/>
+<rect class="body" x="7" y="12" width="28" height="60" rx="8"/><path d="M11 65 L16.85 15 h3.6400000000000006 L14.64 65z" fill="#fff" opacity=".13"/>
+<circle cx="21" cy="30" r="8.5" fill="#26313d"/>
+<circle ${AN('pulse ledring')} cx="21" cy="30" r="7" fill="none" stroke-width="3"/>
+<path d="M22 24l-4 7h4l-2 6 6-8h-4z" fill="#ffd54a"/>
+<rect class="screen2" x="11" y="44" width="20" height="10" rx="2"/><text class="lcd" x="21.0" y="51.4" font-size="5.5" data-lcd>--</text><circle cx="15" cy="62" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="14.3" cy="61.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="26" cy="62" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="25.3" cy="61.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><g class="screw"><circle cx="11" cy="16" r="1.7"/><path d="M10 16h2M11 15v2"/></g><g class="screw"><circle cx="31" cy="16" r="1.7"/><path d="M30 16h2M31 15v2"/></g><g class="screw"><circle cx="11" cy="68" r="1.7"/><path d="M10 68h2M11 67v2"/></g><g class="screw"><circle cx="31" cy="68" r="1.7"/><path d="M30 68h2M31 67v2"/></g>
+<path d="M35 64C50 64 45 80 60 80" fill="none" stroke="#26313d" stroke-width="4" stroke-linecap="round"/>
+<g class="fx"><path ${AN('flow')} d="M35 64C50 64 45 80 60 80" fill="none" stroke="#4cd964" stroke-width="1.8"/></g>
+<path d="M58 86V77q0-5 5-6l7-8q1.4-2 4-2h12q3 0 5 3l4 7q3 1 3 6v9z" fill="url(#ma-glass)" stroke="#5b87a8"/>
+<path d="M72 64h12l4 6H68z" fill="#20303f"/>
+<circle cx="68" cy="87" r="5.5" fill="#26313d"/><circle cx="68" cy="87" r="2.4" fill="#c9d2dd"/>
+<circle cx="90" cy="87" r="5.5" fill="#26313d"/><circle cx="90" cy="87" r="2.4" fill="#c9d2dd"/>
+<rect x="60" y="72" width="7" height="3" rx="1.5" fill="#ffd54a"/>
 </svg>`,
     css: `.ledring{stroke:#9aa5b3}.on .ledring{stroke:#4cd964}`,
   },
@@ -702,15 +728,21 @@ const APPLIANCES = {
     label: 'Robot aspirateur', battery: true, on: 'Nettoyage en cours', off: 'À la base', threshold: 5, lcd: lcdPct,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="6" y="6" width="88" height="88" rx="8"/>
-  <g ${AN('roam')}>
-    <circle cx="50" cy="50" r="16" fill="#3b4350" stroke="#8a94a3"/>
-    <circle cx="50" cy="50" r="10.5" fill="#4b5666"/>
-    <circle cx="50" cy="44" r="4.5" fill="#cfd5dd"/>
-    <text class="lcd" x="50" y="57" font-size="5.5" style="fill:#fff" data-lcd>--</text>
-    <g ${SP(37, 40, 'spin-f')}><path d="M37 40l-5-3M37 40l4-5M37 40l3 5" stroke="#ff8a3d" stroke-width="1.6" stroke-linecap="round"/></g>
-    <circle class="led" cx="60" cy="42" r="2"/>
-  </g>
+
+<rect x="5" y="5" width="90" height="90" rx="9" fill="#2b3440"/>
+<path d="M5 30h90M5 58h90M32 5v90M64 5v90" stroke="#39434f" stroke-width="1.6"/>
+<rect x="72" y="10" width="18" height="22" rx="3" fill="url(#ma-dark)"/><circle class="led" cx="81" cy="17" r="2"/>
+<g ${AN('roam')}>
+<ellipse cx="50" cy="68" rx="19" ry="4" fill="#000" opacity=".35"/>
+<circle cx="50" cy="50" r="18" fill="url(#ma-dark)" stroke="#8a94a3" stroke-width="1.4"/>
+<circle cx="50" cy="50" r="13" fill="#39434f" stroke="#5b6675"/>
+<path d="M35 43a17 17 0 0 1 12-9" fill="none" stroke="#fff" stroke-width="2.4" opacity=".35" stroke-linecap="round"/>
+<circle cx="50" cy="42" r="5.5" fill="url(#ma-panel)" stroke="#8a94a3"/>
+<circle cx="50" cy="42" r="2.4" fill="#26313d"/>
+<text class="lcd" x="50" y="59" font-size="5.5" style="fill:#fff" data-lcd>--</text>
+<g ${SP(36,62,'spin-f')}><path d="M36 62l-6-3M36 62l4-6M36 62l4 6" stroke="#ff8a3d" stroke-width="1.8" stroke-linecap="round"/></g>
+<circle class="led" cx="62" cy="40" r="2.1"/><circle cx="61.4" cy="39.4" r=".7" fill="#fff" opacity=".85"/><circle cx="40" cy="58" r="2.2" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="39.3" cy="57.2" r="0.77" fill="#fff" opacity=".8"/>
+</g>
 </svg>`,
   },
 
@@ -718,18 +750,22 @@ const APPLIANCES = {
     label: 'Robot tondeuse', battery: true, on: 'Tonte en cours', off: 'À la base', threshold: 5,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect width="100" height="100" fill="#dff1ff"/>
-  <g ${AN('slide')}>
-    <path d="M22 70Q22 54 40 52H66Q80 52 80 66V72H22Z" fill="#ff8a3d"/>
-    <rect x="30" y="56" width="22" height="6" rx="3" fill="#ffd9b8"/>
-    <rect x="56" y="49" width="10" height="4" rx="2" fill="#e04b3a"/>
-    <circle class="led" cx="72" cy="60" r="2.5"/>
-    <rect x="40" y="76" width="22" height="2" fill="#8a94a3"/>
-    <circle cx="34" cy="72" r="9" fill="#3b4350"/>
-    <g ${SP(34, 72)}><path d="M34 63v18M25 72h18" stroke="#8a94a3" stroke-width="2"/></g>
-    <circle cx="70" cy="74" r="6" fill="#3b4350"/>
-  </g>
-  <path d="M0 76${'l4-7 4 7'.repeat(12)}L100 76V100H0Z" fill="#6dbb4a"/>
+
+<rect x="4" y="58" width="92" height="38" rx="7" fill="#4e8a45"/>
+<path d="M8 66q10-6 20 0t20 0 20 0 20 0M8 82q10-6 20 0t20 0 20 0 20 0" fill="none" stroke="#69a85c" stroke-width="3"/>
+<g fill="#7fc067"><path d="M10 94l2-8 2 8z"/><path d="M19 94l2-8 2 8z"/><path d="M28 94l2-8 2 8z"/><path d="M37 94l2-8 2 8z"/><path d="M46 94l2-8 2 8z"/><path d="M55 94l2-8 2 8z"/><path d="M64 94l2-8 2 8z"/><path d="M73 94l2-8 2 8z"/><path d="M82 94l2-8 2 8z"/><path d="M91 94l2-8 2 8z"/></g>
+<rect x="74" y="18" width="20" height="42" rx="4" fill="url(#ma-dark)"/><circle class="led" cx="84" cy="26" r="2.2"/>
+<g ${AN('roam')}>
+<ellipse cx="46" cy="76" rx="30" ry="5" fill="#000" opacity=".3"/>
+<path d="M16 70q0-20 24-24h16q18 2 20 18l1 8H18z" fill="#3f9e4d" stroke="#2c7038" stroke-width="1.4"/>
+<path d="M24 58q14-9 34-7" fill="none" stroke="#fff" stroke-width="2.6" opacity=".4" stroke-linecap="round"/>
+<rect x="34" y="50" width="26" height="10" rx="4" fill="#2c7038"/>
+<rect class="screen2" x="38" y="51.5" width="18" height="7.5" rx="2"/><text class="lcd" x="47.0" y="56.4" font-size="5" data-lcd>--</text>
+<circle cx="28" cy="73" r="8" fill="#26313d"/><circle cx="28" cy="73" r="3.4" fill="#c9d2dd"/>
+<circle cx="64" cy="73" r="8" fill="#26313d"/><circle cx="64" cy="73" r="3.4" fill="#c9d2dd"/>
+<path d="M20 66h54" stroke="#2c7038" stroke-width="2"/>
+<circle class="led" cx="70" cy="56" r="2.1"/><circle cx="69.4" cy="55.4" r=".7" fill="#fff" opacity=".85"/>
+</g>
 </svg>`,
   },
 
@@ -737,15 +773,19 @@ const APPLIANCES = {
     label: 'Ventilateur', on: 'En marche', off: 'Arrêté', threshold: 5,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="mid" x="47" y="68" width="6" height="20" rx="2"/>
-  <ellipse class="mid" cx="50" cy="91" rx="22" ry="5"/>
-  <circle class="led" cx="50" cy="91" r="2"/>
-  <circle cx="50" cy="38" r="30" fill="#f2f4f7" fill-opacity=".5" stroke="#aab3bf" stroke-width="2.5"/>
-  <g ${SP(50, 38, 'spin-f')}>${blades(50, 38, 24, 3, '#7aa7d8')}</g>
-  <circle cx="50" cy="38" r="20" fill="none" stroke="#c9d0da" stroke-width="1.2"/>
-  <circle cx="50" cy="38" r="10" fill="none" stroke="#c9d0da" stroke-width="1.2"/>
-  <path d="M50 8v60M20 38h60" stroke="#c9d0da" stroke-width="1.2"/>
-  <circle class="mid" cx="50" cy="38" r="5"/>
+<ellipse class="floor" cx="50" cy="94" rx="28" ry="4.5"/>
+<rect class="dark" x="46" y="66" width="8" height="22" rx="3"/>
+<ellipse cx="50" cy="90" rx="20" ry="5" fill="url(#ma-dark)"/>
+<circle cx="42" cy="90" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="41.3" cy="89.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="50" cy="90" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="49.3" cy="89.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="58" cy="90" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="57.3" cy="89.2" r="0.9099999999999999" fill="#fff" opacity=".8"/>
+<circle cx="50" cy="38" r="32" fill="#eef3f8" fill-opacity=".55" stroke="#aab3bf" stroke-width="2.5"/>
+<g ${SP(50,38,'spin-f')}>${blades(50,38,26,3,'#7aa7d8')}</g>
+<circle cx="50" cy="38" r="22" fill="none" stroke="#c9d0da" stroke-width="1.2"/>
+<circle cx="50" cy="38" r="13" fill="none" stroke="#c9d0da" stroke-width="1.2"/>
+<path d="M50 6v64M18 38h64M27 15l46 46M73 15L27 61" stroke="#c9d0da" stroke-width="1.1"/>
+<circle cx="50" cy="38" r="6.5" fill="url(#ma-metal)" stroke="#6b7685"/>
+<circle cx="50" cy="38" r="2.4" fill="#3b4350"/>
+<g class="fx"><path class="air" ${AN('flow')} d="M84 26q8 6 0 12M88 44q8 6 0 12"/></g>
+<circle class="led" cx="50" cy="72" r="2.1"/><circle cx="49.4" cy="71.4" r=".7" fill="#fff" opacity=".85"/>
 </svg>`,
   },
 
@@ -753,17 +793,19 @@ const APPLIANCES = {
     label: 'Chargeur d’outils', battery: true, on: 'En charge', off: 'Libre', threshold: 5, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="10" y="64" width="80" height="26" rx="6"/>
-  <rect class="dglass" x="22" y="58" width="42" height="12" rx="3"/>
-  <rect x="26" y="24" width="44" height="36" rx="4" fill="#f5c518" stroke="#b58a00" stroke-width="1.5"/>
-  <rect x="26" y="50" width="44" height="10" rx="3" fill="#3b4350"/>
-  <rect ${AN('blink bar')} x="33" y="30" width="8" height="12" rx="1.5"/>
-  <rect ${AN('blink bar d1')} x="45" y="30" width="8" height="12" rx="1.5"/>
-  <rect ${AN('blink bar d2')} x="57" y="30" width="8" height="12" rx="1.5"/>
-  <circle class="led" cx="78" cy="70" r="3"/>
-  <rect class="screen" x="66" y="76" width="20" height="9" rx="2"/>
-  <text class="lcd" x="76" y="82.6" font-size="6" data-lcd>--</text>
-  <path d="M90 78h6" stroke="#3b4350" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<path d="M88 76q10 2 8 14" fill="none" stroke="#26313d" stroke-width="3.6" stroke-linecap="round"/>
+<rect class="dark" x="12" y="66" width="78" height="24" rx="7"/>
+<rect x="9" y="62" width="78" height="24" rx="7" fill="url(#ma-dark)" stroke="#11161d"/>
+<rect x="22" y="56" width="44" height="12" rx="3" fill="#202833"/>
+<rect x="25" y="22" width="38" height="36" rx="5" fill="#f5c518" stroke="#b58a00" stroke-width="1.6"/>
+<path d="M25 30h38" stroke="#b58a00" stroke-width="1.6"/>
+<rect x="25" y="48" width="38" height="10" rx="3" fill="#26313d"/>
+<rect ${AN('blink bar')} x="31" y="35" width="7" height="9" rx="1.5"/>
+<rect ${AN('blink bar d1')} x="41" y="35" width="7" height="9" rx="1.5"/>
+<rect ${AN('blink bar d2')} x="51" y="35" width="7" height="9" rx="1.5"/>
+<path d="M29 25l12 30" stroke="#fff" stroke-width="3" opacity=".3"/>
+<circle class="led" cx="78" cy="70" r="2.1"/><circle cx="77.4" cy="69.4" r=".7" fill="#fff" opacity=".85"/><rect class="screen2" x="64" y="76" width="20" height="8" rx="2"/><text class="lcd" x="74.0" y="81.4" font-size="5.5" data-lcd>--</text><rect x="16" y="72" width="34" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="16" y="76" width="34" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/>
 </svg>`,
     css: `.bar{fill:#3b4350}.on .bar{fill:#4cd964}`,
   },
@@ -779,27 +821,34 @@ const APPLIANCES = {
     },
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="frame" x="16" y="10" width="4" height="74" rx="2"/>
-  <rect class="frame" x="80" y="10" width="4" height="74" rx="2"/>
-  <rect class="frame" x="16" y="8" width="68" height="5" rx="2"/>
-  <rect class="obj" x="40" y="34" width="20" height="44" rx="2"/>
-  <g class="gantry">
-    <rect class="frame" x="18" y="26" width="64" height="4" rx="2"/>
-    <g class="anim head">
-      <rect class="headbody" x="44" y="24" width="12" height="10" rx="2"/>
-      <path class="nozzle" d="M48 34h4l-2 5z"/>
-    </g>
-  </g>
-  <rect class="dark" x="22" y="78" width="56" height="6" rx="1.5"/>
-  <rect class="body" x="12" y="84" width="76" height="11" rx="3"/>
-  <rect class="screen" x="34" y="86.5" width="32" height="6.5" rx="1.5"/>
-  <text class="lcd" x="50" y="91.6" font-size="5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect x="15" y="8" width="5" height="76" rx="2.5" fill="url(#ma-metal)"/>
+<rect x="80" y="8" width="5" height="76" rx="2.5" fill="url(#ma-metal)"/>
+<rect x="13" y="5" width="74" height="6" rx="3" fill="url(#ma-dark)"/>
+<circle cx="17.5" cy="8" r="2" fill="#c9d2dd"/><circle cx="82.5" cy="8" r="2" fill="#c9d2dd"/>
+<rect class="obj" fill="#ff8a3d" x="39" y="34" width="22" height="44" rx="2"/>
+<path class="objline" d="M39 46h22M39 58h22M39 70h22"/>
+<g class="gantry">
+<rect x="17" y="25" width="66" height="4.5" rx="2.2" fill="url(#ma-metal)"/>
+<g class="anim head">
+<rect x="43" y="20" width="14" height="12" rx="2.5" fill="#f2f4f7" stroke="#8a94a3"/>
+<circle cx="50" cy="26" r="3.4" fill="#26313d"/><circle cx="50" cy="26" r="1.4" fill="#7cc4ff"/>
+<path class="nozzle" d="M47 32h6l-3 6z"/>
+</g></g>
+<path d="M84 12q8 18 2 34" fill="none" stroke="#f5c518" stroke-width="2.2"/>
+<circle cx="84" cy="12" r="5" fill="none" stroke="#f5c518" stroke-width="2.6"/>
+<rect x="21" y="78" width="58" height="6" rx="1.5" fill="#39434f"/>
+<path d="M24 81h52" stroke="#5b6675" stroke-width="1.4"/>
+<rect class="dark" x="13" y="85" width="74" height="10" rx="3"/>
+<rect x="10" y="82" width="74" height="10" rx="3" fill="url(#ma-body)" stroke="#9aa5b3"/>
+<rect class="screen2" x="33" y="83.5" width="34" height="7" rx="2"/><text class="lcd" x="50.0" y="87.9" font-size="5" data-lcd>--</text><circle class="led" cx="78" cy="87" r="2.1"/><circle cx="77.4" cy="86.4" r=".7" fill="#fff" opacity=".85"/>
 </svg>`,
     css: `svg{--p:.5;--gy:17px}
 .frame{fill:#6b7685}
 .obj{fill:#ff8a3d;transform-box:view-box;transform-origin:50px 78px;
   transform:scaleY(var(--p));transition:transform 1s linear}
 .gantry{transform:translateY(var(--gy));transition:transform 1s linear}
+.objline{stroke:#d96a28;stroke-width:1.4;opacity:.75}
 .headbody{fill:#e9edf2;stroke:#9aa5b3;stroke-width:1}
 .nozzle{fill:#9aa5b3}.on .nozzle{fill:#ff6b35}
 .head{animation:head 2.2s ease-in-out infinite}
@@ -809,20 +858,17 @@ const APPLIANCES = {
     label: 'Porte de garage', on: 'En mouvement', off: 'Fermée', threshold: 20, lcd: lcdPct,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="8" y="14" width="84" height="76" rx="4"/>
-  <rect class="panel" x="8" y="14" width="84" height="10" rx="4"/>
-  <g ${AN('slide')}>
-    <rect class="mid" x="16" y="28" width="68" height="8" rx="2"/>
-    <rect class="mid" x="16" y="40" width="68" height="8" rx="2"/>
-    <rect class="mid" x="16" y="52" width="68" height="8" rx="2"/>
-    <rect class="mid" x="16" y="64" width="68" height="8" rx="2"/>
-  </g>
-  <rect class="dglass" x="24" y="30" width="10" height="4" rx="1"/>
-  <rect class="dglass" x="45" y="30" width="10" height="4" rx="1"/>
-  <rect class="dglass" x="66" y="30" width="10" height="4" rx="1"/>
-  <circle class="led" cx="86" cy="19" r="2.5"/>
-  <rect class="screen" x="38" y="80" width="24" height="8" rx="2"/>
-  <text class="lcd" x="50" y="86.2" font-size="5.5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect x="7" y="12" width="86" height="78" rx="4" fill="#8a7f72"/>
+<path d="M7 24h86M7 40h86M7 56h86M7 72h86M28 12v12M58 12v12M42 24v16M74 24v16M28 40v16M58 40v16M42 56v16M74 56v16" stroke="#776c60" stroke-width="1.4"/>
+<rect x="14" y="18" width="72" height="68" rx="3" fill="#39434f"/>
+<g ${AN('slide')}>
+<rect x="17" y="22" width="66" height="12" rx="2.5" fill="url(#ma-panel)" stroke="#8a94a3"/><rect x="17" y="37" width="66" height="12" rx="2.5" fill="url(#ma-panel)" stroke="#8a94a3"/><rect x="17" y="52" width="66" height="12" rx="2.5" fill="url(#ma-panel)" stroke="#8a94a3"/><rect x="17" y="67" width="66" height="12" rx="2.5" fill="url(#ma-panel)" stroke="#8a94a3"/>
+<path d="M20 25h60" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M20 40h60" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M20 55h60" stroke="#fff" stroke-width="1.6" opacity=".65"/><path d="M20 70h60" stroke="#fff" stroke-width="1.6" opacity=".65"/>
+</g>
+<rect x="24" y="25" width="13" height="6" rx="1.5" fill="#20303f"/><rect x="43" y="25" width="13" height="6" rx="1.5" fill="#20303f"/><rect x="62" y="25" width="13" height="6" rx="1.5" fill="#20303f"/>
+<rect x="42" y="72" width="16" height="4" rx="2" fill="url(#ma-metal)"/>
+<circle class="led" cx="88" cy="16" r="2.1"/><circle cx="87.4" cy="15.4" r=".7" fill="#fff" opacity=".85"/><rect class="screen2" x="37" y="80" width="26" height="9" rx="2"/><text class="lcd" x="50.0" y="86.4" font-size="6" data-lcd>--</text>
 </svg>`,
   },
 
@@ -830,16 +876,20 @@ const APPLIANCES = {
     label: 'Portail', on: 'En mouvement', off: 'Fermé', threshold: 20, lcd: lcdPct,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="mid" x="6" y="18" width="7" height="68" rx="2"/>
-  <rect class="mid" x="87" y="18" width="7" height="68" rx="2"/>
-  <circle class="led" cx="9.5" cy="14" r="3"/>
-  <g ${AN('slide')}>
-    <rect class="dark" x="16" y="26" width="32" height="54" rx="3"/>
-    <rect class="dark" x="52" y="26" width="32" height="54" rx="3"/>
-    <path d="M20 34h24M20 46h24M20 58h24M20 70h24M56 34h24M56 46h24M56 58h24M56 70h24" stroke="#9aa5b3" stroke-width="2"/>
-  </g>
-  <rect class="screen" x="38" y="86" width="24" height="8" rx="2"/>
-  <text class="lcd" x="50" y="92.2" font-size="5.5" data-lcd>--</text>
+
+<rect x="4" y="84" width="92" height="12" rx="3" fill="#5b6675"/>
+<path d="M8 90h84" stroke="#39434f" stroke-width="2"/>
+<rect x="5" y="16" width="9" height="70" rx="2.5" fill="#8a7f72" stroke="#776c60"/>
+<rect x="86" y="16" width="9" height="70" rx="2.5" fill="#8a7f72" stroke="#776c60"/>
+<circle class="led" cx="9.5" cy="12" r="3.2"/><rect x="84" y="8" width="12" height="7" rx="2" fill="url(#ma-dark)"/>
+<g ${AN('slide')}>
+<rect x="16" y="24" width="32" height="56" rx="3" fill="url(#ma-dark)" stroke="#11161d"/>
+<rect x="52" y="24" width="32" height="56" rx="3" fill="url(#ma-dark)" stroke="#11161d"/>
+<path d="M19 32h26M55 32h26" stroke="#8a94a3" stroke-width="2.2"/><path d="M19 43h26M55 43h26" stroke="#8a94a3" stroke-width="2.2"/><path d="M19 54h26M55 54h26" stroke="#8a94a3" stroke-width="2.2"/><path d="M19 65h26M55 65h26" stroke="#8a94a3" stroke-width="2.2"/><path d="M19 76h26M55 76h26" stroke="#8a94a3" stroke-width="2.2"/>
+<path d="M20 28l24 48M80 28L56 76" stroke="#5b6675" stroke-width="2"/>
+</g>
+<circle cx="46" cy="52" r="2.6" fill="#c9d2dd"/><circle cx="54" cy="52" r="2.6" fill="#c9d2dd"/>
+<rect class="screen2" x="37" y="86" width="26" height="9" rx="2"/><text class="lcd" x="50.0" y="92.4" font-size="6" data-lcd>--</text>
 </svg>`,
   },
 
@@ -847,18 +897,19 @@ const APPLIANCES = {
     label: 'Console de jeux', on: 'En jeu', off: 'Au repos', threshold: 15, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="dark" x="34" y="10" width="32" height="62" rx="7"/>
-  <rect class="panel" x="40" y="16" width="20" height="48" rx="4"/>
-  <circle class="led" cx="50" cy="66" r="2.5"/>
-  <g ${AN('pulse')}>
-    <path d="M22 78q-8 0-10 8-1 7 6 6l7-4h50l7 4q7 1 6-6-2-8-10-8z" fill="#3b4350"/>
-    <circle cx="34" cy="84" r="4" fill="#9aa5b3"/>
-    <circle cx="66" cy="82" r="2.4" fill="#ff5a36"/>
-    <circle cx="72" cy="86" r="2.4" fill="#4cd964"/>
-    <circle cx="60" cy="86" r="2.4" fill="#2f7bff"/>
-  </g>
-  <rect class="screen" x="40" y="30" width="20" height="10" rx="2"/>
-  <text class="lcd" x="50" y="37.2" font-size="5.5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect class="dark" x="35" y="9" width="32" height="64" rx="8"/>
+<rect x="32" y="5" width="32" height="64" rx="8" fill="#f2f4f7" stroke="#9aa5b3"/>
+<rect x="39" y="11" width="18" height="52" rx="5" fill="#202833"/>
+<path d="M42 18h12" stroke="#39434f" stroke-width="2.4"/><path d="M42 25h12" stroke="#39434f" stroke-width="2.4"/><path d="M42 32h12" stroke="#39434f" stroke-width="2.4"/><path d="M42 39h12" stroke="#39434f" stroke-width="2.4"/><path d="M42 46h12" stroke="#39434f" stroke-width="2.4"/><path d="M42 53h12" stroke="#39434f" stroke-width="2.4"/>
+<rect class="screen2" x="39" y="28" width="18" height="10" rx="2"/><text class="lcd" x="48.0" y="35.4" font-size="5.5" data-lcd>--</text><circle class="led" cx="48" cy="64" r="2.1"/><circle cx="47.4" cy="63.4" r=".7" fill="#fff" opacity=".85"/>
+<g ${AN('pulse')}>
+<path d="M20 76q-9 0-11 9q-1.4 8 7 6.5l8-4.5h52l8 4.5q8.4 1.5 7-6.5q-2-9-11-9z" fill="url(#ma-dark)" stroke="#11161d"/>
+<circle cx="33" cy="83" r="4.4" fill="#39434f" stroke="#8a94a3"/><circle cx="33" cy="83" r="1.8" fill="#c9d2dd"/>
+<path d="M45 79h7M48.5 75.5v7" stroke="#c9d2dd" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="66" cy="80" r="2.6" fill="#ff5a36"/><circle cx="72" cy="84" r="2.6" fill="#4cd964"/>
+<circle cx="60" cy="84" r="2.6" fill="#2f7bff"/><circle cx="66" cy="88" r="2.6" fill="#ffd54a"/>
+</g>
 </svg>`,
   },
 
@@ -866,18 +917,25 @@ const APPLIANCES = {
     label: 'Contrôleur DJ', on: 'En mix', off: 'Au repos', threshold: 5, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="dark" x="6" y="24" width="88" height="54" rx="7"/>
-  <circle cx="27" cy="47" r="15" fill="#26313d" stroke="#9aa5b3" stroke-width="2"/>
-  <g ${SP(27, 47)}><circle cx="27" cy="36" r="2.5" fill="#7fe3ff"/></g>
-  <circle cx="73" cy="47" r="15" fill="#26313d" stroke="#9aa5b3" stroke-width="2"/>
-  <g ${SP(73, 47, 'spin-m')}><circle cx="73" cy="36" r="2.5" fill="#ff9a5a"/></g>
-  <rect class="mid" x="45" y="34" width="10" height="3" rx="1.5"/>
-  <rect class="mid" x="45" y="42" width="10" height="3" rx="1.5"/>
-  <g ${AN('slide')}><rect x="44" y="62" width="12" height="5" rx="2" fill="#f5c518"/></g>
-  <path d="M36 65h28" stroke="#9aa5b3" stroke-width="2"/>
-  <circle class="led" cx="50" cy="54" r="2.5"/>
-  <rect class="screen" x="38" y="82" width="24" height="8" rx="2"/>
-  <text class="lcd" x="50" y="88.2" font-size="5.5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect class="dark" x="7" y="25" width="88" height="54" rx="8"/>
+<rect x="4" y="21" width="88" height="54" rx="8" fill="#202833" stroke="#05080c"/>
+<path d="M8 25h80" stroke="#fff" stroke-width="1.4" opacity=".2"/>
+<circle cx="26" cy="46" r="16" fill="#11161d" stroke="#8a94a3" stroke-width="2"/>
+<circle cx="26" cy="46" r="12" fill="none" stroke="#39434f" stroke-width="2"/>
+<g ${SP(26,46)}><circle cx="26" cy="34.5" r="2.6" fill="#7fe3ff"/><path d="M26 46l8-8" stroke="#7fe3ff" stroke-width="1.6"/></g>
+<circle cx="26" cy="46" r="3.4" fill="url(#ma-metal)"/>
+<circle cx="74" cy="46" r="16" fill="#11161d" stroke="#8a94a3" stroke-width="2"/>
+<circle cx="74" cy="46" r="12" fill="none" stroke="#39434f" stroke-width="2"/>
+<g ${SP(74,46,'spin-m')}><circle cx="74" cy="34.5" r="2.6" fill="#ff9a5a"/><path d="M74 46l-8-8" stroke="#ff9a5a" stroke-width="1.6"/></g>
+<circle cx="74" cy="46" r="3.4" fill="url(#ma-metal)"/>
+<circle cx="44" cy="32" r="2.4" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="44" cy="32" r="1.488" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M44 32 L45.08 30.68" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="32" r="2.4" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="50" cy="32" r="1.488" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M50 32 L51.08 30.68" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><circle cx="56" cy="32" r="2.4" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="56" cy="32" r="1.488" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M56 32 L57.08 30.68" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="41" y="40" width="4.6" height="3" rx="1" fill="#ff5a36"/><rect x="47" y="40" width="4.6" height="3" rx="1" fill="#ffd54a"/><rect x="53" y="40" width="4.6" height="3" rx="1" fill="#4cd964"/>
+<path d="M35 66h30" stroke="#8a94a3" stroke-width="2.4" stroke-linecap="round"/>
+<g ${AN('slide')}><rect x="44" y="62.5" width="12" height="7" rx="2" fill="#f5c518" stroke="#b58a00"/></g>
+<rect x="8" y="68" width="3.6" height="4" rx="1" fill="#39434f"/><rect x="13" y="68" width="3.6" height="4" rx="1" fill="#39434f"/><rect x="18" y="68" width="3.6" height="4" rx="1" fill="#39434f"/><rect x="23" y="68" width="3.6" height="4" rx="1" fill="#39434f"/>
+<rect x="72" y="68" width="3.6" height="4" rx="1" fill="#39434f"/><rect x="77" y="68" width="3.6" height="4" rx="1" fill="#39434f"/><rect x="82" y="68" width="3.6" height="4" rx="1" fill="#39434f"/><rect x="87" y="68" width="3.6" height="4" rx="1" fill="#39434f"/>
+<circle class="led" cx="50" cy="54" r="2.1"/><circle cx="49.4" cy="53.4" r=".7" fill="#fff" opacity=".85"/><rect class="screen2" x="37" y="80" width="26" height="9" rx="2"/><text class="lcd" x="50.0" y="86.4" font-size="6" data-lcd>--</text>
 </svg>`,
   },
 
@@ -885,14 +943,23 @@ const APPLIANCES = {
     label: 'Voiture électrique', battery: true, on: 'En charge', off: 'Garée', threshold: 100, lcd: lcdPct,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <path d="M12 64q2-12 16-15l10-13q3-4 9-4h14q6 0 10 5l8 10q12 3 14 12l1 8q0 4-5 4H16q-5 0-5-5z" fill="#f2f4f7" stroke="#aab3bf" stroke-width="1.5"/>
-  <path d="M36 48l7-10h12l7 10z" class="dglass"/>
-  <circle cx="30" cy="71" r="8" fill="#26313d"/><circle cx="30" cy="71" r="3.5" fill="#9aa5b3"/>
-  <circle cx="72" cy="71" r="8" fill="#26313d"/><circle cx="72" cy="71" r="3.5" fill="#9aa5b3"/>
-  <path ${AN('flow')} d="M92 40v18q0 8-8 10" fill="none" stroke="#4cd964" stroke-width="2.5"/>
-  <path class="fx" d="M50 18l-5 10h6l-4 9 11-13h-6l4-6z" fill="#f5c518"/>
-  <rect class="screen" x="38" y="84" width="24" height="9" rx="2"/>
-  <text class="lcd" x="50" y="90.6" font-size="6" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="90" rx="42" ry="4.5"/>
+<path d="M8 68q1-13 15-17l11-14q3.4-4.4 9-4.4h15q6.4 0 10.6 5L77 48q13 3 15 13l1 8q.4 5-5 5H14q-6.4 0-6-6z" fill="url(#ma-body)" stroke="#8a94a3" stroke-width="1.4"/>
+<path d="M14 62q34-7 72-2" fill="none" stroke="#c9d0da" stroke-width="1.8"/>
+<path d="M36 49l8-11h13l8 11z" fill="#20303f"/>
+<path d="M50 38v11" stroke="#8a94a3" stroke-width="1.6"/>
+<path d="M42 41l-4 7h5l-3 6" fill="none" stroke="#fff" stroke-width="1.8" opacity=".55"/>
+<rect x="10" y="59" width="9" height="4" rx="2" fill="#ffe9a8"/>
+<rect x="84" y="58" width="8" height="4" rx="2" fill="#ff5a36"/>
+<path d="M48 52v16M70 52l3 16" stroke="#c9d0da" stroke-width="1.6"/>
+<circle cx="52" cy="57" r="1.8" fill="#8a94a3"/>
+<circle cx="28" cy="74" r="9.5" fill="#1d242e"/><circle cx="28" cy="74" r="5" fill="url(#ma-metal)"/>
+<path d="M28 69v10M23 74h10M24.5 70.5l7 7M31.5 70.5l-7 7" stroke="#39434f" stroke-width="1.6"/>
+<circle cx="74" cy="74" r="9.5" fill="#1d242e"/><circle cx="74" cy="74" r="5" fill="url(#ma-metal)"/>
+<path d="M74 69v10M69 74h10M70.5 70.5l7 7M77.5 70.5l-7 7" stroke="#39434f" stroke-width="1.6"/>
+<path ${AN('flow')} d="M94 38v20q0 9-9 11" fill="none" stroke="#4cd964" stroke-width="2.6"/>
+<path class="fx" d="M52 14l-6 12h7l-5 11 13-15h-7l5-8z" fill="#f5c518" stroke="#b58a00"/>
+<rect class="screen2" x="37" y="84" width="26" height="9" rx="2"/><text class="lcd" x="50.0" y="90.4" font-size="6" data-lcd>--</text>
 </svg>`,
   },
 
@@ -900,16 +967,18 @@ const APPLIANCES = {
     label: 'Air fryer', on: 'Cuisson en cours', off: 'Prêt', threshold: 100, lcd: lcdTemp,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <path class="steam fx" ${AN('rise')} d="M38 18q4-6 0-12"/>
-  <path class="steam fx d1" ${AN('rise')} d="M52 18q4-6 0-12"/>
-  <path class="steam fx d2" ${AN('rise')} d="M66 18q4-6 0-12"/>
-  <rect class="dark" x="24" y="22" width="52" height="66" rx="12"/>
-  <rect class="panel" x="34" y="30" width="32" height="16" rx="4"/>
-  <rect class="screen" x="40" y="34" width="20" height="8" rx="2"/>
-  <text class="lcd" x="50" y="40.2" font-size="5.5" data-lcd>--</text>
-  <rect class="mid" x="36" y="54" width="28" height="7" rx="3.5"/>
-  <circle class="led" cx="50" cy="70" r="3"/>
-  <path class="heat" d="M34 80h32" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="floor" cx="50" cy="94" rx="28" ry="4.5"/>
+<path class="steam fx" ${AN('rise')} d="M36 16q4-6 0-12M50 16q4-6 0-12M64 16q4-6 0-12"/>
+<rect class="dark" x="26" y="23" width="50" height="66" rx="13"/>
+<rect x="23" y="19" width="50" height="66" rx="13" fill="url(#ma-dark)" stroke="#11161d"/>
+<path d="M29 26q19-6 38 0" fill="none" stroke="#fff" stroke-width="2" opacity=".25"/>
+<rect x="32" y="27" width="32" height="17" rx="5" fill="#202833" stroke="#46505e"/>
+<rect class="screen2" x="37" y="30.5" width="22" height="10" rx="2"/><text class="lcd" x="48.0" y="37.9" font-size="6" data-lcd>--</text>
+<circle cx="41" cy="49" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="40.3" cy="48.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="49" cy="49" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="48.3" cy="48.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="57" cy="49" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="56.3" cy="48.2" r="0.9099999999999999" fill="#fff" opacity=".8"/>
+<rect x="31" y="56" width="34" height="22" rx="6" fill="#202833" stroke="#46505e"/>
+<rect x="36" y="61" width="24" height="7" rx="3.5" fill="url(#ma-metal)"/>
+<path d="M36 73h24" stroke="#39434f" stroke-width="2"/>
+<circle class="led" cx="48" cy="83" r="2.1"/><circle cx="47.4" cy="82.4" r=".7" fill="#fff" opacity=".85"/><rect x="34" y="80" width="28" height="1.8" rx=".9" fill="#46505e" opacity=".75"/>
 </svg>`,
   },
 
@@ -917,15 +986,19 @@ const APPLIANCES = {
     label: 'Pompe à chaleur', on: 'En chauffe', off: 'À l’arrêt', threshold: 200, lcd: lcdTemp,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="12" y="24" width="76" height="58" rx="7"/>
-  <circle cx="42" cy="53" r="21" fill="#26313d"/>
-  <g ${SP(42, 53, 'spin-m')}>${blades(42, 53, 17, 3, '#7cc4ff')}</g>
-  <circle class="mid" cx="42" cy="53" r="4"/>
-  <path d="M70 36h12M70 46h12M70 56h12M70 66h12" stroke="#aab3bf" stroke-width="2.5" stroke-linecap="round"/>
-  <path class="hotair fx" ${AN('rise')} d="M30 20q4-6 0-12"/>
-  <path class="hotair fx d1" ${AN('rise')} d="M46 20q4-6 0-12"/>
-  <rect class="screen" x="66" y="72" width="18" height="7" rx="2"/>
-  <text class="lcd" x="75" y="77.6" font-size="5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect x="16" y="86" width="10" height="7" fill="#39434f"/><rect x="74" y="86" width="10" height="7" fill="#39434f"/>
+<rect class="dark" x="13" y="25" width="76" height="62" rx="8"/>
+<rect class="body" x="10" y="21" width="76" height="62" rx="8"/><path d="M15 76 L28.5 24 h8.4 L23.4 76z" fill="#fff" opacity=".13"/>
+<circle cx="40" cy="52" r="23" fill="#26313d" stroke="#6b7685" stroke-width="1.6"/>
+<g ${SP(40,52,'spin-m')}>${blades(40,52,19,3,'#7aa7d8')}</g>
+<circle cx="40" cy="52" r="17" fill="none" stroke="#46505e" stroke-width="1.2"/>
+<circle cx="40" cy="52" r="10" fill="none" stroke="#46505e" stroke-width="1.2"/>
+<path d="M40 29v46M17 52h46M24 36l32 32M56 36L24 68" stroke="#46505e" stroke-width="1.1"/>
+<circle cx="40" cy="52" r="5" fill="url(#ma-metal)" stroke="#6b7685"/>
+<path d="M68 30h13" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/><path d="M68 36h13" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/><path d="M68 42h13" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/><path d="M68 48h13" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/><path d="M68 54h13" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/><path d="M68 60h13" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/><path d="M68 66h13" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/>
+<rect class="screen2" x="64" y="72" width="18" height="8.5" rx="2"/><text class="lcd" x="73.0" y="77.9" font-size="5.5" data-lcd>--</text><circle class="led" cx="80" cy="27" r="2.1"/><circle cx="79.4" cy="26.4" r=".7" fill="#fff" opacity=".85"/><g class="screw"><circle cx="14" cy="25" r="1.7"/><path d="M13 25h2M14 24v2"/></g><g class="screw"><circle cx="82" cy="25" r="1.7"/><path d="M81 25h2M82 24v2"/></g><g class="screw"><circle cx="14" cy="79" r="1.7"/><path d="M13 79h2M14 78v2"/></g><g class="screw"><circle cx="82" cy="79" r="1.7"/><path d="M81 79h2M82 78v2"/></g>
+<path class="hotair fx" ${AN('rise')} d="M30 18q4-6 0-12M46 18q4-6 0-12"/>
 </svg>`,
   },
 
@@ -933,14 +1006,19 @@ const APPLIANCES = {
     label: 'Chaudière', on: 'En chauffe', off: 'Au repos', threshold: 50, lcd: lcdTemp,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="26" y="12" width="48" height="72" rx="9"/>
-  <rect class="panel" x="26" y="12" width="48" height="18" rx="9"/>
-  <rect class="screen" x="40" y="17" width="20" height="8" rx="2"/>
-  <text class="lcd" x="50" y="23.2" font-size="5.5" data-lcd>--</text>
-  <circle cx="50" cy="52" r="14" fill="#26313d"/>
-  <path class="fx" ${AN('pulse')} d="M50 40q8 9 4 16q-2 4-6 4t-6-5q-1-6 4-10q0 5 3 6q-1-6 1-11z" fill="#ff8a3d"/>
-  <path d="M36 84v8M50 84v8M64 84v8" stroke="#8a94a3" stroke-width="3" stroke-linecap="round"/>
-  <circle class="led" cx="66" cy="21" r="2.2"/>
+<ellipse class="floor" cx="50" cy="94" rx="28" ry="4.5"/>
+<path d="M38 10V3M62 10V3" stroke="#b87333" stroke-width="4.4" stroke-linecap="round"/>
+<rect class="dark" x="28" y="13" width="46" height="76" rx="10"/>
+<rect class="body" x="25" y="9" width="46" height="76" rx="10"/><path d="M30 76 L39.0 12 h5.6000000000000005 L35.6 76z" fill="#fff" opacity=".13"/>
+<rect class="panel" x="25" y="9" width="46" height="20" rx="10"/><rect class="panel" x="25" y="20" width="46" height="9"/>
+<rect class="screen2" x="36" y="13.5" width="24" height="10" rx="2"/><text class="lcd" x="48.0" y="20.9" font-size="6.5" data-lcd>--</text><circle class="led" cx="65" cy="18" r="2.1"/><circle cx="64.4" cy="17.4" r=".7" fill="#fff" opacity=".85"/>
+<circle cx="48" cy="50" r="16" fill="#26313d" stroke="#6b7685" stroke-width="1.6"/>
+<circle cx="48" cy="50" r="12.5" fill="#332016"/>
+<path class="fx" ${AN('pulse')} d="M48 36q9 10 5 18q-2.4 5-7 5t-7-6q-1-7 5-11q0 6 3.4 7q-1-7 .6-13z" fill="url(#ma-fire)"/>
+<path class="shine" d="M38 60 A13 13 0 0 1 45 39"/>
+<circle cx="38" cy="76" r="4.6" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="38" cy="76" r="2.852" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M38 76 L40.07 73.47" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><circle cx="52" cy="76" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="51.3" cy="75.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="61" cy="76" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="60.3" cy="75.2" r="0.9099999999999999" fill="#fff" opacity=".8"/>
+<path d="M34 85v7M48 85v7M62 85v7" stroke="#b87333" stroke-width="3.2" stroke-linecap="round"/>
+<g class="screw"><circle cx="29" cy="82" r="1.7"/><path d="M28 82h2M29 81v2"/></g><g class="screw"><circle cx="67" cy="82" r="1.7"/><path d="M66 82h2M67 81v2"/></g>
 </svg>`,
   },
 
@@ -948,13 +1026,16 @@ const APPLIANCES = {
     label: 'Déshumidificateur', on: 'En marche', off: 'À l’arrêt', threshold: 50, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="body" x="28" y="14" width="44" height="72" rx="10"/>
-  <path d="M36 30h28M36 38h28M36 46h28" stroke="#aab3bf" stroke-width="2.5" stroke-linecap="round"/>
-  <rect class="glass" x="36" y="58" width="28" height="20" rx="4"/>
-  <path class="water fx" d="M38 72q6-4 12 0t12 0v4q-6 3-12 0t-12 0z"/>
-  <path class="fx" ${AN('fall')} d="M50 50q5 7 0 10q-5-3 0-10z" fill="#5fb4ff"/>
-  <rect class="screen" x="41" y="18" width="18" height="7" rx="2"/>
-  <text class="lcd" x="50" y="23.6" font-size="5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="28" ry="4.5"/>
+<rect class="dark" x="29" y="15" width="44" height="74" rx="11"/>
+<rect class="body" x="26" y="11" width="44" height="74" rx="11"/><path d="M31 76 L40.0 14 h5.6000000000000005 L36.6 76z" fill="#fff" opacity=".13"/>
+<rect class="screen2" x="38" y="15" width="20" height="9" rx="2"/><text class="lcd" x="48.0" y="21.4" font-size="5.5" data-lcd>--</text>
+<path d="M33 31h30" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/><path d="M33 36h30" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/><path d="M33 41h30" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/><path d="M33 46h30" stroke="#9aa5b3" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="33" y="55" width="30" height="23" rx="5" fill="url(#ma-glass)" stroke="#6b9dbd"/>
+<path class="water" opacity=".7" d="M35 68q7-4 14 0t12 0v8H35z"/>
+<path class="fx" ${AN('fall')} d="M48 49q5.5 7.5 0 11q-5.5-3.5 0-11z" fill="#5fb4ff"/>
+<path d="M36 58l8 17" stroke="#fff" stroke-width="2.4" opacity=".5"/>
+<circle cx="41" cy="83" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="40.3" cy="82.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="49" cy="83" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="48.3" cy="82.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="57" cy="83" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="56.3" cy="82.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle class="led" cx="64" cy="19" r="2.1"/><circle cx="63.4" cy="18.4" r=".7" fill="#fff" opacity=".85"/><g class="screw"><circle cx="30" cy="79" r="1.7"/><path d="M29 79h2M30 78v2"/></g><g class="screw"><circle cx="66" cy="79" r="1.7"/><path d="M65 79h2M66 78v2"/></g><g class="screw"><circle cx="30" cy="79" r="1.7"/><path d="M29 79h2M30 78v2"/></g><g class="screw"><circle cx="66" cy="79" r="1.7"/><path d="M65 79h2M66 78v2"/></g>
 </svg>`,
   },
 
@@ -962,19 +1043,26 @@ const APPLIANCES = {
     label: 'Aquarium', on: 'Éclairé', off: 'Au repos', threshold: 5, lcd: lcdTemp,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="glass" x="10" y="24" width="80" height="56" rx="4"/>
-  <path class="water" opacity=".45" d="M12 36q10-5 19 0t19 0 19 0 19 0v42H12z"/>
-  <g ${AN('slide')}>
-    <path d="M30 56q10-9 22 0q-12 9-22 0z" fill="#ff8a3d"/>
-    <path d="M30 56l-9-7v14z" fill="#ff6b35"/>
-    <circle cx="46" cy="54" r="1.8" fill="#26313d"/>
-  </g>
-  <circle class="fx" ${AN('rise')} cx="66" cy="66" r="2.4" fill="#cfe9f8"/>
-  <circle class="fx d1" ${AN('rise')} cx="72" cy="70" r="1.8" fill="#cfe9f8"/>
-  <path d="M20 80q3-14 0-24M27 80q-3-10 2-18" stroke="#4cd964" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <rect class="dark" x="10" y="80" width="80" height="7" rx="2"/>
-  <rect class="screen" x="40" y="10" width="20" height="8" rx="2"/>
-  <text class="lcd" x="50" y="16.2" font-size="5.5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<rect x="8" y="82" width="84" height="9" rx="3" fill="url(#ma-wood)"/>
+<path d="M12 86h76" stroke="#6e4a2a" stroke-width="1.6"/>
+<rect x="10" y="24" width="80" height="58" rx="4" fill="url(#ma-glass)" stroke="#6b9dbd" stroke-width="1.6"/>
+<path class="water" opacity=".5" d="M12 36q10-5 19 0t19 0 19 0 19 0v44H12z"/>
+<path d="M12 76q12-6 24 0t24 0 28-2v6H12z" fill="#d9c39a"/>
+<path d="M20 80q3-16 0-27M27 80q-3-12 2-20M76 80q-2-12 3-20" stroke="#3f9e4d" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g ${AN('slide')}>
+<path d="M30 56q11-10 24 0q-13 10-24 0z" fill="#ff8a3d"/>
+<path d="M30 56l-10-8v16z" fill="#ff6b35"/>
+<path d="M42 49q4 7 0 14" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+<circle cx="47" cy="54" r="2" fill="#26313d"/>
+</g>
+<circle class="fx" ${AN('rise')} cx="66" cy="68" r="2.6" fill="#dff3ff"/>
+<circle class="fx d1" ${AN('rise')} cx="72" cy="72" r="1.9" fill="#dff3ff"/>
+<circle class="fx d2" ${AN('rise')} cx="60" cy="74" r="1.5" fill="#dff3ff"/>
+<rect x="14" y="18" width="72" height="7" rx="3.5" fill="url(#ma-dark)"/>
+<g class="fx"><path d="M22 25l8 14M50 25v14M78 25l-8 14" stroke="#ffe9a8" stroke-width="3" opacity=".45"/></g>
+<rect class="screen2" x="39" y="7" width="22" height="9" rx="2"/><text class="lcd" x="50.0" y="13.4" font-size="5.5" data-lcd>--</text>
+<path class="shine" d="M18 80 L34 27h6L25 80z"/>
 </svg>`,
   },
 
@@ -982,14 +1070,17 @@ const APPLIANCES = {
     label: 'Enceinte connectée', on: 'En lecture', off: 'Au repos', threshold: 3, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="dark" x="36" y="18" width="28" height="66" rx="12"/>
-  <circle cx="50" cy="62" r="10" fill="#26313d" stroke="#9aa5b3" stroke-width="1.5"/>
-  <circle class="fx" ${AN('pulse')} cx="50" cy="62" r="5" fill="#7cc4ff"/>
-  <circle cx="50" cy="36" r="5" fill="#26313d" stroke="#9aa5b3"/>
-  <path class="fx" ${AN('pulse')} d="M72 38q8 10 0 20M79 32q12 16 0 32" fill="none" stroke="#7cc4ff" stroke-width="2.5" stroke-linecap="round"/>
-  <circle class="led" cx="50" cy="24" r="2.2"/>
-  <rect class="screen" x="40" y="86" width="20" height="7" rx="2"/>
-  <text class="lcd" x="50" y="91.6" font-size="5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="24" ry="4.5"/>
+<rect class="dark" x="37" y="19" width="28" height="68" rx="13"/>
+<rect x="34" y="15" width="28" height="68" rx="13" fill="url(#ma-dark)" stroke="#11161d"/>
+<path d="M39 20q-3 30 0 58" fill="none" stroke="#fff" stroke-width="2" opacity=".22"/>
+<g fill="#39434f"><circle cx="41" cy="26" r="1.1"/><circle cx="41" cy="31" r="1.1"/><circle cx="41" cy="36" r="1.1"/><circle cx="46" cy="26" r="1.1"/><circle cx="46" cy="31" r="1.1"/><circle cx="46" cy="36" r="1.1"/><circle cx="51" cy="26" r="1.1"/><circle cx="51" cy="31" r="1.1"/><circle cx="51" cy="36" r="1.1"/></g>
+<circle cx="48" cy="48" r="6" fill="#202833" stroke="#8a94a3"/><circle cx="48" cy="48" r="2.6" fill="#39434f"/>
+<circle cx="48" cy="68" r="11" fill="#202833" stroke="#8a94a3" stroke-width="1.4"/>
+<circle class="fx" ${AN('pulse')} cx="48" cy="68" r="6" fill="#7cc4ff"/>
+<circle cx="48" cy="68" r="2.6" fill="#dff3ff"/>
+<path class="fx" ${AN('pulse')} d="M70 42q9 11 0 22M78 35q14 18 0 36" fill="none" stroke="#7cc4ff" stroke-width="2.6" stroke-linecap="round"/>
+<circle class="led" cx="48" cy="20" r="2.1"/><circle cx="47.4" cy="19.4" r=".7" fill="#fff" opacity=".85"/><rect class="screen2" x="38" y="84" width="20" height="8" rx="2"/><text class="lcd" x="48.0" y="89.4" font-size="5" data-lcd>--</text>
 </svg>`,
   },
 
@@ -997,14 +1088,18 @@ const APPLIANCES = {
     label: 'Vidéoprojecteur', on: 'En projection', off: 'Au repos', threshold: 50, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <path class="fx" opacity=".35" d="M38 46L92 24v44L38 56z" fill="#ffe9a8"/>
-  <rect class="dark" x="10" y="36" width="34" height="28" rx="6"/>
-  <circle cx="34" cy="50" r="8" fill="#26313d" stroke="#9aa5b3" stroke-width="2"/>
-  <circle class="fx" ${AN('pulse')} cx="34" cy="50" r="4" fill="#ffe9a8"/>
-  <path d="M18 64v8M36 64v8" stroke="#8a94a3" stroke-width="3" stroke-linecap="round"/>
-  <circle class="led" cx="18" cy="43" r="2.2"/>
-  <rect class="screen" x="14" y="76" width="24" height="8" rx="2"/>
-  <text class="lcd" x="26" y="82.2" font-size="5.5" data-lcd>--</text>
+<ellipse class="floor" cx="34" cy="88" rx="26" ry="4.5"/>
+<path class="fx" opacity=".32" d="M40 44L94 20v48L40 56z" fill="#ffe9a8"/>
+<rect x="88" y="16" width="7" height="56" rx="2" fill="#e8ecf1" stroke="#9aa5b3"/>
+<rect class="dark" x="11" y="36" width="36" height="30" rx="7"/>
+<rect x="8" y="32" width="36" height="30" rx="7" fill="url(#ma-dark)" stroke="#11161d"/>
+<rect x="13" y="38.0" width="16" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="13" y="42.6" width="16" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="13" y="47.2" width="16" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/><rect x="13" y="51.8" width="16" height="1.8" rx=".9" fill="#5b6675" opacity=".75"/>
+<circle cx="35" cy="47" r="9" fill="#11161d" stroke="#8a94a3" stroke-width="2"/>
+<circle cx="35" cy="47" r="5.5" fill="#20303f"/>
+<circle class="fx" ${AN('pulse')} cx="35" cy="47" r="3.2" fill="#ffe9a8"/>
+<circle cx="33" cy="45" r="1.2" fill="#fff"/>
+<path d="M16 62v9M36 62v9" stroke="#8a94a3" stroke-width="3.2" stroke-linecap="round"/>
+<circle class="led" cx="15" cy="37" r="2.1"/><circle cx="14.4" cy="36.4" r=".7" fill="#fff" opacity=".85"/><circle cx="17" cy="58" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="16.3" cy="57.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><circle cx="25" cy="58" r="2.6" fill="#d7dde6" stroke="#8a94a3" stroke-width=".8"/><circle cx="24.3" cy="57.2" r="0.9099999999999999" fill="#fff" opacity=".8"/><rect class="screen2" x="12" y="74" width="24" height="9" rx="2"/><text class="lcd" x="24.0" y="80.4" font-size="5.5" data-lcd>--</text>
 </svg>`,
   },
 
@@ -1012,15 +1107,21 @@ const APPLIANCES = {
     label: 'Nettoyeur haute pression', on: 'En marche', off: 'À l’arrêt', threshold: 200, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <rect class="dark" x="24" y="34" width="30" height="44" rx="8"/>
-  <rect x="30" y="42" width="18" height="12" rx="3" fill="#f5c518"/>
-  <circle cx="32" cy="82" r="7" fill="#26313d"/><circle cx="32" cy="82" r="3" fill="#9aa5b3"/>
-  <circle cx="50" cy="82" r="7" fill="#26313d"/><circle cx="50" cy="82" r="3" fill="#9aa5b3"/>
-  <path d="M54 42q16-12 24-4" fill="none" stroke="#3b4350" stroke-width="4" stroke-linecap="round"/>
-  <path class="fx" ${AN('flow')} d="M80 38l14 8M80 42l13 14M78 34l15 2" stroke="#5fb4ff" stroke-width="2.5" stroke-linecap="round"/>
-  <circle class="led" cx="39" cy="64" r="2.5"/>
-  <rect class="screen" x="28" y="18" width="24" height="8" rx="2"/>
-  <text class="lcd" x="40" y="24.2" font-size="5.5" data-lcd>--</text>
+<ellipse class="floor" cx="50" cy="94" rx="36" ry="4.5"/>
+<path d="M54 40q17-14 26-5" fill="none" stroke="#26313d" stroke-width="4.4" stroke-linecap="round"/>
+<rect class="dark" x="25" y="34" width="32" height="46" rx="9"/>
+<rect x="22" y="30" width="32" height="46" rx="9" fill="#f5c518" stroke="#b58a00" stroke-width="1.6"/>
+<path d="M26 35l14 36" stroke="#fff" stroke-width="3" opacity=".35"/>
+<rect x="28" y="38" width="20" height="14" rx="4" fill="#26313d"/>
+<rect class="screen2" x="30" y="40.5" width="16" height="9" rx="2"/><text class="lcd" x="38.0" y="46.9" font-size="5" data-lcd>--</text>
+<rect x="29" y="58.0" width="18" height="1.8" rx=".9" fill="#b58a00" opacity=".75"/><rect x="29" y="62.4" width="18" height="1.8" rx=".9" fill="#b58a00" opacity=".75"/><rect x="29" y="66.8" width="18" height="1.8" rx=".9" fill="#b58a00" opacity=".75"/>
+<circle cx="38" cy="72" r="4.6" fill="url(#ma-metal)" stroke="#6b7685"/><circle cx="38" cy="72" r="2.852" fill="url(#ma-panel)" stroke="#9aa5b3"/><path d="M38 72 L40.07 69.47" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="30" cy="83" r="8" fill="#26313d"/><circle cx="30" cy="83" r="3.4" fill="#c9d2dd"/>
+<circle cx="52" cy="83" r="8" fill="#26313d"/><circle cx="52" cy="83" r="3.4" fill="#c9d2dd"/>
+<path d="M76 30l6 6" stroke="#26313d" stroke-width="4" stroke-linecap="round"/>
+<g class="fx"><path ${AN('flow')} d="M84 38l13 7M84 42l12 13M82 34l14 1" stroke="#5fb4ff" stroke-width="2.6" stroke-linecap="round"/>
+<circle ${AN('fall')} cx="92" cy="58" r="1.8" fill="#bfe3f7"/></g>
+<circle class="led" cx="50" cy="36" r="2.1"/><circle cx="49.4" cy="35.4" r=".7" fill="#fff" opacity=".85"/>
 </svg>`,
   },
 
@@ -1028,13 +1129,18 @@ const APPLIANCES = {
     label: 'Arrosage automatique', on: 'Arrosage en cours', off: 'Au repos', threshold: 5, lcd: lcdPower,
     svg: `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <path d="M8 86q14-8 28 0t28 0 28 0v8H8z" fill="#4cd964" opacity=".55"/>
-  <rect class="dark" x="45" y="58" width="10" height="24" rx="3"/>
-  <circle class="mid" cx="50" cy="54" r="6"/>
-  <path class="fx" ${AN('flow')} d="M46 50Q28 30 12 42M50 48Q50 26 38 18M54 50Q72 30 88 42M50 48Q50 26 62 18" fill="none" stroke="#5fb4ff" stroke-width="2.5" stroke-linecap="round"/>
-  <circle class="led" cx="50" cy="68" r="2.2"/>
-  <rect class="screen" x="38" y="8" width="24" height="8" rx="2"/>
-  <text class="lcd" x="50" y="14.2" font-size="5.5" data-lcd>--</text>
+
+<rect x="4" y="80" width="92" height="16" rx="6" fill="#4e8a45"/>
+<path d="M8 86q14-7 28 0t28 0 28 0" fill="none" stroke="#69a85c" stroke-width="3"/>
+<g fill="#7fc067"><path d="M10 96l2-8 2 8z"/><path d="M19 96l2-8 2 8z"/><path d="M28 96l2-8 2 8z"/><path d="M37 96l2-8 2 8z"/><path d="M46 96l2-8 2 8z"/><path d="M55 96l2-8 2 8z"/><path d="M64 96l2-8 2 8z"/><path d="M73 96l2-8 2 8z"/><path d="M82 96l2-8 2 8z"/><path d="M91 96l2-8 2 8z"/></g>
+<path d="M20 82q2-10 8-13M74 82q-2-10-8-13" stroke="#3f9e4d" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="28" cy="67" r="4" fill="#ff8fb3"/><circle cx="72" cy="67" r="4" fill="#ffd54a"/>
+<rect x="44" y="56" width="12" height="26" rx="4" fill="url(#ma-dark)"/>
+<circle cx="50" cy="52" r="7" fill="url(#ma-metal)" stroke="#6b7685"/>
+<circle cx="50" cy="52" r="2.6" fill="#26313d"/>
+<g class="fx"><path ${AN('flow')} d="M45 48Q26 26 10 40M50 45Q50 22 37 14M55 48Q74 26 90 40M50 45Q50 22 63 14" fill="none" stroke="#5fb4ff" stroke-width="2.6" stroke-linecap="round"/>
+<circle ${AN('fall')} cx="16" cy="52" r="1.8" fill="#bfe3f7"/><circle ${AN('fall d1')} cx="84" cy="52" r="1.8" fill="#bfe3f7"/></g>
+<circle class="led" cx="50" cy="66" r="2.1"/><circle cx="49.4" cy="65.4" r=".7" fill="#fff" opacity=".85"/><rect class="screen2" x="37" y="4" width="26" height="9" rx="2"/><text class="lcd" x="50.0" y="10.4" font-size="5.5" data-lcd>--</text>
 </svg>`,
   },
 
@@ -1133,6 +1239,11 @@ input[type=color]{width:40px;height:32px;border:none;background:none;padding:0;c
 .panel{fill:url(#ma-panel)}
 .ring{fill:#c9d0da;stroke:#aab3bf;stroke-width:1.2}
 .screen{fill:#1b2733}
+.screen2{fill:url(#ma-screen);stroke:#46505e;stroke-width:.8}
+.floor{fill:#000;opacity:.28}
+.screw circle{fill:url(#ma-metal);stroke:#6b7685;stroke-width:.6}
+.screw path{stroke:#5b6675;stroke-width:.8;stroke-linecap:round}
+.water{fill:url(#ma-water)}
 .dark{fill:url(#ma-dark)}
 .mid{fill:url(#ma-metal)}
 .glass{fill:url(#ma-glass);stroke:#9aa5b3;stroke-width:1}
@@ -1217,6 +1328,21 @@ const SVG_DEFS = `<defs>
   <radialGradient id="ma-glow" cx=".5" cy=".45" r=".65">
     <stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffd166"/>
   </radialGradient>
+  <linearGradient id="ma-steel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#eef2f6"/><stop offset=".45" stop-color="#aeb9c6"/><stop offset=".55" stop-color="#d7dee7"/><stop offset="1" stop-color="#7d8794"/>
+  </linearGradient>
+  <linearGradient id="ma-water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#2f8fd0"/>
+  </linearGradient>
+  <radialGradient id="ma-fire" cx=".5" cy=".8" r=".75">
+    <stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffb35c"/><stop offset="1" stop-color="#e64a19"/>
+  </radialGradient>
+  <linearGradient id="ma-screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2c4256"/><stop offset="1" stop-color="#101a26"/>
+  </linearGradient>
+  <linearGradient id="ma-wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a9744a"/><stop offset="1" stop-color="#6e4a2a"/>
+  </linearGradient>
   <filter id="ma-shadow" x="-20%" y="-20%" width="140%" height="140%">
     <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".35"/>
   </filter>
