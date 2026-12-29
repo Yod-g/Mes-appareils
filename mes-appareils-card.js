@@ -913,6 +913,131 @@ const APPLIANCES = {
 </svg>`,
   },
 
+  heatpump: {
+    label: 'Pompe à chaleur', on: 'En chauffe', off: 'À l’arrêt', threshold: 200, lcd: lcdTemp,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="body" x="12" y="24" width="76" height="58" rx="7"/>
+  <circle cx="42" cy="53" r="21" fill="#26313d"/>
+  <g ${SP(42, 53, 'spin-m')}>${blades(42, 53, 17, 3, '#7cc4ff')}</g>
+  <circle class="mid" cx="42" cy="53" r="4"/>
+  <path d="M70 36h12M70 46h12M70 56h12M70 66h12" stroke="#aab3bf" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="hotair fx" ${AN('rise')} d="M30 20q4-6 0-12"/>
+  <path class="hotair fx d1" ${AN('rise')} d="M46 20q4-6 0-12"/>
+  <rect class="screen" x="66" y="72" width="18" height="7" rx="2"/>
+  <text class="lcd" x="75" y="77.6" font-size="5" data-lcd>--</text>
+</svg>`,
+  },
+
+  boiler: {
+    label: 'Chaudière', on: 'En chauffe', off: 'Au repos', threshold: 50, lcd: lcdTemp,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="body" x="26" y="12" width="48" height="72" rx="9"/>
+  <rect class="panel" x="26" y="12" width="48" height="18" rx="9"/>
+  <rect class="screen" x="40" y="17" width="20" height="8" rx="2"/>
+  <text class="lcd" x="50" y="23.2" font-size="5.5" data-lcd>--</text>
+  <circle cx="50" cy="52" r="14" fill="#26313d"/>
+  <path class="fx" ${AN('pulse')} d="M50 40q8 9 4 16q-2 4-6 4t-6-5q-1-6 4-10q0 5 3 6q-1-6 1-11z" fill="#ff8a3d"/>
+  <path d="M36 84v8M50 84v8M64 84v8" stroke="#8a94a3" stroke-width="3" stroke-linecap="round"/>
+  <circle class="led" cx="66" cy="21" r="2.2"/>
+</svg>`,
+  },
+
+  dehumidifier: {
+    label: 'Déshumidificateur', on: 'En marche', off: 'À l’arrêt', threshold: 50, lcd: lcdPower,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="body" x="28" y="14" width="44" height="72" rx="10"/>
+  <path d="M36 30h28M36 38h28M36 46h28" stroke="#aab3bf" stroke-width="2.5" stroke-linecap="round"/>
+  <rect class="glass" x="36" y="58" width="28" height="20" rx="4"/>
+  <path class="water fx" d="M38 72q6-4 12 0t12 0v4q-6 3-12 0t-12 0z"/>
+  <path class="fx" ${AN('fall')} d="M50 50q5 7 0 10q-5-3 0-10z" fill="#5fb4ff"/>
+  <rect class="screen" x="41" y="18" width="18" height="7" rx="2"/>
+  <text class="lcd" x="50" y="23.6" font-size="5" data-lcd>--</text>
+</svg>`,
+  },
+
+  aquarium: {
+    label: 'Aquarium', on: 'Éclairé', off: 'Au repos', threshold: 5, lcd: lcdTemp,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="glass" x="10" y="24" width="80" height="56" rx="4"/>
+  <path class="water" opacity=".45" d="M12 36q10-5 19 0t19 0 19 0 19 0v42H12z"/>
+  <g ${AN('slide')}>
+    <path d="M30 56q10-9 22 0q-12 9-22 0z" fill="#ff8a3d"/>
+    <path d="M30 56l-9-7v14z" fill="#ff6b35"/>
+    <circle cx="46" cy="54" r="1.8" fill="#26313d"/>
+  </g>
+  <circle class="fx" ${AN('rise')} cx="66" cy="66" r="2.4" fill="#cfe9f8"/>
+  <circle class="fx d1" ${AN('rise')} cx="72" cy="70" r="1.8" fill="#cfe9f8"/>
+  <path d="M20 80q3-14 0-24M27 80q-3-10 2-18" stroke="#4cd964" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect class="dark" x="10" y="80" width="80" height="7" rx="2"/>
+  <rect class="screen" x="40" y="10" width="20" height="8" rx="2"/>
+  <text class="lcd" x="50" y="16.2" font-size="5.5" data-lcd>--</text>
+</svg>`,
+  },
+
+  speaker: {
+    label: 'Enceinte connectée', on: 'En lecture', off: 'Au repos', threshold: 3, lcd: lcdPower,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="dark" x="36" y="18" width="28" height="66" rx="12"/>
+  <circle cx="50" cy="62" r="10" fill="#26313d" stroke="#9aa5b3" stroke-width="1.5"/>
+  <circle class="fx" ${AN('pulse')} cx="50" cy="62" r="5" fill="#7cc4ff"/>
+  <circle cx="50" cy="36" r="5" fill="#26313d" stroke="#9aa5b3"/>
+  <path class="fx" ${AN('pulse')} d="M72 38q8 10 0 20M79 32q12 16 0 32" fill="none" stroke="#7cc4ff" stroke-width="2.5" stroke-linecap="round"/>
+  <circle class="led" cx="50" cy="24" r="2.2"/>
+  <rect class="screen" x="40" y="86" width="20" height="7" rx="2"/>
+  <text class="lcd" x="50" y="91.6" font-size="5" data-lcd>--</text>
+</svg>`,
+  },
+
+  projector: {
+    label: 'Vidéoprojecteur', on: 'En projection', off: 'Au repos', threshold: 50, lcd: lcdPower,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path class="fx" opacity=".35" d="M38 46L92 24v44L38 56z" fill="#ffe9a8"/>
+  <rect class="dark" x="10" y="36" width="34" height="28" rx="6"/>
+  <circle cx="34" cy="50" r="8" fill="#26313d" stroke="#9aa5b3" stroke-width="2"/>
+  <circle class="fx" ${AN('pulse')} cx="34" cy="50" r="4" fill="#ffe9a8"/>
+  <path d="M18 64v8M36 64v8" stroke="#8a94a3" stroke-width="3" stroke-linecap="round"/>
+  <circle class="led" cx="18" cy="43" r="2.2"/>
+  <rect class="screen" x="14" y="76" width="24" height="8" rx="2"/>
+  <text class="lcd" x="26" y="82.2" font-size="5.5" data-lcd>--</text>
+</svg>`,
+  },
+
+  pressurewasher: {
+    label: 'Nettoyeur haute pression', on: 'En marche', off: 'À l’arrêt', threshold: 200, lcd: lcdPower,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="dark" x="24" y="34" width="30" height="44" rx="8"/>
+  <rect x="30" y="42" width="18" height="12" rx="3" fill="#f5c518"/>
+  <circle cx="32" cy="82" r="7" fill="#26313d"/><circle cx="32" cy="82" r="3" fill="#9aa5b3"/>
+  <circle cx="50" cy="82" r="7" fill="#26313d"/><circle cx="50" cy="82" r="3" fill="#9aa5b3"/>
+  <path d="M54 42q16-12 24-4" fill="none" stroke="#3b4350" stroke-width="4" stroke-linecap="round"/>
+  <path class="fx" ${AN('flow')} d="M80 38l14 8M80 42l13 14M78 34l15 2" stroke="#5fb4ff" stroke-width="2.5" stroke-linecap="round"/>
+  <circle class="led" cx="39" cy="64" r="2.5"/>
+  <rect class="screen" x="28" y="18" width="24" height="8" rx="2"/>
+  <text class="lcd" x="40" y="24.2" font-size="5.5" data-lcd>--</text>
+</svg>`,
+  },
+
+  watering: {
+    label: 'Arrosage automatique', on: 'Arrosage en cours', off: 'Au repos', threshold: 5, lcd: lcdPower,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 86q14-8 28 0t28 0 28 0v8H8z" fill="#4cd964" opacity=".55"/>
+  <rect class="dark" x="45" y="58" width="10" height="24" rx="3"/>
+  <circle class="mid" cx="50" cy="54" r="6"/>
+  <path class="fx" ${AN('flow')} d="M46 50Q28 30 12 42M50 48Q50 26 38 18M54 50Q72 30 88 42M50 48Q50 26 62 18" fill="none" stroke="#5fb4ff" stroke-width="2.5" stroke-linecap="round"/>
+  <circle class="led" cx="50" cy="68" r="2.2"/>
+  <rect class="screen" x="38" y="8" width="24" height="8" rx="2"/>
+  <text class="lcd" x="50" y="14.2" font-size="5.5" data-lcd>--</text>
+</svg>`,
+  },
+
 };
 
 // Libellé du champ « entité » dans l'éditeur, selon l'appareil
@@ -954,6 +1079,14 @@ const ENTITY_LABELS = {
   djcontroller: 'Prise (switch.…) ou état',
   evcar: 'Voiture (sensor.… ou switch.…)',
   airfryer: 'Prise (switch.…)',
+  heatpump: 'Pompe à chaleur (climate.… ou switch.…)',
+  boiler: 'Chaudière (climate.… ou switch.…)',
+  dehumidifier: 'Prise (switch.…)',
+  aquarium: 'Prise (switch.…) — facultatif',
+  speaker: 'Enceinte (media_player.…)',
+  projector: 'Prise (switch.…) ou état',
+  pressurewasher: 'Prise (switch.…)',
+  watering: 'Vanne (switch.… ou valve.…)',
 };
 for (const [k, l] of Object.entries(ENTITY_LABELS)) {
   if (APPLIANCES[k] && !APPLIANCES[k].entityLabel) APPLIANCES[k].entityLabel = l;
