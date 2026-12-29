@@ -1382,14 +1382,13 @@ svg.fixed .rbs{stroke:var(--bulb)}
 /* Pause quand l'appareil est à l'arrêt (prioritaire sur les raccourcis "animation") */
 .anim{animation-play-state:paused!important}
 .on .anim{animation-play-state:running!important}
-.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:42.5%;top:47%;transform:translate(-50%,-50%) rotate(-1deg) skewY(1deg);background:transparent;border:none;box-shadow:none;color:#26302c;font:700 clamp(15px,4.6cqw,30px)/1.25 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
+.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:50%;top:48%;transform:translate(-50%,-50%);background:transparent;border:none;box-shadow:none;color:#26302c;font:700 clamp(15px,4.6cqw,30px)/1.25 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
 @media (prefers-reduced-motion:reduce){.anim{animation:none!important}}
 
-.photo{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.45);aspect-ratio:1}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.35) brightness(.62);transition:filter .6s}
+.photo{position:relative;background:transparent;aspect-ratio:1}
+.photo img{width:100%;height:100%;object-fit:contain;display:block;filter:saturate(.45) brightness(.78);transition:filter .6s}
 .photo-open{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-ha-card.on .photo img{filter:saturate(1.08) brightness(1.03);animation:ma-kenburns 14s ease-in-out infinite alternate}
-ha-card.on .photo{box-shadow:0 0 0 2px var(--ac-accent,#ffb020),0 0 22px color-mix(in srgb,var(--ac-accent,#ffb020) 55%,transparent)}
+ha-card.on .photo img{filter:saturate(1.05) brightness(1.02)}
 @keyframes ma-kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,1.5%)}}
 .lcd-badge{position:absolute;right:8px;bottom:8px;background:rgba(8,14,20,.82);color:#7ee2ff;font:700 13px/1.2 ui-monospace,monospace;padding:4px 8px;border-radius:8px;border:1px solid rgba(126,226,255,.45)}
 .fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1412,7 +1411,7 @@ ha-card.on .fx-air i{animation:ma-blow 2.2s linear infinite}
 .fx-sweep i{background:linear-gradient(180deg,transparent,rgba(126,226,255,.75),transparent);width:5px;height:100%;bottom:0;border-radius:0}
 ha-card.on .fx-sweep i{animation:ma-sweep 3.6s ease-in-out infinite}
 @keyframes ma-sweep{0%{transform:translateX(-30px);opacity:0}30%{opacity:.9}100%{transform:translateX(190px);opacity:0}}
-.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:42.5%;top:47%;transform:translate(-50%,-50%) rotate(-1deg) skewY(1deg);background:transparent;border:none;box-shadow:none;color:#26302c;font:700 clamp(15px,4.6cqw,30px)/1.25 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
+.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:50%;top:48%;transform:translate(-50%,-50%);background:transparent;border:none;box-shadow:none;color:#26302c;font:700 clamp(15px,4.6cqw,30px)/1.25 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
 @media (prefers-reduced-motion:reduce){.photo img,.fx-layer i{animation:none!important}}
 `;
 
@@ -1473,10 +1472,10 @@ const FX_FAMILY = {
 const fxOf = (key) => Object.keys(FX_FAMILY).find((f) => FX_FAMILY[f].includes(key)) || 'glow';
 const photoArt = (key, def) => `
   <div class="photo fx-${fxOf(key)} photo-${key}">
-    <img class="photo-img" src="${IMG_BASE}${key}.webp?v=3" data-static="${IMG_BASE}${key}.webp?v=3" data-anim="${IMG_BASE}${key}-anim.webp?v=3" alt="${def.label}" loading="lazy"
+    <img class="photo-img" src="${IMG_BASE}${key}.webp?v=4" data-static="${IMG_BASE}${key}.webp?v=4" data-anim="${IMG_BASE}${key}-anim.webp?v=4" alt="${def.label}" loading="lazy"
       onerror="this.closest('.photo').style.display='none';this.closest('.art').querySelector('.svg-fallback').style.display='block'">
-    ${['garagedoor','gate','shutter'].includes(key) ? `<img class="photo-open" src="${IMG_BASE}${key}-open.webp?v=3" alt="" loading="lazy">` : ''}
-    <span class="fx-layer"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    ${['garagedoor','gate','shutter'].includes(key) ? `<img class="photo-open" src="${IMG_BASE}${key}-open.webp?v=4" alt="" loading="lazy">` : ''}
+    
     <span class="lcd-badge" data-lcd-badge>--</span>
   </div>
   <div class="svg-fallback" style="display:none">${realistic(def.svg)}</div>`;
