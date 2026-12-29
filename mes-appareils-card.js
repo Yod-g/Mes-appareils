@@ -1305,6 +1305,34 @@ svg.fixed .rbs{stroke:var(--bulb)}
 .anim{animation-play-state:paused!important}
 .on .anim{animation-play-state:running!important}
 @media (prefers-reduced-motion:reduce){.anim{animation:none!important}}
+
+.photo{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.45);aspect-ratio:1}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.35) brightness(.62);transition:filter .6s}
+ha-card.on .photo img{filter:saturate(1.08) brightness(1.03);animation:ma-kenburns 14s ease-in-out infinite alternate}
+ha-card.on .photo{box-shadow:0 0 0 2px var(--ac-accent,#ffb020),0 0 22px color-mix(in srgb,var(--ac-accent,#ffb020) 55%,transparent)}
+@keyframes ma-kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,1.5%)}}
+.lcd-badge{position:absolute;right:8px;bottom:8px;background:rgba(8,14,20,.82);color:#7ee2ff;font:700 13px/1.2 ui-monospace,monospace;padding:4px 8px;border-radius:8px;border:1px solid rgba(126,226,255,.45)}
+.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx-layer i{position:absolute;bottom:-12%;width:9px;height:9px;border-radius:50%;opacity:0}
+ha-card.on .fx-layer i{animation:ma-rise 3.2s ease-in infinite}
+.fx-layer i:nth-child(1){left:18%}.fx-layer i:nth-child(2){left:34%;animation-delay:.7s!important}
+.fx-layer i:nth-child(3){left:50%;animation-delay:1.3s!important}.fx-layer i:nth-child(4){left:64%;animation-delay:.4s!important}
+.fx-layer i:nth-child(5){left:78%;animation-delay:1.8s!important}.fx-layer i:nth-child(6){left:88%;animation-delay:2.4s!important}
+@keyframes ma-rise{0%{transform:translateY(0) scale(.7);opacity:0}25%{opacity:.85}100%{transform:translateY(-46vh) translateX(10px) scale(1.5);opacity:0}}
+.fx-steam i{background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);width:20px;height:20px;filter:blur(2px)}
+.fx-bubbles i{border:2px solid rgba(170,225,255,.9);background:rgba(170,225,255,.18)}
+.fx-water i{background:radial-gradient(circle,#bfe9ff,#3fa9f5 70%);width:7px;height:11px;border-radius:50% 50% 60% 60%}
+ha-card.on .fx-water i{animation-name:ma-fall}
+@keyframes ma-fall{0%{transform:translateY(-46vh);opacity:0}25%{opacity:.9}100%{transform:translateY(0);opacity:0}}
+.fx-air i{background:linear-gradient(90deg,transparent,rgba(190,235,255,.95),transparent);width:44px;height:4px;border-radius:4px;bottom:auto;top:22%}
+ha-card.on .fx-air i{animation:ma-blow 2.2s linear infinite}
+@keyframes ma-blow{0%{transform:translateX(-70px);opacity:0}30%{opacity:.9}100%{transform:translateX(70px);opacity:0}}
+.fx-energy i{background:radial-gradient(circle,#fff3b0,#ffb020 65%,transparent 72%);box-shadow:0 0 14px #ffb020}
+.fx-glow i{background:radial-gradient(circle,rgba(255,240,190,.95),transparent 70%);width:26px;height:26px;filter:blur(3px)}
+.fx-sweep i{background:linear-gradient(180deg,transparent,rgba(126,226,255,.75),transparent);width:5px;height:100%;bottom:0;border-radius:0}
+ha-card.on .fx-sweep i{animation:ma-sweep 3.6s ease-in-out infinite}
+@keyframes ma-sweep{0%{transform:translateX(-30px);opacity:0}30%{opacity:.9}100%{transform:translateX(190px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.photo img,.fx-layer i{animation:none!important}}
 `;
 
 
@@ -1348,6 +1376,28 @@ const SVG_DEFS = `<defs>
   </filter>
 </defs>`;
 const realistic = (svg) => svg.replace(/<svg([^>]*)>/, '<svg$1 filter="url(#ma-shadow)">' + SVG_DEFS);
+
+
+/* Illustrations photo-réalistes animées */
+const IMG_BASE = 'https://cdn.jsdelivr.net/gh/Yod-g/Mes-appareils@main/images/';
+const FX_FAMILY = {
+  steam:['oven','airfryer','coffee','radiator','towelrail','boiler','waterheater','hob','microwave','dryer'],
+  bubbles:['aquarium','washer','dishwasher'],
+  water:['watering','poolpump','pressurewasher','dehumidifier','freezer','fridge'],
+  air:['ac','vmc','fan','hood','heatpump'],
+  energy:['evcar','evcharger','solarbattery','toolcharger','smartplug','linky','linkytempo','generic'],
+  glow:['bulb','colorbulb','tv','projector','speaker','console','pc','homelab','djcontroller'],
+  sweep:['printer','gate','garagedoor','shutter','vacuum','mower'],
+};
+const fxOf = (key) => Object.keys(FX_FAMILY).find((f) => FX_FAMILY[f].includes(key)) || 'glow';
+const photoArt = (key, def) => `
+  <div class="photo fx-${fxOf(key)}">
+    <img src="${IMG_BASE}${key}.webp" alt="${def.label}" loading="lazy"
+      onerror="this.closest('.photo').style.display='none';this.closest('.art').querySelector('.svg-fallback').style.display='block'">
+    <span class="fx-layer"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="lcd-badge" data-lcd-badge>--</span>
+  </div>
+  <div class="svg-fallback" style="display:none">${realistic(def.svg)}</div>`;
 
 /* ------------------------------------------------------------------ */
 /*  La carte                                                           */
@@ -1450,7 +1500,7 @@ class MesAppareilsCard extends HTMLElement {
       <style>${BASE_CSS}${def.css || ''}</style>
       <ha-card>
         <div class="wrap">
-          <div class="art">${realistic(def.svg)}</div>
+          <div class="art">${c.style === 'svg' ? realistic(def.svg) : photoArt(c.appliance, def)}</div>
           <div class="info">
             <div class="name"></div>
             <div class="status"></div>
@@ -1685,6 +1735,8 @@ class MesAppareilsCard extends HTMLElement {
 
     const lcd = root.querySelector('[data-lcd]');
     if (lcd && def.lcd) lcd.textContent = def.lcd(ctx);
+    const badge = root.querySelector('[data-lcd-badge]');
+    if (badge) badge.textContent = def.lcd ? def.lcd(ctx) : (on ? def.on : def.off);
     const svg = root.querySelector('.art svg');
     if (def.update) def.update(svg, ctx);
 
