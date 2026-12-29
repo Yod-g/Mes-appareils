@@ -805,6 +805,114 @@ const APPLIANCES = {
 .head{animation:head 2.2s ease-in-out infinite}
 @keyframes head{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}`,
   },
+  garagedoor: {
+    label: 'Porte de garage', on: 'En mouvement', off: 'Fermée', threshold: 20, lcd: lcdPct,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="body" x="8" y="14" width="84" height="76" rx="4"/>
+  <rect class="panel" x="8" y="14" width="84" height="10" rx="4"/>
+  <g ${AN('slide')}>
+    <rect class="mid" x="16" y="28" width="68" height="8" rx="2"/>
+    <rect class="mid" x="16" y="40" width="68" height="8" rx="2"/>
+    <rect class="mid" x="16" y="52" width="68" height="8" rx="2"/>
+    <rect class="mid" x="16" y="64" width="68" height="8" rx="2"/>
+  </g>
+  <rect class="dglass" x="24" y="30" width="10" height="4" rx="1"/>
+  <rect class="dglass" x="45" y="30" width="10" height="4" rx="1"/>
+  <rect class="dglass" x="66" y="30" width="10" height="4" rx="1"/>
+  <circle class="led" cx="86" cy="19" r="2.5"/>
+  <rect class="screen" x="38" y="80" width="24" height="8" rx="2"/>
+  <text class="lcd" x="50" y="86.2" font-size="5.5" data-lcd>--</text>
+</svg>`,
+  },
+
+  gate: {
+    label: 'Portail', on: 'En mouvement', off: 'Fermé', threshold: 20, lcd: lcdPct,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="mid" x="6" y="18" width="7" height="68" rx="2"/>
+  <rect class="mid" x="87" y="18" width="7" height="68" rx="2"/>
+  <circle class="led" cx="9.5" cy="14" r="3"/>
+  <g ${AN('slide')}>
+    <rect class="dark" x="16" y="26" width="32" height="54" rx="3"/>
+    <rect class="dark" x="52" y="26" width="32" height="54" rx="3"/>
+    <path d="M20 34h24M20 46h24M20 58h24M20 70h24M56 34h24M56 46h24M56 58h24M56 70h24" stroke="#9aa5b3" stroke-width="2"/>
+  </g>
+  <rect class="screen" x="38" y="86" width="24" height="8" rx="2"/>
+  <text class="lcd" x="50" y="92.2" font-size="5.5" data-lcd>--</text>
+</svg>`,
+  },
+
+  console: {
+    label: 'Console de jeux', on: 'En jeu', off: 'Au repos', threshold: 15, lcd: lcdPower,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="dark" x="34" y="10" width="32" height="62" rx="7"/>
+  <rect class="panel" x="40" y="16" width="20" height="48" rx="4"/>
+  <circle class="led" cx="50" cy="66" r="2.5"/>
+  <g ${AN('pulse')}>
+    <path d="M22 78q-8 0-10 8-1 7 6 6l7-4h50l7 4q7 1 6-6-2-8-10-8z" fill="#3b4350"/>
+    <circle cx="34" cy="84" r="4" fill="#9aa5b3"/>
+    <circle cx="66" cy="82" r="2.4" fill="#ff5a36"/>
+    <circle cx="72" cy="86" r="2.4" fill="#4cd964"/>
+    <circle cx="60" cy="86" r="2.4" fill="#2f7bff"/>
+  </g>
+  <rect class="screen" x="40" y="30" width="20" height="10" rx="2"/>
+  <text class="lcd" x="50" y="37.2" font-size="5.5" data-lcd>--</text>
+</svg>`,
+  },
+
+  djcontroller: {
+    label: 'Contrôleur DJ', on: 'En mix', off: 'Au repos', threshold: 5, lcd: lcdPower,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect class="dark" x="6" y="24" width="88" height="54" rx="7"/>
+  <circle cx="27" cy="47" r="15" fill="#26313d" stroke="#9aa5b3" stroke-width="2"/>
+  <g ${SP(27, 47)}><circle cx="27" cy="36" r="2.5" fill="#7fe3ff"/></g>
+  <circle cx="73" cy="47" r="15" fill="#26313d" stroke="#9aa5b3" stroke-width="2"/>
+  <g ${SP(73, 47, 'spin-m')}><circle cx="73" cy="36" r="2.5" fill="#ff9a5a"/></g>
+  <rect class="mid" x="45" y="34" width="10" height="3" rx="1.5"/>
+  <rect class="mid" x="45" y="42" width="10" height="3" rx="1.5"/>
+  <g ${AN('slide')}><rect x="44" y="62" width="12" height="5" rx="2" fill="#f5c518"/></g>
+  <path d="M36 65h28" stroke="#9aa5b3" stroke-width="2"/>
+  <circle class="led" cx="50" cy="54" r="2.5"/>
+  <rect class="screen" x="38" y="82" width="24" height="8" rx="2"/>
+  <text class="lcd" x="50" y="88.2" font-size="5.5" data-lcd>--</text>
+</svg>`,
+  },
+
+  evcar: {
+    label: 'Voiture électrique', battery: true, on: 'En charge', off: 'Garée', threshold: 100, lcd: lcdPct,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 64q2-12 16-15l10-13q3-4 9-4h14q6 0 10 5l8 10q12 3 14 12l1 8q0 4-5 4H16q-5 0-5-5z" fill="#f2f4f7" stroke="#aab3bf" stroke-width="1.5"/>
+  <path d="M36 48l7-10h12l7 10z" class="dglass"/>
+  <circle cx="30" cy="71" r="8" fill="#26313d"/><circle cx="30" cy="71" r="3.5" fill="#9aa5b3"/>
+  <circle cx="72" cy="71" r="8" fill="#26313d"/><circle cx="72" cy="71" r="3.5" fill="#9aa5b3"/>
+  <path ${AN('flow')} d="M92 40v18q0 8-8 10" fill="none" stroke="#4cd964" stroke-width="2.5"/>
+  <path class="fx" d="M50 18l-5 10h6l-4 9 11-13h-6l4-6z" fill="#f5c518"/>
+  <rect class="screen" x="38" y="84" width="24" height="9" rx="2"/>
+  <text class="lcd" x="50" y="90.6" font-size="6" data-lcd>--</text>
+</svg>`,
+  },
+
+  airfryer: {
+    label: 'Air fryer', on: 'Cuisson en cours', off: 'Prêt', threshold: 100, lcd: lcdTemp,
+    svg: `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path class="steam fx" ${AN('rise')} d="M38 18q4-6 0-12"/>
+  <path class="steam fx d1" ${AN('rise')} d="M52 18q4-6 0-12"/>
+  <path class="steam fx d2" ${AN('rise')} d="M66 18q4-6 0-12"/>
+  <rect class="dark" x="24" y="22" width="52" height="66" rx="12"/>
+  <rect class="panel" x="34" y="30" width="32" height="16" rx="4"/>
+  <rect class="screen" x="40" y="34" width="20" height="8" rx="2"/>
+  <text class="lcd" x="50" y="40.2" font-size="5.5" data-lcd>--</text>
+  <rect class="mid" x="36" y="54" width="28" height="7" rx="3.5"/>
+  <circle class="led" cx="50" cy="70" r="3"/>
+  <path class="heat" d="M34 80h32" stroke-width="3" stroke-linecap="round"/>
+</svg>`,
+  },
+
 };
 
 // Libellé du champ « entité » dans l'éditeur, selon l'appareil
@@ -840,6 +948,12 @@ const ENTITY_LABELS = {
   mower: 'Tondeuse (lawn_mower.…)',
   toolcharger: 'Prise (switch.…)',
   printer: 'Imprimante (sensor.… ou switch.…)',
+  garagedoor: 'Porte de garage (cover.…)',
+  gate: 'Portail (cover.…)',
+  console: 'Prise (switch.…) ou état',
+  djcontroller: 'Prise (switch.…) ou état',
+  evcar: 'Voiture (sensor.… ou switch.…)',
+  airfryer: 'Prise (switch.…)',
 };
 for (const [k, l] of Object.entries(ENTITY_LABELS)) {
   if (APPLIANCES[k] && !APPLIANCES[k].entityLabel) APPLIANCES[k].entityLabel = l;
