@@ -76,9 +76,9 @@ const CATEGORIES = {
   "Chauffage et clim": ["ac", "heatpump", "boiler", "waterheater", "radiator", "towelrail", "pelletstove", "thermostat", "vmc", "fan", "spa"],
   "Lumière": ["bulb", "colorbulb"],
   "Ouvrants": ["shutter", "garagedoor", "gate", "smartlock"],
-  "Multimédia et gaming": ["tv", "console", "djcontroller", "pc", "homelab", "speaker", "projector", "printer"],
-  "Sécurité": ["camera", "doorbell", "smokedetector"],
-  "Extérieur et jardin": ["mower", "poolpump", "pressurewasher", "watering", "aquarium", "trashbin"],
+  "Multimédia et gaming": ["tv", "console", "djcontroller", "pc", "homelab", "speaker", "projector", "printer", "printer3d"],
+  "Sécurité": ["camera", "doorbell", "smokedetector", "leakdetector"],
+  "Extérieur et jardin": ["mower", "poolpump", "pressurewasher", "watering", "aquarium", "trashbin", "mailbox", "pool"],
   "Capteurs et divers": ["tempsensor", "weatherstation", "generic"],
 };
 const CATEGORY_OF = Object.fromEntries(Object.entries(CATEGORIES).flatMap(([c,ks])=>ks.map(k=>[k,c])));
@@ -1217,6 +1217,22 @@ const APPLIANCES = {
     svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
   },
 
+  mailbox: {
+    label: 'Boîte aux lettres', on: 'Courrier arrivé', off: 'Vide', threshold: 0, lcd: lcdPct,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".25"/><rect x="22" y="28" width="56" height="42" rx="6" fill="#3a3f47"/><rect x="22" y="28" width="56" height="12" rx="6" fill="#f5c518"/><rect x="34" y="50" width="32" height="5" rx="2" fill="#15181d"/><rect x="46" y="70" width="8" height="22" fill="#2b2f36"/><circle class="led" cx="72" cy="34" r="2.2"/></svg>`,
+  },
+  leakdetector: {
+    label: "Détecteur de fuite d'eau", on: 'Fuite détectée', off: 'Sec', threshold: 0, lcd: lcdPct,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".25"/><circle cx="50" cy="58" r="26" fill="#e8ecf1"/><path d="M50 22c8 12 14 19 14 27a14 14 0 1 1-28 0c0-8 6-15 14-27z" fill="#38b6ff"/><circle class="led" cx="68" cy="40" r="2.4"/></svg>`,
+  },
+  printer3d: {
+    label: 'Imprimante 3D', on: 'Impression en cours', off: 'Au repos', threshold: 0, lcd: lcdPct,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".25"/><rect x="20" y="18" width="60" height="64" rx="5" fill="none" stroke="#454b54" stroke-width="5"/><rect x="28" y="30" width="44" height="8" rx="3" fill="#f5c518"/><rect x="38" y="62" width="24" height="16" rx="3" fill="#7ee2ff"/><rect x="24" y="80" width="52" height="5" fill="#2b2f36"/><circle class="led" cx="74" cy="24" r="2.2"/></svg>`,
+  },
+  pool: {
+    label: 'Piscine', on: 'Filtration en marche', off: 'Au repos', threshold: 0, lcd: lcdPct,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".25"/><rect x="12" y="38" width="76" height="42" rx="8" fill="#1b9bd8"/><path d="M12 52q10-8 19 0t19 0 19 0 19 0v28H12z" fill="#38c6ff"/><path d="M20 66q8-6 15 0t15 0 15 0 15 0" stroke="#dff6ff" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="led" cx="80" cy="44" r="2.2"/></svg>`,
+  },
   trashbin: {
     label: 'Poubelle / bac de collecte', on: 'À sortir', off: 'Rentrée', threshold: 0, lcd: lcdPower,
     svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".25"/><path d="M28 30h44l-4 58a6 6 0 0 1-6 5H38a6 6 0 0 1-6-5z" fill="#2b2f36"/><path d="M28 30h44l-1 12H29z" fill="#3a3f47"/><rect x="24" y="20" width="52" height="10" rx="4" fill="#f5c518"/><rect x="42" y="14" width="16" height="7" rx="3" fill="#d9a800"/><path d="M38 48v34M50 48v34M62 48v34" stroke="#454b54" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="90" r="5" fill="#15181d"/><circle cx="66" cy="90" r="5" fill="#15181d"/><circle class="led" cx="72" cy="25" r="2.2"/></svg>`,
