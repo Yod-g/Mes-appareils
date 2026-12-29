@@ -1382,7 +1382,7 @@ svg.fixed .rbs{stroke:var(--bulb)}
 /* Pause quand l'appareil est à l'arrêt (prioritaire sur les raccourcis "animation") */
 .anim{animation-play-state:paused!important}
 .on .anim{animation-play-state:running!important}
-.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:50%;top:34%;transform:translate(-50%,-50%);background:rgba(10,18,24,.88);font-size:19px;padding:7px 12px;border-radius:10px;text-align:center;min-width:96px}
+.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:42.5%;top:47%;transform:translate(-50%,-50%) rotate(-1deg) skewY(1deg);background:transparent;border:none;box-shadow:none;color:#26302c;font:700 clamp(15px,4.6cqw,30px)/1.25 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
 @media (prefers-reduced-motion:reduce){.anim{animation:none!important}}
 
 .photo{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.45);aspect-ratio:1}
@@ -1412,7 +1412,7 @@ ha-card.on .fx-air i{animation:ma-blow 2.2s linear infinite}
 .fx-sweep i{background:linear-gradient(180deg,transparent,rgba(126,226,255,.75),transparent);width:5px;height:100%;bottom:0;border-radius:0}
 ha-card.on .fx-sweep i{animation:ma-sweep 3.6s ease-in-out infinite}
 @keyframes ma-sweep{0%{transform:translateX(-30px);opacity:0}30%{opacity:.9}100%{transform:translateX(190px);opacity:0}}
-.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:50%;top:34%;transform:translate(-50%,-50%);background:rgba(10,18,24,.88);font-size:19px;padding:7px 12px;border-radius:10px;text-align:center;min-width:96px}
+.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:42.5%;top:47%;transform:translate(-50%,-50%) rotate(-1deg) skewY(1deg);background:transparent;border:none;box-shadow:none;color:#26302c;font:700 clamp(15px,4.6cqw,30px)/1.25 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
 @media (prefers-reduced-motion:reduce){.photo img,.fx-layer i{animation:none!important}}
 `;
 
@@ -1822,7 +1822,7 @@ class MesAppareilsCard extends HTMLElement {
     const lcd = root.querySelector('[data-lcd]');
     if (lcd && def.lcd) lcd.textContent = def.lcd(ctx);
     const badge = root.querySelector('[data-lcd-badge]');
-    if (badge) { let bt = def.lcd ? def.lcd(ctx) : (on ? def.on : def.off); const hum = this._num(c.humidity); if (hum !== null) bt += ` · ${this._fmt(hum, 0)} %`; badge.textContent = bt; }
+    if (badge) { let bt = def.lcd ? def.lcd(ctx) : (on ? def.on : def.off); const hum = this._num(c.humidity); if (hum !== null) bt += (c.appliance === 'tempsensor' ? `\n${this._fmt(hum, 0)} %` : ` · ${this._fmt(hum, 0)} %`); badge.textContent = bt; }
     const svg = root.querySelector('.art svg');
     if (def.update) def.update(svg, ctx);
 
