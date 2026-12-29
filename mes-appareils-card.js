@@ -69,6 +69,19 @@ const FRONT_LOADER = `
 /* ------------------------------------------------------------------ */
 /*  Définition des appareils                                           */
 /* ------------------------------------------------------------------ */
+const CATEGORIES = {
+  "Électroménager": ["washer", "dryer", "dishwasher", "fridge", "freezer", "vacuum", "dehumidifier", "airpurifier", "watersoftener"],
+  "Cuisine": ["oven", "microwave", "hob", "coffee", "hood", "airfryer"],
+  "Énergie et solaire": ["linky", "linkytempo", "solarbattery", "solarpanels", "inverter", "evcharger", "evcar", "smartplug", "toolcharger"],
+  "Chauffage et clim": ["ac", "heatpump", "boiler", "waterheater", "radiator", "towelrail", "pelletstove", "thermostat", "vmc", "fan", "spa"],
+  "Lumière": ["bulb", "colorbulb"],
+  "Ouvrants": ["shutter", "garagedoor", "gate", "smartlock"],
+  "Multimédia et gaming": ["tv", "console", "djcontroller", "pc", "homelab", "speaker", "projector", "printer"],
+  "Sécurité": ["camera", "doorbell", "smokedetector"],
+  "Extérieur et jardin": ["mower", "poolpump", "pressurewasher", "watering", "aquarium"],
+  "Capteurs et divers": ["tempsensor", "weatherstation", "generic"],
+};
+const CATEGORY_OF = Object.fromEntries(Object.entries(CATEGORIES).flatMap(([c,ks])=>ks.map(k=>[k,c])));
 const APPLIANCES = {
   /* ---------------- Générique, prises, lumières ---------------- */
   generic: {
@@ -1517,7 +1530,7 @@ class MesAppareilsCard extends HTMLElement {
         selector: {
           select: {
             mode: 'dropdown',
-            options: Object.entries(APPLIANCES).map(([value, d]) => ({ value, label: d.label })),
+            options: Object.entries(CATEGORIES).flatMap(([cat, keys]) => keys.filter(k=>APPLIANCES[k]).map(k=>({ value:k, label:`${cat} · ${APPLIANCES[k].label}` }))),
           },
         },
       });
