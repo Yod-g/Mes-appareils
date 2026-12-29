@@ -9,11 +9,7 @@ Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer
 
 ## Ce que ça fait
 
-- **59 appareils photo-réalistes animés** : l'image s'anime vraiment quand
-  l'appareil est en marche (le linge tourne dans le tambour, le ventilateur
-  de la pompe à chaleur tourne, les jogs du contrôleur DJ tournent, la vapeur
-  monte du four, les bulles remontent dans l'aquarium, l'énergie pulse autour
-  de la voiture en charge…). Éteint, l'image est fixe et assombrie.
+- **60 appareils photo-réalistes animés, de face et fond transparent** : l'image s'anime vraiment quand l'appareil est en marche, avec l'animation propre à chaque appareil : le linge tourne dans le tambour, le flux d'air froid descend de la clim, les poissons nagent dans l'aquarium, le volet s'enroule, la porte de garage s'ouvre en panneaux, les pales du ventilateur tournent. Éteint, rien devant l'appareil, image fixe et assombrie.
 - **Porte de garage, portail et volet** : fondu de la version fermée vers la
   version ouverte selon la position réelle de l'entité cover.
 - **État en direct** : en marche / au repos, déduit de l'entité ou du seuil de
@@ -25,19 +21,6 @@ Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer
 - **Éditeur visuel** : tout se configure dans l'interface Home Assistant,
   sans écrire de YAML.
 
-## Appareils disponibles
-
-| Catégorie | Appareils |
-|---|---|
-| Linge | Lave-linge, sèche-linge |
-| Cuisine | Lave-vaisselle, frigo, congélateur, four, micro-ondes, plaque de cuisson, machine à café, hotte, air fryer |
-| Chauffage & eau | Ballon d'eau chaude, radiateur, sèche-serviettes, climatiseur, pompe à chaleur, chaudière |
-| Air | VMC, ventilateur, déshumidificateur |
-| Énergie | Linky, Linky Tempo, batterie solaire, borne de recharge VE, voiture électrique, prise connectée |
-| Maison | Ampoule, ampoule couleur, volet, porte de garage, portail, aquarium, arrosage automatique |
-| Multimédia & gaming | Téléviseur, enceinte connectée, vidéoprojecteur, console de jeux, contrôleur DJ, PC, homelab |
-| Sécurité & maison | Détecteur de fumée, caméra extérieure, sonnette vidéo, serrure connectée, thermostat, station météo, purificateur d'air, spa, poêle à granulés, panneaux solaires, onduleur solaire, adoucisseur d'eau |
-| Extérieur & atelier | Pompe de piscine, aspirateur robot, tondeuse robot, nettoyeur haute pression, chargeur d'outils, imprimante 3D |
 
 ## Installation
 
@@ -100,6 +83,11 @@ en pause quand l'appareil est à l'arrêt en respectant
 `prefers-reduced-motion`. Fait pour ma maison, partagé pour les autres.
 
 ## Nouveautés du 29 décembre 2026
+
+- Images refaites **de face, fond transparent**, sans arrière-plan.
+- **Catégories** : les 60 appareils rangés en 10 catégories, dans l'éditeur visuel et ci-dessous.
+- **Animations vidéo réalistes créées de A à Z** : lave-linge, clim, aquarium, volet, porte de garage et ventilateur déjà en vraie vidéo détourée ; les autres appareils suivent par lots.
+- Capteur de température type Sonoff : les vraies valeurs s'affichent dans l'écran de l'image.
 
 - Illustrations photo-réalistes pour les 59 appareils, sans marque
 - Vraies animations : rotations localisées, vapeur, bulles, eau, énergie
