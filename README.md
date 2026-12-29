@@ -119,8 +119,8 @@ en pause quand l'appareil est à l'arrêt en respectant
 | Congélateur | `freezer` |
 | Robot aspirateur | `vacuum` |
 | Déshumidificateur | `dehumidifier` |
-| airpurifier | `airpurifier` |
-| watersoftener | `watersoftener` |
+| Purificateur d'air | `airpurifier` |
+| Adoucisseur d'eau | `watersoftener` |
 
 ### Cuisine
 
