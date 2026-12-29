@@ -78,7 +78,7 @@ const CATEGORIES = {
   "Ouvrants": ["shutter", "garagedoor", "gate", "smartlock"],
   "Multimédia et gaming": ["tv", "console", "djcontroller", "pc", "homelab", "speaker", "projector", "printer"],
   "Sécurité": ["camera", "doorbell", "smokedetector"],
-  "Extérieur et jardin": ["mower", "poolpump", "pressurewasher", "watering", "aquarium"],
+  "Extérieur et jardin": ["mower", "poolpump", "pressurewasher", "watering", "aquarium", "trashbin"],
   "Capteurs et divers": ["tempsensor", "weatherstation", "generic"],
 };
 const CATEGORY_OF = Object.fromEntries(Object.entries(CATEGORIES).flatMap(([c,ks])=>ks.map(k=>[k,c])));
@@ -1217,6 +1217,10 @@ const APPLIANCES = {
     svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
   },
 
+  trashbin: {
+    label: 'Poubelle / bac de collecte', on: 'À sortir', off: 'Rentrée', threshold: 0, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".25"/><path d="M28 30h44l-4 58a6 6 0 0 1-6 5H38a6 6 0 0 1-6-5z" fill="#2b2f36"/><path d="M28 30h44l-1 12H29z" fill="#3a3f47"/><rect x="24" y="20" width="52" height="10" rx="4" fill="#f5c518"/><rect x="42" y="14" width="16" height="7" rx="3" fill="#d9a800"/><path d="M38 48v34M50 48v34M62 48v34" stroke="#454b54" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="90" r="5" fill="#15181d"/><circle cx="66" cy="90" r="5" fill="#15181d"/><circle class="led" cx="72" cy="25" r="2.2"/></svg>`,
+  },
   tempsensor: {
     label: 'Capteur température / humidité', on: 'Mesures en cours', off: 'Au repos', threshold: 0, lcd: lcdTemp,
     svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="28" ry="5" fill="#000" opacity=".25"/><rect class="body" x="24" y="16" width="52" height="68" rx="10"/><rect class="screen" x="31" y="24" width="38" height="38" rx="5"/><text class="lcd" x="50" y="43" font-size="11" data-lcd>--</text><text x="50" y="56" text-anchor="middle" font-size="6" fill="#7ee2ff">humidité</text><path d="M36 72h28M36 77h28" stroke="#aab3bf" stroke-width="2" stroke-linecap="round"/><circle class="led" cx="68" cy="21" r="2.2"/></svg>`,
@@ -1283,7 +1287,8 @@ const ENTITY_LABELS = {
   weatherstation: 'Entité principale',
   airpurifier: 'Entité principale',
   spa: 'Entité principale',
-  tempsensor: 'Capteur de température (sensor.…)',
+  trashbin: 'Jour de collecte (sensor / calendar / input_boolean)',
+    tempsensor: 'Capteur de température (sensor.…)',
 };
 for (const [k, l] of Object.entries(ENTITY_LABELS)) {
   if (APPLIANCES[k] && !APPLIANCES[k].entityLabel) APPLIANCES[k].entityLabel = l;
