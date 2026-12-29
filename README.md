@@ -9,9 +9,13 @@ Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer
 
 ## Ce que ça fait
 
-- **45 appareils animés** : l'illustration s'anime quand l'appareil est en marche
-  (tambour du lave-linge qui tourne, flamme de la chaudière, poisson de
-  l'aquarium, jogs du contrôleur DJ, éclair de la voiture électrique…).
+- **47 appareils photo-réalistes animés** : l'image s'anime vraiment quand
+  l'appareil est en marche (le linge tourne dans le tambour, le ventilateur
+  de la pompe à chaleur tourne, les jogs du contrôleur DJ tournent, la vapeur
+  monte du four, les bulles remontent dans l'aquarium, l'énergie pulse autour
+  de la voiture en charge…). Éteint, l'image est fixe et assombrie.
+- **Porte de garage, portail et volet** : fondu de la version fermée vers la
+  version ouverte selon la position réelle de l'entité cover.
 - **État en direct** : en marche / au repos, déduit de l'entité ou du seuil de
   puissance que tu règles.
 - **Chiffres utiles** : puissance (W), énergie (kWh), coût (€), température,
@@ -89,6 +93,15 @@ ou `custom:mes-appareils-djcontroller-card`.
 
 ## Philosophie
 
-Un seul fichier JavaScript, des SVG dessinés à la main, des animations CSS
-sobres qui se mettent en pause quand l'appareil est à l'arrêt et respectent
+Des illustrations photo-réalistes sans marque, animées en WebP, un repli SVG
+dessiné à la main si l'image ne charge pas, et des animations qui se mettent
+en pause quand l'appareil est à l'arrêt en respectant
 `prefers-reduced-motion`. Fait pour ma maison, partagé pour les autres.
+
+## Nouveautés du 29 décembre 2026
+
+- Illustrations photo-réalistes pour les 47 appareils, sans marque
+- Vraies animations : rotations localisées, vapeur, bulles, eau, énergie
+- Porte de garage, portail et volet ouverts en fondu selon la position
+- Option `style: photo|svg`, repli SVG automatique
+- Installée et vérifiée sur un Home Assistant réel (dashboard maison)
