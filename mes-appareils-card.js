@@ -1204,6 +1204,11 @@ const APPLIANCES = {
     svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
   },
 
+  tempsensor: {
+    label: 'Capteur température / humidité', on: 'Mesures en cours', off: 'Au repos', threshold: 0, lcd: lcdTemp,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="28" ry="5" fill="#000" opacity=".25"/><rect class="body" x="24" y="16" width="52" height="68" rx="10"/><rect class="screen" x="31" y="24" width="38" height="38" rx="5"/><text class="lcd" x="50" y="43" font-size="11" data-lcd>--</text><text x="50" y="56" text-anchor="middle" font-size="6" fill="#7ee2ff">humidité</text><path d="M36 72h28M36 77h28" stroke="#aab3bf" stroke-width="2" stroke-linecap="round"/><circle class="led" cx="68" cy="21" r="2.2"/></svg>`,
+  },
+
 };
 
 // Libellé du champ « entité » dans l'éditeur, selon l'appareil
@@ -1265,6 +1270,7 @@ const ENTITY_LABELS = {
   weatherstation: 'Entité principale',
   airpurifier: 'Entité principale',
   spa: 'Entité principale',
+  tempsensor: 'Capteur de température (sensor.…)',
 };
 for (const [k, l] of Object.entries(ENTITY_LABELS)) {
   if (APPLIANCES[k] && !APPLIANCES[k].entityLabel) APPLIANCES[k].entityLabel = l;
@@ -1458,7 +1464,7 @@ const FX_FAMILY = {
   bubbles:['aquarium','washer','dishwasher'],
   water:['watering','poolpump','pressurewasher','dehumidifier','freezer','fridge'],
   air:['airpurifier','ac','vmc','fan','hood','heatpump'],
-  energy:['solarpanels','inverter','watersoftener','smokedetector','camera','doorbell','smartlock','thermostat','weatherstation','evcar','evcharger','solarbattery','toolcharger','smartplug','linky','linkytempo','generic'],
+  energy:['tempsensor','solarpanels','inverter','watersoftener','smokedetector','camera','doorbell','smartlock','thermostat','weatherstation','evcar','evcharger','solarbattery','toolcharger','smartplug','linky','linkytempo','generic'],
   glow:['bulb','colorbulb','tv','projector','speaker','console','pc','homelab','djcontroller'],
   sweep:['printer','gate','garagedoor','shutter','vacuum','mower'],
 };
@@ -1814,7 +1820,7 @@ class MesAppareilsCard extends HTMLElement {
     const lcd = root.querySelector('[data-lcd]');
     if (lcd && def.lcd) lcd.textContent = def.lcd(ctx);
     const badge = root.querySelector('[data-lcd-badge]');
-    if (badge) badge.textContent = def.lcd ? def.lcd(ctx) : (on ? def.on : def.off);
+    if (badge) { let bt = def.lcd ? def.lcd(ctx) : (on ? def.on : def.off); const hum = this._num(c.humidity); if (hum !== null) bt += ` · ${this._fmt(hum, 0)} %`; badge.textContent = bt; }
     const svg = root.querySelector('.art svg');
     if (def.update) def.update(svg, ctx);
 
