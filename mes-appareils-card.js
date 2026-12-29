@@ -1308,6 +1308,7 @@ svg.fixed .rbs{stroke:var(--bulb)}
 
 .photo{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.45);aspect-ratio:1}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.35) brightness(.62);transition:filter .6s}
+.photo-open{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 ha-card.on .photo img{filter:saturate(1.08) brightness(1.03);animation:ma-kenburns 14s ease-in-out infinite alternate}
 ha-card.on .photo{box-shadow:0 0 0 2px var(--ac-accent,#ffb020),0 0 22px color-mix(in srgb,var(--ac-accent,#ffb020) 55%,transparent)}
 @keyframes ma-kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,1.5%)}}
@@ -1392,8 +1393,9 @@ const FX_FAMILY = {
 const fxOf = (key) => Object.keys(FX_FAMILY).find((f) => FX_FAMILY[f].includes(key)) || 'glow';
 const photoArt = (key, def) => `
   <div class="photo fx-${fxOf(key)}">
-    <img src="${IMG_BASE}${key}.webp" alt="${def.label}" loading="lazy"
+    <img class="photo-img" src="${IMG_BASE}${key}.webp" data-static="${IMG_BASE}${key}.webp" data-anim="${IMG_BASE}${key}-anim.webp" alt="${def.label}" loading="lazy"
       onerror="this.closest('.photo').style.display='none';this.closest('.art').querySelector('.svg-fallback').style.display='block'">
+    ${['garagedoor','gate','shutter'].includes(key) ? `<img class="photo-open" src="${IMG_BASE}${key}-open.webp" alt="" loading="lazy">` : ''}
     <span class="fx-layer"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="lcd-badge" data-lcd-badge>--</span>
   </div>
@@ -1717,6 +1719,10 @@ class MesAppareilsCard extends HTMLElement {
 
     const open = c.door ? h.states[c.door]?.state === 'on' : false;
     card.classList.toggle('on', on && !unavailable);
+    const pimg = root.querySelector('.photo-img');
+    if (pimg) { const want = on && !unavailable ? pimg.dataset.anim : pimg.dataset.static; if (!pimg.src.endsWith(want.split('/').pop())) pimg.src = want; }
+    const popen = root.querySelector('.photo-open');
+    if (popen) { const posv = (st?.attributes?.current_position != null ? Number(st.attributes.current_position) : (prog ?? (on ? 100 : 0))); popen.style.opacity = Math.max(0, Math.min(1, posv / 100)); }
     card.classList.toggle('open', open);
 
     const attrs = st?.attributes || {};
