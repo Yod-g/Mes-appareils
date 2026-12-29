@@ -106,3 +106,115 @@ en pause quand l'appareil est à l'arrêt en respectant
 - Porte de garage, portail et volet ouverts en fondu selon la position
 - Option `style: photo|svg`, repli SVG automatique
 - Installée et vérifiée sur un Home Assistant réel (dashboard maison)
+## Catégories
+
+### Électroménager
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| washer | `washer` |
+| dryer | `dryer` |
+| dishwasher | `dishwasher` |
+| fridge | `fridge` |
+| freezer | `freezer` |
+| vacuum | `vacuum` |
+| dehumidifier | `dehumidifier` |
+| airpurifier | `airpurifier` |
+| watersoftener | `watersoftener` |
+
+### Cuisine
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| oven | `oven` |
+| microwave | `microwave` |
+| hob | `hob` |
+| coffee | `coffee` |
+| hood | `hood` |
+| airfryer | `airfryer` |
+
+### Énergie et solaire
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| linky | `linky` |
+| linkytempo | `linkytempo` |
+| solarbattery | `solarbattery` |
+| solarpanels | `solarpanels` |
+| inverter | `inverter` |
+| evcharger | `evcharger` |
+| evcar | `evcar` |
+| smartplug | `smartplug` |
+| toolcharger | `toolcharger` |
+
+### Chauffage et clim
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| ac | `ac` |
+| heatpump | `heatpump` |
+| boiler | `boiler` |
+| waterheater | `waterheater` |
+| radiator | `radiator` |
+| towelrail | `towelrail` |
+| pelletstove | `pelletstove` |
+| thermostat | `thermostat` |
+| vmc | `vmc` |
+| fan | `fan` |
+| spa | `spa` |
+
+### Lumière
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| bulb | `bulb` |
+| colorbulb | `colorbulb` |
+
+### Ouvrants
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| shutter | `shutter` |
+| garagedoor | `garagedoor` |
+| gate | `gate` |
+| smartlock | `smartlock` |
+
+### Multimédia et gaming
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| tv | `tv` |
+| console | `console` |
+| djcontroller | `djcontroller` |
+| pc | `pc` |
+| homelab | `homelab` |
+| speaker | `speaker` |
+| projector | `projector` |
+| printer | `printer` |
+
+### Sécurité
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| camera | `camera` |
+| doorbell | `doorbell` |
+| smokedetector | `smokedetector` |
+
+### Extérieur et jardin
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| mower | `mower` |
+| poolpump | `poolpump` |
+| pressurewasher | `pressurewasher` |
+| watering | `watering` |
+| aquarium | `aquarium` |
+
+### Capteurs et divers
+
+| Appareil | Clé `appliance:` |
+|---|---|
+| tempsensor | `tempsensor` |
+| weatherstation | `weatherstation` |
+| generic | `generic` |
+
