@@ -1909,8 +1909,8 @@ for (const [key, def] of Object.entries(APPLIANCES)) {
   }
   window.customCards.push({
     type: tag,
-    name: `Yodapp - ${def.label}`,
-    description: `Yodapp : carte animée ${def.label.toLowerCase()}`,
+    name: `Yodapp - ${CATEGORY_OF[key] || 'Divers'} · ${def.label}`,
+    description: `Yodapp ${CATEGORY_OF[key] || ''} : carte animée ${def.label.toLowerCase()}`,
     preview: false,
   });
 }
