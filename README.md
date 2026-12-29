@@ -9,7 +9,7 @@ Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer
 
 ## Ce que ça fait
 
-- **47 appareils photo-réalistes animés** : l'image s'anime vraiment quand
+- **59 appareils photo-réalistes animés** : l'image s'anime vraiment quand
   l'appareil est en marche (le linge tourne dans le tambour, le ventilateur
   de la pompe à chaleur tourne, les jogs du contrôleur DJ tournent, la vapeur
   monte du four, les bulles remontent dans l'aquarium, l'énergie pulse autour
@@ -36,6 +36,7 @@ Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer
 | Énergie | Linky, Linky Tempo, batterie solaire, borne de recharge VE, voiture électrique, prise connectée |
 | Maison | Ampoule, ampoule couleur, volet, porte de garage, portail, aquarium, arrosage automatique |
 | Multimédia & gaming | Téléviseur, enceinte connectée, vidéoprojecteur, console de jeux, contrôleur DJ, PC, homelab |
+| Sécurité & maison | Détecteur de fumée, caméra extérieure, sonnette vidéo, serrure connectée, thermostat, station météo, purificateur d'air, spa, poêle à granulés, panneaux solaires, onduleur solaire, adoucisseur d'eau |
 | Extérieur & atelier | Pompe de piscine, aspirateur robot, tondeuse robot, nettoyeur haute pression, chargeur d'outils, imprimante 3D |
 
 ## Installation
@@ -100,7 +101,7 @@ en pause quand l'appareil est à l'arrêt en respectant
 
 ## Nouveautés du 29 décembre 2026
 
-- Illustrations photo-réalistes pour les 47 appareils, sans marque
+- Illustrations photo-réalistes pour les 59 appareils, sans marque
 - Vraies animations : rotations localisées, vapeur, bulles, eau, énergie
 - Porte de garage, portail et volet ouverts en fondu selon la position
 - Option `style: photo|svg`, repli SVG automatique
