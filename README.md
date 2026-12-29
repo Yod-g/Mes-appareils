@@ -112,13 +112,13 @@ en pause quand l'appareil est à l'arrêt en respectant
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| washer | `washer` |
-| dryer | `dryer` |
-| dishwasher | `dishwasher` |
-| fridge | `fridge` |
-| freezer | `freezer` |
-| vacuum | `vacuum` |
-| dehumidifier | `dehumidifier` |
+| Lave-linge | `washer` |
+| Sèche-linge | `dryer` |
+| Lave-vaisselle | `dishwasher` |
+| Réfrigérateur | `fridge` |
+| Congélateur | `freezer` |
+| Robot aspirateur | `vacuum` |
+| Déshumidificateur | `dehumidifier` |
 | airpurifier | `airpurifier` |
 | watersoftener | `watersoftener` |
 
@@ -126,95 +126,95 @@ en pause quand l'appareil est à l'arrêt en respectant
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| oven | `oven` |
-| microwave | `microwave` |
-| hob | `hob` |
-| coffee | `coffee` |
-| hood | `hood` |
-| airfryer | `airfryer` |
+| Four | `oven` |
+| Micro-ondes | `microwave` |
+| Plaque à induction | `hob` |
+| Cafetière | `coffee` |
+| Hotte aspirante | `hood` |
+| Air fryer | `airfryer` |
 
 ### Énergie et solaire
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| linky | `linky` |
-| linkytempo | `linkytempo` |
-| solarbattery | `solarbattery` |
-| solarpanels | `solarpanels` |
-| inverter | `inverter` |
-| evcharger | `evcharger` |
-| evcar | `evcar` |
-| smartplug | `smartplug` |
-| toolcharger | `toolcharger` |
+| Compteur Linky | `linky` |
+| Linky offre Tempo | `linkytempo` |
+| Batterie solaire | `solarbattery` |
+| Panneaux solaires | `solarpanels` |
+| Onduleur solaire | `inverter` |
+| Borne de recharge | `evcharger` |
+| Voiture électrique | `evcar` |
+| Prise connectée | `smartplug` |
+| Chargeur d’outils | `toolcharger` |
 
 ### Chauffage et clim
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| ac | `ac` |
-| heatpump | `heatpump` |
-| boiler | `boiler` |
-| waterheater | `waterheater` |
-| radiator | `radiator` |
-| towelrail | `towelrail` |
-| pelletstove | `pelletstove` |
-| thermostat | `thermostat` |
-| vmc | `vmc` |
-| fan | `fan` |
-| spa | `spa` |
+| Climatisation | `ac` |
+| Pompe à chaleur | `heatpump` |
+| Chaudière | `boiler` |
+| Ballon thermodynamique | `waterheater` |
+| Radiateur | `radiator` |
+| Sèche-serviettes | `towelrail` |
+| Poêle à granulés | `pelletstove` |
+| Thermostat | `thermostat` |
+| VMC | `vmc` |
+| Ventilateur | `fan` |
+| Spa / jacuzzi | `spa` |
 
 ### Lumière
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| bulb | `bulb` |
-| colorbulb | `colorbulb` |
+| Ampoule | `bulb` |
+| Ampoule colorée | `colorbulb` |
 
 ### Ouvrants
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| shutter | `shutter` |
-| garagedoor | `garagedoor` |
-| gate | `gate` |
-| smartlock | `smartlock` |
+| Volet électrique | `shutter` |
+| Porte de garage | `garagedoor` |
+| Portail | `gate` |
+| Serrure connectée | `smartlock` |
 
 ### Multimédia et gaming
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| tv | `tv` |
-| console | `console` |
-| djcontroller | `djcontroller` |
-| pc | `pc` |
-| homelab | `homelab` |
-| speaker | `speaker` |
-| projector | `projector` |
-| printer | `printer` |
+| Téléviseur | `tv` |
+| Console de jeux | `console` |
+| Contrôleur DJ | `djcontroller` |
+| PC fixe | `pc` |
+| Baie homelab | `homelab` |
+| Enceinte connectée | `speaker` |
+| Vidéoprojecteur | `projector` |
+| Imprimante 3D | `printer` |
 
 ### Sécurité
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| camera | `camera` |
-| doorbell | `doorbell` |
-| smokedetector | `smokedetector` |
+| Caméra extérieure | `camera` |
+| Sonnette vidéo | `doorbell` |
+| Détecteur de fumée | `smokedetector` |
 
 ### Extérieur et jardin
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| mower | `mower` |
-| poolpump | `poolpump` |
-| pressurewasher | `pressurewasher` |
-| watering | `watering` |
-| aquarium | `aquarium` |
+| Robot tondeuse | `mower` |
+| Pompe de piscine | `poolpump` |
+| Nettoyeur haute pression | `pressurewasher` |
+| Arrosage automatique | `watering` |
+| Aquarium | `aquarium` |
 
 ### Capteurs et divers
 
 | Appareil | Clé `appliance:` |
 |---|---|
-| tempsensor | `tempsensor` |
-| weatherstation | `weatherstation` |
-| generic | `generic` |
+| Capteur température / humidité | `tempsensor` |
+| Station météo | `weatherstation` |
+| Appareil générique | `generic` |
 
