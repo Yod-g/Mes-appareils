@@ -1,37 +1,92 @@
-# Mes Appareils — Carte Lovelace Personnalisée
+# Mes Appareils — cartes Lovelace animées pour Home Assistant
 
-Carte Lovelace animée en SVG pour suivre la consommation, la température et l'état de tes appareils électroménagers, multimédia et domotiques dans Home Assistant.
+Des cartes **100 % maison**, dessinées en SVG et animées en CSS, pour suivre
+l'état, la consommation et la température de tes appareils dans Home Assistant.
+Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer.
 
-![Aperçu](https://raw.githubusercontent.com/Yod-g/mes-appareils-/main/preview.png)
+![Aperçu](preview.png)
 
-## 🛠️ Installation via HACS
+## Ce que ça fait
 
-1. Ouvre **HACS** > **Interface** > 3 points en haut à droite > **Dépôts personnalisés**.
-2. Ajoute l'URL : `https://github.com/Yod-g/mes-appareils-` avec le type **Plugin**.
-3. Clique sur **Télécharger**.
-4. Recharge ton navigateur.
+- **45 appareils animés** : l'illustration s'anime quand l'appareil est en marche
+  (tambour du lave-linge qui tourne, flamme de la chaudière, poisson de
+  l'aquarium, jogs du contrôleur DJ, éclair de la voiture électrique…).
+- **État en direct** : en marche / au repos, déduit de l'entité ou du seuil de
+  puissance que tu règles.
+- **Chiffres utiles** : puissance (W), énergie (kWh), coût (€), température,
+  progression ou batterie (%), temps restant, état de porte.
+- **Commandes intégrées** selon l'appareil : allumer/éteindre, luminosité et
+  couleur des ampoules, position des volets, température cible…
+- **Éditeur visuel** : tout se configure dans l'interface Home Assistant,
+  sans écrire de YAML.
 
-## 📝 Configuration Dashboard
+## Appareils disponibles
+
+| Catégorie | Appareils |
+|---|---|
+| Linge | Lave-linge, sèche-linge |
+| Cuisine | Lave-vaisselle, frigo, congélateur, four, micro-ondes, plaque de cuisson, machine à café, hotte, air fryer |
+| Chauffage & eau | Ballon d'eau chaude, radiateur, sèche-serviettes, climatiseur, pompe à chaleur, chaudière |
+| Air | VMC, ventilateur, déshumidificateur |
+| Énergie | Linky, Linky Tempo, batterie solaire, borne de recharge VE, voiture électrique, prise connectée |
+| Maison | Ampoule, ampoule couleur, volet, porte de garage, portail, aquarium, arrosage automatique |
+| Multimédia & gaming | Téléviseur, enceinte connectée, vidéoprojecteur, console de jeux, contrôleur DJ, PC, homelab |
+| Extérieur & atelier | Pompe de piscine, aspirateur robot, tondeuse robot, nettoyeur haute pression, chargeur d'outils, imprimante 3D |
+
+## Installation
+
+### Via HACS (dépôt personnalisé)
+
+1. Ouvre **HACS → Interface → ⋮ → Dépôts personnalisés**.
+2. Ajoute `https://github.com/Yod-g/Mes-appareils` avec le type **Plugin**.
+3. Clique sur **Télécharger**, puis recharge ton navigateur.
+
+### Manuellement
+
+1. Copie `mes-appareils-card.js` dans le dossier `www` de ta configuration.
+2. Ajoute la ressource `/local/mes-appareils-card.js` en type **Module JavaScript**
+   (Paramètres → Tableaux de bord → ⋮ → Ressources).
+
+## Utilisation
+
+Ajoute une carte **Mes appareils** depuis l'éditeur visuel et choisis ton
+appareil dans la liste. En YAML, ça donne par exemple :
 
 ```yaml
 type: custom:mes-appareils-card
 appliance: washer
-name: Lave-linge Buanderie
-entity: sensor.prise_lave_linge_power
+name: Lave-linge
+entity: switch.prise_lave_linge
 power: sensor.prise_lave_linge_power
 energy: sensor.prise_lave_linge_energy
 threshold: 10
+```
 
-## Appareils disponibles
+Chaque appareil existe aussi en carte dédiée, par exemple
+`custom:mes-appareils-washer-card`, `custom:mes-appareils-linkytempo-card`
+ou `custom:mes-appareils-djcontroller-card`.
 
-Lave-linge, sèche-linge, lave-vaisselle, frigo, congélateur, ballon d'eau chaude,
-four, micro-ondes, plaque de cuisson, machine à café, hotte, radiateur,
-sèche-serviettes, climatiseur, VMC, ventilateur, pompe de piscine, téléviseur,
-homelab, PC, Linky, Linky Tempo, batterie solaire, borne de recharge VE,
-aspirateur robot, tondeuse robot, chargeur d'outils, imprimante 3D,
-porte de garage, portail, console de jeux, contrôleur DJ,
-voiture électrique et air fryer.
+## Options
 
-Chaque carte s'anime quand l'appareil est en marche et peut afficher
-puissance, énergie, coût, température, progression et état de porte
-selon les capteurs configurés dans l'éditeur visuel.
+| Option | Description |
+|---|---|
+| `appliance` | Type d'appareil (voir la liste ci-dessus) |
+| `name` | Nom affiché (facultatif) |
+| `entity` | Entité principale : état, prise, lumière, volet… |
+| `power` | Capteur de puissance en watts |
+| `energy` | Capteur d'énergie en kWh |
+| `cost` | Capteur de coût en euros |
+| `temperature` | Capteur de température |
+| `door` | Capteur de porte (`binary_sensor`) |
+| `progress` | Progression ou batterie en % |
+| `remaining` | Temps restant |
+| `tempo_today` / `tempo_tomorrow` | Couleurs Tempo (carte Linky Tempo) |
+| `hc` | Heures creuses / pleines (carte Linky Tempo) |
+| `threshold` | Seuil de puissance « en marche » en watts |
+| `hide_controls` | Masquer les commandes |
+
+## Philosophie
+
+Un seul fichier JavaScript, des SVG dessinés à la main, des animations CSS
+sobres qui se mettent en pause quand l'appareil est à l'arrêt et respectent
+`prefers-reduced-motion`. Fait pour ma maison, partagé pour les autres.
