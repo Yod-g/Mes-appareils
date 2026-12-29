@@ -4,6 +4,8 @@ Des cartes **100 % maison**, dessinées en SVG et animées en CSS, pour suivre
 l'état, la consommation et la température de tes appareils dans Home Assistant.
 Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer.
 
+![Aperçu des cartes](preview.png)
+
 
 ## Ce que ça fait
 
