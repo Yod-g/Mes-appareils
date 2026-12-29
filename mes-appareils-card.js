@@ -1382,6 +1382,7 @@ svg.fixed .rbs{stroke:var(--bulb)}
 /* Pause quand l'appareil est à l'arrêt (prioritaire sur les raccourcis "animation") */
 .anim{animation-play-state:paused!important}
 .on .anim{animation-play-state:running!important}
+.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:50%;top:34%;transform:translate(-50%,-50%);background:rgba(10,18,24,.88);font-size:19px;padding:7px 12px;border-radius:10px;text-align:center;min-width:96px}
 @media (prefers-reduced-motion:reduce){.anim{animation:none!important}}
 
 .photo{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.45);aspect-ratio:1}
@@ -1411,6 +1412,7 @@ ha-card.on .fx-air i{animation:ma-blow 2.2s linear infinite}
 .fx-sweep i{background:linear-gradient(180deg,transparent,rgba(126,226,255,.75),transparent);width:5px;height:100%;bottom:0;border-radius:0}
 ha-card.on .fx-sweep i{animation:ma-sweep 3.6s ease-in-out infinite}
 @keyframes ma-sweep{0%{transform:translateX(-30px);opacity:0}30%{opacity:.9}100%{transform:translateX(190px);opacity:0}}
+.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:50%;top:34%;transform:translate(-50%,-50%);background:rgba(10,18,24,.88);font-size:19px;padding:7px 12px;border-radius:10px;text-align:center;min-width:96px}
 @media (prefers-reduced-motion:reduce){.photo img,.fx-layer i{animation:none!important}}
 `;
 
@@ -1470,7 +1472,7 @@ const FX_FAMILY = {
 };
 const fxOf = (key) => Object.keys(FX_FAMILY).find((f) => FX_FAMILY[f].includes(key)) || 'glow';
 const photoArt = (key, def) => `
-  <div class="photo fx-${fxOf(key)}">
+  <div class="photo fx-${fxOf(key)} photo-${key}">
     <img class="photo-img" src="${IMG_BASE}${key}.webp" data-static="${IMG_BASE}${key}.webp" data-anim="${IMG_BASE}${key}-anim.webp" alt="${def.label}" loading="lazy"
       onerror="this.closest('.photo').style.display='none';this.closest('.art').querySelector('.svg-fallback').style.display='block'">
     ${['garagedoor','gate','shutter'].includes(key) ? `<img class="photo-open" src="${IMG_BASE}${key}-open.webp" alt="" loading="lazy">` : ''}
