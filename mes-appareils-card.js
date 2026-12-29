@@ -1160,7 +1160,7 @@ const APPLIANCES = {
   },
 
   watersoftener: {
-    label: 'Adoucisseur d'eau', on: 'Régénération', off: 'Au repos', threshold: 5, lcd: lcdPower,
+    label: "Adoucisseur d'eau", on: 'Régénération', off: 'Au repos', threshold: 5, lcd: lcdPower,
     svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
   },
 
@@ -1195,7 +1195,7 @@ const APPLIANCES = {
   },
 
   airpurifier: {
-    label: 'Purificateur d'air', on: 'Purification', off: 'Arrêté', threshold: 5, lcd: lcdPower,
+    label: "Purificateur d'air", on: 'Purification', off: 'Arrêté', threshold: 5, lcd: lcdPower,
     svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".25"/><rect class="dark" x="26" y="18" width="48" height="66" rx="9"/><rect class="glass" x="34" y="28" width="32" height="34" rx="5"/><path class="fx" ${AN('pulse')} d="M50 38q9 10 4 18q-2 4-7 4t-7-6q-1-7 5-11q0 5 3 7q-1-7 2-12z" fill="#ff8a3d"/><rect class="screen" x="38" y="70" width="24" height="8" rx="2"/><text class="lcd" x="50" y="76.4" font-size="6" data-lcd>--</text><circle class="led" cx="68" cy="24" r="2.2"/></svg>`,
   },
 
