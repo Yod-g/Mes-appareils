@@ -1561,22 +1561,62 @@ class MesAppareilsCard extends HTMLElement {
         },
       });
     }
+    // Champs utiles selon l'appareil : pas de puissance pour une poubelle !
+    const FIELDS = {
+      // entité seule
+      trashbin: [], trashbinblack: [], mailbox: [], shutter: [], garagedoor: [], gate: [],
+      smartlock: [], bulb: [], colorbulb: [], camera: [], doorbell: [], smokedetector: [],
+      leakdetector: [], tempsensor: [], weatherstation: [], thermostat: [], watering: [],
+      // température seule
+      fridge: ['temperature','door','power','energy'], freezer: ['temperature','door','power','energy'],
+      aquarium: ['temperature'], pool: ['temperature'], spa: ['temperature','power','energy'],
+      // lavage : porte, progression, temps restant
+      washer: ['power','energy','cost','temperature','door','progress','remaining'],
+      dryer: ['power','energy','cost','door','progress','remaining'],
+      dishwasher: ['power','energy','cost','door','progress','remaining'],
+      vacuum: ['progress','remaining'], mower: ['progress','remaining'],
+      printer3d: ['temperature','progress','remaining'], printer: ['progress'],
+      evcar: ['progress','remaining'], solarbattery: ['progress','power'],
+      toolcharger: ['progress','power'],
+      // cuisson / chauffage : température
+      oven: ['power','energy','cost','temperature'], microwave: ['power','energy','temperature'],
+      hob: ['power','energy','cost'], coffee: ['power','energy'], hood: ['power','energy'],
+      airfryer: ['power','energy','temperature'],
+      ac: ['power','energy','cost','temperature'], heatpump: ['power','energy','cost','temperature'],
+      boiler: ['power','energy','cost','temperature'], waterheater: ['power','energy','cost','temperature'],
+      radiator: ['power','energy','cost','temperature'], towelrail: ['power','energy','temperature'],
+      pelletstove: ['power','energy','temperature'], vmc: ['power','energy'], fan: ['power'],
+      dehumidifier: ['power','energy','temperature'], airpurifier: ['power','energy'],
+      watersoftener: ['power','energy'],
+      // énergie
+      linky: ['power','energy','cost'], linkytempo: ['power','energy','cost'],
+      solarpanels: ['power','energy','cost'], inverter: ['power','energy','cost'],
+      evcharger: ['power','energy','cost','progress'], smartplug: ['power','energy','cost'],
+      // multimédia / extérieur électrique
+      tv: ['power','energy'], console: ['power','energy'], djcontroller: ['power'],
+      pc: ['power','energy','temperature'], homelab: ['power','energy','temperature'],
+      speaker: ['power'], projector: ['power','energy'],
+      poolpump: ['power','energy','cost'], pressurewasher: ['power','energy'],
+      generic: ['power','energy','cost','temperature','progress'],
+    };
+    const fields = appliance ? (FIELDS[appliance] ?? ['power','energy','cost']) : ['power','energy','cost','temperature','door','progress','remaining'];
     schema.push(
       { name: 'name', selector: { text: {} } },
-      { name: 'entity', selector: { entity: {} } },
-      sensor('power'), sensor('energy'), sensor('cost'), sensor('temperature'),
-      { name: 'door', selector: { entity: { domain: 'binary_sensor' } } },
-      sensor('progress'), sensor('remaining')
+      { name: 'entity', selector: { entity: {} } }
     );
+    for (const f of fields) {
+      if (f === 'door') schema.push({ name: 'door', selector: { entity: { domain: 'binary_sensor' } } });
+      else schema.push(sensor(f));
+    }
     ['tempo_today', 'tempo_tomorrow', 'hc'].forEach((n) => {
       if (!def || (def.extra || []).includes(n)) {
         schema.push({ name: n, selector: { entity: { domain: ['sensor', 'binary_sensor'] } } });
       }
     });
-    schema.push(
-      { name: 'threshold', selector: { number: { min: 0, max: 5000, mode: 'box' } } },
-      { name: 'hide_controls', selector: { boolean: {} } }
-    );
+    if (!appliance || fields.includes('power')) {
+      schema.push({ name: 'threshold', selector: { number: { min: 0, max: 5000, mode: 'box' } } });
+    }
+    schema.push({ name: 'hide_controls', selector: { boolean: {} } });
     return { schema, computeLabel: (sc) => labels[sc.name] || sc.name };
   }
 
