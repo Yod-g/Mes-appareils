@@ -44,6 +44,7 @@
 <div class="grid" id="grid"></div>
 <script src="mes-appareils-card.js"></script>
 <script>
+(() => {
 // Quels réglages simulés proposer par appareil (même logique que l'éditeur)
 const DEMO_FIELDS={
   trashbin:[],trashbinblack:[],mailbox:[],shutter:['progress'],garagedoor:[],gate:[],smartlock:[],
@@ -140,6 +141,7 @@ document.getElementById('btnTheme').onclick=(e)=>{document.body.classList.toggle
 const setAll=(on)=>items.forEach(i=>{i.sim.on=on;i.sel.value=on?'on':'off';i.apply();});
 document.getElementById('btnAllOn').onclick=()=>setAll(true);
 document.getElementById('btnAllOff').onclick=()=>setAll(false);
+})();
 </script>
 </body>
 </html>
