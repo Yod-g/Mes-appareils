@@ -9,7 +9,7 @@ Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer
 
 ## Ce que ça fait
 
-- **61 appareils photo-réalistes animés, de face et fond transparent** : l'image s'anime vraiment quand l'appareil est en marche, avec l'animation propre à chaque appareil : le linge tourne dans le tambour, le flux d'air froid descend de la clim, les poissons nagent dans l'aquarium, le volet s'enroule, la porte de garage s'ouvre en panneaux, les pales du ventilateur tournent. Éteint, rien devant l'appareil, image fixe et assombrie.
+- **65 appareils photo-réalistes animés, de face et fond transparent** : l'image s'anime vraiment quand l'appareil est en marche, avec l'animation propre à chaque appareil : le linge tourne dans le tambour, le flux d'air froid descend de la clim, les poissons nagent dans l'aquarium, le volet s'enroule, la porte de garage s'ouvre en panneaux, les pales du ventilateur tournent. Éteint, rien devant l'appareil, image fixe et assombrie.
 - **Porte de garage, portail et volet** : fondu de la version fermée vers la
   version ouverte selon la position réelle de l'entité cover.
 - **État en direct** : en marche / au repos, déduit de l'entité ou du seuil de
@@ -85,7 +85,7 @@ en pause quand l'appareil est à l'arrêt en respectant
 ## Nouveautés du 29 décembre 2026
 
 - Images refaites **de face, fond transparent**, sans arrière-plan.
-- **Catégories** : les 61 appareils rangés en 10 catégories, dans l'éditeur visuel et ci-dessous.
+- **Catégories** : les 65 appareils rangés en 10 catégories, dans l'éditeur visuel et ci-dessous.
 - **Animations vidéo réalistes créées de A à Z** : lave-linge, clim, aquarium, volet, porte de garage et ventilateur déjà en vraie vidéo détourée ; les autres appareils suivent par lots.
 - Capteur de température type Sonoff : les vraies valeurs s'affichent dans l'écran de l'image.
 
@@ -198,6 +198,10 @@ en pause quand l'appareil est à l'arrêt en respectant
 | Arrosage automatique | `watering` |
 | Aquarium | `aquarium` |
 | Poubelle / bac de collecte | `trashbin` |
+| Imprimante 3D | `printer3d` |
+| Détecteur de fuite d'eau | `leakdetector` |
+| Piscine | `pool` |
+| Boîte aux lettres | `mailbox` |
 
 ### Capteurs et divers
 
