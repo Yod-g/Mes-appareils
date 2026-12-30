@@ -57,8 +57,8 @@
 // Quels réglages simulés proposer par appareil (même logique que l'éditeur)
 const DEMO_FIELDS={
   trashbin:[],trashbinblack:[],mailbox:[],shutter:['progress'],garagedoor:[],gate:[],smartlock:[],
-  bulb:[],colorbulb:[],camera:[],doorbell:[],smokedetector:[],leakdetector:[],tempsensor:['temperature'],
-  weatherstation:['temperature'],thermostat:['temperature'],watering:['remaining'],
+  bulb:[],colorbulb:[],camera:[],doorbell:[],smokedetector:[],leakdetector:[],tempsensor:['temperature','humidity'],
+  weatherstation:['temperature','humidity'],thermostat:['temperature'],watering:['remaining'],
   fridge:['temperature','door','power'],freezer:['temperature','door','power'],
   aquarium:['temperature'],pool:['temperature'],spa:['temperature','power'],
   washer:['power','temperature','door','progress','remaining'],
@@ -78,21 +78,27 @@ const DEMO_FIELDS={
   homelab:['power','temperature'],speaker:['power'],projector:['power'],
   poolpump:['power'],pressurewasher:['power'],generic:['power','temperature','progress'],
 };
-const RANGES={power:[0,3500,1850,'W'],temperature:[0,220,48,'°C'],progress:[0,100,65,'%'],remaining:[0,180,47,'min']};
-const LABELS={power:'Puissance',temperature:'Température',progress:'Progression',remaining:'Restant'};
+const RANGES={power:[0,3500,1850,'W'],temperature:[0,220,48,'°C'],progress:[0,100,65,'%'],remaining:[0,180,47,'min'],humidity:[0,100,55,'%']};
+const LABELS={power:'Puissance',temperature:'Température',progress:'Progression',remaining:'Restant',humidity:'Humidité'};
 const grid=document.getElementById('grid'); const items=[];
 for(const [cat,keys] of Object.entries(CATEGORIES)){
   for(const key of keys){
     if(!APPLIANCES[key]) continue;
-    const sim={on:true,power:1850,temperature:48,progress:65,remaining:47,door:false};
+    const sim={on:true,power:1850,temperature:21,progress:65,remaining:47,door:false,humidity:55};
     const cell=document.createElement('div'); cell.className='cell';
     cell.dataset.cat=cat; cell.dataset.search=(cat+' '+APPLIANCES[key].label+' '+key).toLowerCase();
     const h=document.createElement('h3'); h.textContent=APPLIANCES[key].label; cell.appendChild(h);
     const el=document.createElement('mes-appareil-'+key);
-    el.setConfig({entity:'switch.demo',power:'sensor.demo_power',energy:'sensor.demo_energy',
-      cost:'sensor.demo_cost',temperature:'sensor.demo_temp',door:'binary_sensor.demo_door',
-      progress:'sensor.demo_progress',remaining:'sensor.demo_remaining',
-      tempo_today:'sensor.demo_tempo_today',tempo_tomorrow:'sensor.demo_tempo_tomorrow',hc:'binary_sensor.demo_hc'});
+    const cfg={entity:'switch.demo'};
+    const flds=DEMO_FIELDS[key]||['power'];
+    if(flds.includes('power')){cfg.power='sensor.demo_power';cfg.energy='sensor.demo_energy';cfg.cost='sensor.demo_cost';}
+    if(flds.includes('temperature'))cfg.temperature='sensor.demo_temp';
+    if(flds.includes('humidity'))cfg.humidity='sensor.demo_humidity';
+    if(flds.includes('door'))cfg.door='binary_sensor.demo_door';
+    if(flds.includes('progress'))cfg.progress='sensor.demo_progress';
+    if(flds.includes('remaining'))cfg.remaining='sensor.demo_remaining';
+    if(key==='linkytempo'){cfg.tempo_today='sensor.demo_tempo_today';cfg.tempo_tomorrow='sensor.demo_tempo_tomorrow';cfg.hc='binary_sensor.demo_hc';}
+    el.setConfig(cfg);
     cell.appendChild(el);
     // --- commandes simulées ---
     const ctrl=document.createElement('div'); ctrl.className='ctrl';
@@ -132,6 +138,7 @@ for(const [cat,keys] of Object.entries(CATEGORIES)){
         'sensor.demo_energy':st(1.42,{unit_of_measurement:'kWh'}),
         'sensor.demo_cost':st(0.31,{unit_of_measurement:'€'}),
         'sensor.demo_temp':st(sim.temperature,{unit_of_measurement:'°C'}),
+        'sensor.demo_humidity':st(sim.humidity,{unit_of_measurement:'%'}),
         'binary_sensor.demo_door':st(sim.door?'on':'off'),
         'sensor.demo_progress':st(sim.on?sim.progress:100,{unit_of_measurement:'%'}),
         'sensor.demo_remaining':st(sim.on?sim.remaining:0,{unit_of_measurement:'min'}),
