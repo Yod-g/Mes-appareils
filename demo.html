@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes appareils — page de test</title>
+<style>
+  body{margin:0;background:#111418;color:#e8eaed;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:20px 24px 8px}
+  h1{margin:0 0 4px;font-size:24px}
+  .sub{color:#9aa3ad;font-size:14px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 24px}
+  input[type=search]{background:#1c2128;border:1px solid #333a44;color:#e8eaed;border-radius:10px;padding:10px 14px;font-size:15px;min-width:240px}
+  button{background:#1c2128;border:1px solid #333a44;color:#e8eaed;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
+  button.on{background:#1f6feb;border-color:#1f6feb;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:8px 24px 32px}
+  .cell{background:#171b21;border:1px solid #262c35;border-radius:16px;padding:12px}
+  .cell h3{margin:2px 4px 10px;font-size:15px;color:#c7ced8;font-weight:600}
+  ha-card{background:transparent}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mes appareils — page de test</h1>
+  <div class="sub">Données simulées · aucune installation Home Assistant nécessaire · <span id="count"></span> cartes chargées</div>
+</header>
+<div class="bar">
+  <input type="search" id="q" placeholder="Rechercher une carte…">
+  <button id="btnOn" class="on">En marche</button>
+  <button id="btnOff">Éteint</button>
+</div>
+<div class="grid" id="grid"></div>
+<script src="mes-appareils-card.js"></script>
+<script>
+// États simulés partagés par toutes les cartes de démo
+function makeHass(on){
+  const st=(state,attrs={})=>({state:String(state),attributes:attrs,entity_id:'',last_changed:new Date().toISOString()});
+  return {
+    states:{
+      'switch.demo':st(on?'on':'off',{friendly_name:'Appareil démo'}),
+      'sensor.demo_power':st(on?1850:0,{unit_of_measurement:'W'}),
+      'sensor.demo_energy':st(1.42,{unit_of_measurement:'kWh'}),
+      'sensor.demo_cost':st(0.31,{unit_of_measurement:'€'}),
+      'sensor.demo_temp':st(48,{unit_of_measurement:'°C'}),
+      'binary_sensor.demo_door':st('off'),
+      'sensor.demo_progress':st(on?65:0,{unit_of_measurement:'%'}),
+      'sensor.demo_remaining':st(on?47:0,{unit_of_measurement:'min'}),
+      'sensor.demo_tempo_today':st('BLEU'), 'sensor.demo_tempo_tomorrow':st('BLANC'),
+      'binary_sensor.demo_hc':st('on'),
+    },
+    callService(){}, formatEntityState:(s)=>s.state,
+  };
+}
+let on=true;
+const grid=document.getElementById('grid');
+const cards=[];
+for(const [cat,keys] of Object.entries(CATEGORIES)){
+  for(const key of keys){
+    if(!APPLIANCES[key]) continue;
+    const cell=document.createElement('div'); cell.className='cell';
+    cell.dataset.search=(cat+' '+APPLIANCES[key].label+' '+key).toLowerCase();
+    const h=document.createElement('h3'); h.textContent=cat+' · '+APPLIANCES[key].label; cell.appendChild(h);
+    const el=document.createElement('mes-appareil-'+key);
+    el.setConfig({entity:'switch.demo',power:'sensor.demo_power',energy:'sensor.demo_energy',
+      cost:'sensor.demo_cost',temperature:'sensor.demo_temp',door:'binary_sensor.demo_door',
+      progress:'sensor.demo_progress',remaining:'sensor.demo_remaining',
+      tempo_today:'sensor.demo_tempo_today',tempo_tomorrow:'sensor.demo_tempo_tomorrow',hc:'binary_sensor.demo_hc'});
+    cell.appendChild(el); grid.appendChild(cell); cards.push(el);
+  }
+}
+document.getElementById('count').textContent=cards.length;
+function apply(){ const h=makeHass(on); cards.forEach(c=>c.hass=h);
+  document.getElementById('btnOn').classList.toggle('on',on);
+  document.getElementById('btnOff').classList.toggle('on',!on); }
+document.getElementById('btnOn').onclick=()=>{on=true;apply();};
+document.getElementById('btnOff').onclick=()=>{on=false;apply();};
+document.getElementById('q').oninput=(e)=>{const q=e.target.value.toLowerCase();
+  document.querySelectorAll('.cell').forEach(c=>c.style.display=c.dataset.search.includes(q)?'':'none');};
+apply();
+</script>
+</body>
+</html>
