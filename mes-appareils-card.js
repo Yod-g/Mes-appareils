@@ -1421,7 +1421,7 @@ svg.fixed .rbs{stroke:var(--bulb)}
 /* Pause quand l'appareil est à l'arrêt (prioritaire sur les raccourcis "animation") */
 .anim{animation-play-state:paused!important}
 .on .anim{animation-play-state:running!important}
-.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:50%;top:48%;transform:translate(-50%,-50%);background:transparent;border:none;box-shadow:none;color:#26302c;width:42%;font:700 15px/1.35 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
+.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:57%;top:43%;transform:translate(-50%,-50%);background:transparent;border:none;box-shadow:none;color:#26302c;width:40%;font:700 13px/1.35 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
 @media (prefers-reduced-motion:reduce){.anim{animation:none!important}}
 
 .photo{position:relative;background:transparent;aspect-ratio:1}
@@ -1450,7 +1450,7 @@ ha-card.on .fx-air i{animation:ma-blow 2.2s linear infinite}
 .fx-sweep i{background:linear-gradient(180deg,transparent,rgba(126,226,255,.75),transparent);width:5px;height:100%;bottom:0;border-radius:0}
 ha-card.on .fx-sweep i{animation:ma-sweep 3.6s ease-in-out infinite}
 @keyframes ma-sweep{0%{transform:translateX(-30px);opacity:0}30%{opacity:.9}100%{transform:translateX(190px);opacity:0}}
-.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:50%;top:48%;transform:translate(-50%,-50%);background:transparent;border:none;box-shadow:none;color:#26302c;width:42%;font:700 15px/1.35 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
+.photo-tempsensor .lcd-badge{right:auto;bottom:auto;left:57%;top:43%;transform:translate(-50%,-50%);background:transparent;border:none;box-shadow:none;color:#26302c;width:40%;font:700 13px/1.35 'Segoe UI',system-ui,sans-serif;letter-spacing:.5px;text-align:center;white-space:pre-line;text-shadow:0 1px 0 rgba(255,255,255,.35);mix-blend-mode:multiply}
 @media (prefers-reduced-motion:reduce){.photo img,.fx-layer i{animation:none!important}}
 `;
 
