@@ -94,7 +94,7 @@ for(const [cat,keys] of Object.entries(CATEGORIES)){
     sel.innerHTML='<option value="on">En marche</option><option value="off">Éteint / terminé</option>';
     sel.onchange=()=>{sim.on=sel.value==='on';apply();};
     rowState.appendChild(sel); ctrl.appendChild(rowState);
-    for(const f of (DEMO_FIELDS[key]||['power'])){
+    for(const f of (DEMO_FIELDS[key]||['power']).filter(f=>f!=='door')){
       const [min,max,def,unit]=RANGES[f];
       const row=document.createElement('div'); row.className='row';
       const lab=document.createElement('label'); lab.textContent=LABELS[f]; row.appendChild(lab);
