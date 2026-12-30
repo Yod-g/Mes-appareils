@@ -78,7 +78,7 @@ const CATEGORIES = {
   "Ouvrants": ["shutter", "garagedoor", "gate", "smartlock"],
   "Multimédia et gaming": ["tv", "console", "djcontroller", "pc", "homelab", "speaker", "projector", "printer", "printer3d"],
   "Sécurité": ["camera", "doorbell", "smokedetector", "leakdetector"],
-  "Extérieur et jardin": ["mower", "poolpump", "pressurewasher", "watering", "aquarium", "trashbin", "mailbox", "pool"],
+  "Extérieur et jardin": ["mower", "poolpump", "pressurewasher", "watering", "aquarium", "trashbin", "trashbinblack", "mailbox", "pool"],
   "Capteurs et divers": ["tempsensor", "weatherstation", "generic"],
 };
 const CATEGORY_OF = Object.fromEntries(Object.entries(CATEGORIES).flatMap(([c,ks])=>ks.map(k=>[k,c])));
@@ -1234,8 +1234,12 @@ const APPLIANCES = {
     svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".25"/><rect x="12" y="38" width="76" height="42" rx="8" fill="#1b9bd8"/><path d="M12 52q10-8 19 0t19 0 19 0 19 0v28H12z" fill="#38c6ff"/><path d="M20 66q8-6 15 0t15 0 15 0 15 0" stroke="#dff6ff" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="led" cx="80" cy="44" r="2.2"/></svg>`,
   },
   trashbin: {
-    label: 'Poubelle / bac de collecte', on: 'À sortir', off: 'Rentrée', threshold: 0, lcd: lcdPower,
+    label: 'Poubelle jaune / tri', on: 'À sortir', off: 'Rentrée', threshold: 0, lcd: lcdPower,
     svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".25"/><path d="M28 30h44l-4 58a6 6 0 0 1-6 5H38a6 6 0 0 1-6-5z" fill="#2b2f36"/><path d="M28 30h44l-1 12H29z" fill="#3a3f47"/><rect x="24" y="20" width="52" height="10" rx="4" fill="#f5c518"/><rect x="42" y="14" width="16" height="7" rx="3" fill="#d9a800"/><path d="M38 48v34M50 48v34M62 48v34" stroke="#454b54" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="90" r="5" fill="#15181d"/><circle cx="66" cy="90" r="5" fill="#15181d"/><circle class="led" cx="72" cy="25" r="2.2"/></svg>`,
+  },
+  trashbinblack: {
+    label: 'Poubelle noire / ordures ménagères', on: 'À sortir', off: 'Rentrée', threshold: 0, lcd: lcdPower,
+    svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".25"/><path d="M28 30h44l-4 58a6 6 0 0 1-6 5H38a6 6 0 0 1-6-5z" fill="#2b2f36"/><path d="M28 30h44l-1 12H29z" fill="#3a3f47"/><rect x="24" y="20" width="52" height="10" rx="4" fill="#2b2f36"/><rect x="42" y="14" width="16" height="7" rx="3" fill="#1c1f24"/><path d="M38 48v34M50 48v34M62 48v34" stroke="#454b54" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="90" r="5" fill="#15181d"/><circle cx="66" cy="90" r="5" fill="#15181d"/><circle class="led" cx="72" cy="25" r="2.2"/></svg>`,
   },
   tempsensor: {
     label: 'Capteur température / humidité', on: 'Mesures en cours', off: 'Au repos', threshold: 0, lcd: lcdTemp,
@@ -1304,6 +1308,7 @@ const ENTITY_LABELS = {
   airpurifier: 'Entité principale',
   spa: 'Entité principale',
   trashbin: 'Jour de collecte (sensor / calendar / input_boolean)',
+    trashbinblack: 'Jour de collecte (sensor / calendar / input_boolean)',
     tempsensor: 'Capteur de température (sensor.…)',
 };
 for (const [k, l] of Object.entries(ENTITY_LABELS)) {
