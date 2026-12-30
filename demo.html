@@ -5,18 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes appareils — page de test</title>
 <style>
-  body{margin:0;background:#111418;color:#e8eaed;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  :root{--bg:#111418;--panel:#171b21;--border:#262c35;--text:#e8eaed;--muted:#9aa3ad;--input:#1c2128}
+  body.light{--bg:#f4f6f8;--panel:#ffffff;--border:#dde3ea;--text:#1b2129;--muted:#5b6673;--input:#eef1f5}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   header{padding:20px 24px 8px}
   h1{margin:0 0 4px;font-size:24px}
-  .sub{color:#9aa3ad;font-size:14px}
+  .sub{color:var(--muted);font-size:14px}
   .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 24px}
-  input[type=search]{background:#1c2128;border:1px solid #333a44;color:#e8eaed;border-radius:10px;padding:10px 14px;font-size:15px;min-width:240px}
-  button{background:#1c2128;border:1px solid #333a44;color:#e8eaed;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
+  input[type=search],select{background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 14px;font-size:15px}
+  input[type=search]{min-width:240px}
+  button{background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
   button.on{background:#1f6feb;border-color:#1f6feb;color:#fff}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:8px 24px 32px}
-  .cell{background:#171b21;border:1px solid #262c35;border-radius:16px;padding:12px}
-  .cell h3{margin:2px 4px 10px;font-size:15px;color:#c7ced8;font-weight:600}
-  ha-card{background:transparent}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;padding:8px 24px 32px}
+  .cell{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:12px}
+  .cell h3{margin:2px 4px 10px;font-size:15px;font-weight:600}
+  .ctrl{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+  .ctrl .t{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+  .row label{width:92px;color:var(--muted);flex:none}
+  .row input[type=range]{flex:1}
+  .row .val{width:74px;text-align:right;font-variant-numeric:tabular-nums}
+  .row select{flex:1;padding:7px 10px}
+  details{margin-top:8px;font-size:13px;color:var(--muted)}
+  pre{background:var(--input);border-radius:10px;padding:10px;overflow:auto;color:var(--text)}
 </style>
 </head>
 <body>
@@ -26,57 +37,109 @@
 </header>
 <div class="bar">
   <input type="search" id="q" placeholder="Rechercher une carte…">
-  <button id="btnOn" class="on">En marche</button>
-  <button id="btnOff">Éteint</button>
+  <button id="btnTheme">Clair</button>
+  <button id="btnAllOn">Tout allumer</button>
+  <button id="btnAllOff">Tout éteindre</button>
 </div>
 <div class="grid" id="grid"></div>
 <script src="mes-appareils-card.js"></script>
 <script>
-// États simulés partagés par toutes les cartes de démo
-function makeHass(on){
-  const st=(state,attrs={})=>({state:String(state),attributes:attrs,entity_id:'',last_changed:new Date().toISOString()});
-  return {
-    states:{
-      'switch.demo':st(on?'on':'off',{friendly_name:'Appareil démo'}),
-      'sensor.demo_power':st(on?1850:0,{unit_of_measurement:'W'}),
-      'sensor.demo_energy':st(1.42,{unit_of_measurement:'kWh'}),
-      'sensor.demo_cost':st(0.31,{unit_of_measurement:'€'}),
-      'sensor.demo_temp':st(48,{unit_of_measurement:'°C'}),
-      'binary_sensor.demo_door':st('off'),
-      'sensor.demo_progress':st(on?65:0,{unit_of_measurement:'%'}),
-      'sensor.demo_remaining':st(on?47:0,{unit_of_measurement:'min'}),
-      'sensor.demo_tempo_today':st('BLEU'), 'sensor.demo_tempo_tomorrow':st('BLANC'),
-      'binary_sensor.demo_hc':st('on'),
-    },
-    callService(){}, formatEntityState:(s)=>s.state,
-  };
-}
-let on=true;
-const grid=document.getElementById('grid');
-const cards=[];
+// Quels réglages simulés proposer par appareil (même logique que l'éditeur)
+const DEMO_FIELDS={
+  trashbin:[],trashbinblack:[],mailbox:[],shutter:['progress'],garagedoor:[],gate:[],smartlock:[],
+  bulb:[],colorbulb:[],camera:[],doorbell:[],smokedetector:[],leakdetector:[],tempsensor:['temperature'],
+  weatherstation:['temperature'],thermostat:['temperature'],watering:['remaining'],
+  fridge:['temperature','door','power'],freezer:['temperature','door','power'],
+  aquarium:['temperature'],pool:['temperature'],spa:['temperature','power'],
+  washer:['power','temperature','door','progress','remaining'],
+  dryer:['power','door','progress','remaining'],dishwasher:['power','door','progress','remaining'],
+  vacuum:['progress','remaining'],mower:['progress','remaining'],
+  printer3d:['temperature','progress','remaining'],printer:['progress'],
+  evcar:['progress','remaining'],solarbattery:['progress','power'],toolcharger:['progress','power'],
+  oven:['power','temperature'],microwave:['power','remaining'],hob:['power'],coffee:['power'],
+  hood:['power'],airfryer:['power','temperature','remaining'],
+  ac:['power','temperature'],heatpump:['power','temperature'],boiler:['power','temperature'],
+  waterheater:['power','temperature'],radiator:['power','temperature'],towelrail:['power','temperature'],
+  pelletstove:['power','temperature'],vmc:['power'],fan:['power'],
+  dehumidifier:['power','temperature'],airpurifier:['power'],watersoftener:['power'],
+  linky:['power'],linkytempo:['power'],solarpanels:['power'],inverter:['power'],
+  evcharger:['power','progress'],smartplug:['power'],
+  tv:['power'],console:['power'],djcontroller:['power'],pc:['power','temperature'],
+  homelab:['power','temperature'],speaker:['power'],projector:['power'],
+  poolpump:['power'],pressurewasher:['power'],generic:['power','temperature','progress'],
+};
+const RANGES={power:[0,3500,1850,'W'],temperature:[0,220,48,'°C'],progress:[0,100,65,'%'],remaining:[0,180,47,'min']};
+const LABELS={power:'Puissance',temperature:'Température',progress:'Progression',remaining:'Restant'};
+const grid=document.getElementById('grid'); const items=[];
 for(const [cat,keys] of Object.entries(CATEGORIES)){
   for(const key of keys){
     if(!APPLIANCES[key]) continue;
+    const sim={on:true,power:1850,temperature:48,progress:65,remaining:47,door:false};
     const cell=document.createElement('div'); cell.className='cell';
     cell.dataset.search=(cat+' '+APPLIANCES[key].label+' '+key).toLowerCase();
-    const h=document.createElement('h3'); h.textContent=cat+' · '+APPLIANCES[key].label; cell.appendChild(h);
+    const h=document.createElement('h3'); h.textContent=APPLIANCES[key].label; cell.appendChild(h);
     const el=document.createElement('mes-appareil-'+key);
     el.setConfig({entity:'switch.demo',power:'sensor.demo_power',energy:'sensor.demo_energy',
       cost:'sensor.demo_cost',temperature:'sensor.demo_temp',door:'binary_sensor.demo_door',
       progress:'sensor.demo_progress',remaining:'sensor.demo_remaining',
       tempo_today:'sensor.demo_tempo_today',tempo_tomorrow:'sensor.demo_tempo_tomorrow',hc:'binary_sensor.demo_hc'});
-    cell.appendChild(el); grid.appendChild(cell); cards.push(el);
+    cell.appendChild(el);
+    // --- commandes simulées ---
+    const ctrl=document.createElement('div'); ctrl.className='ctrl';
+    ctrl.innerHTML='<div class="t">'+APPLIANCES[key].label+' — commandes simulées</div>';
+    const rowState=document.createElement('div'); rowState.className='row';
+    rowState.innerHTML='<label>État</label>';
+    const sel=document.createElement('select');
+    sel.innerHTML='<option value="on">En marche</option><option value="off">Éteint / terminé</option>';
+    sel.onchange=()=>{sim.on=sel.value==='on';apply();};
+    rowState.appendChild(sel); ctrl.appendChild(rowState);
+    for(const f of (DEMO_FIELDS[key]||['power'])){
+      const [min,max,def,unit]=RANGES[f];
+      const row=document.createElement('div'); row.className='row';
+      const lab=document.createElement('label'); lab.textContent=LABELS[f]; row.appendChild(lab);
+      const rng=document.createElement('input'); rng.type='range'; rng.min=min; rng.max=max; rng.value=sim[f];
+      const val=document.createElement('span'); val.className='val'; val.textContent=sim[f]+' '+unit;
+      rng.oninput=()=>{sim[f]=+rng.value;val.textContent=rng.value+' '+unit;apply();};
+      row.appendChild(rng); row.appendChild(val); ctrl.appendChild(row);
+    }
+    if((DEMO_FIELDS[key]||[]).includes('door')){
+      const row=document.createElement('div'); row.className='row';
+      const cb=document.createElement('input'); cb.type='checkbox';
+      cb.onchange=()=>{sim.door=cb.checked;apply();};
+      const lab=document.createElement('label'); lab.style.width='auto'; lab.textContent='Porte ouverte';
+      row.appendChild(cb); row.appendChild(lab); ctrl.appendChild(row);
+    }
+    const det=document.createElement('details');
+    det.innerHTML='<summary>Voir le YAML</summary><pre>type: custom:mes-appareil-'+key+'\nentity: switch.mon_appareil</pre>';
+    ctrl.appendChild(det);
+    cell.appendChild(ctrl); grid.appendChild(cell);
+    const item={el,sim,sel}; items.push(item);
+    function apply(){
+      const st=(state,attrs={})=>({state:String(state),attributes:attrs,last_changed:new Date().toISOString()});
+      el.hass={states:{
+        'switch.demo':st(sim.on?'on':'off',{friendly_name:APPLIANCES[key].label}),
+        'sensor.demo_power':st(sim.on?sim.power:0,{unit_of_measurement:'W'}),
+        'sensor.demo_energy':st(1.42,{unit_of_measurement:'kWh'}),
+        'sensor.demo_cost':st(0.31,{unit_of_measurement:'€'}),
+        'sensor.demo_temp':st(sim.temperature,{unit_of_measurement:'°C'}),
+        'binary_sensor.demo_door':st(sim.door?'on':'off'),
+        'sensor.demo_progress':st(sim.on?sim.progress:100,{unit_of_measurement:'%'}),
+        'sensor.demo_remaining':st(sim.on?sim.remaining:0,{unit_of_measurement:'min'}),
+        'sensor.demo_tempo_today':st('BLEU'),'sensor.demo_tempo_tomorrow':st('BLANC'),
+        'binary_sensor.demo_hc':st('on'),
+      },callService(){},formatEntityState:(s)=>s.state};
+    }
+    item.apply=apply; apply();
   }
 }
-document.getElementById('count').textContent=cards.length;
-function apply(){ const h=makeHass(on); cards.forEach(c=>c.hass=h);
-  document.getElementById('btnOn').classList.toggle('on',on);
-  document.getElementById('btnOff').classList.toggle('on',!on); }
-document.getElementById('btnOn').onclick=()=>{on=true;apply();};
-document.getElementById('btnOff').onclick=()=>{on=false;apply();};
+document.getElementById('count').textContent=items.length;
 document.getElementById('q').oninput=(e)=>{const q=e.target.value.toLowerCase();
   document.querySelectorAll('.cell').forEach(c=>c.style.display=c.dataset.search.includes(q)?'':'none');};
-apply();
+document.getElementById('btnTheme').onclick=(e)=>{document.body.classList.toggle('light');
+  e.target.textContent=document.body.classList.contains('light')?'Sombre':'Clair';};
+const setAll=(on)=>items.forEach(i=>{i.sim.on=on;i.sel.value=on?'on':'off';i.apply();});
+document.getElementById('btnAllOn').onclick=()=>setAll(true);
+document.getElementById('btnAllOff').onclick=()=>setAll(false);
 </script>
 </body>
 </html>
