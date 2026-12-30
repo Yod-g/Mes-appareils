@@ -6,6 +6,15 @@ Aucune dépendance, aucun code repris d'ailleurs : tout est fait ici, pour durer
 
 ![Aperçu des cartes](preview.png)
 
+## 🧪 Page de test en ligne
+
+**[▶ Essayer les 66 cartes dans ton navigateur](https://yod-g.github.io/Mes-appareils/demo.html)**
+
+Toutes les cartes avec des données simulées : recherche, filtres par catégorie,
+thème clair/sombre, curseurs pour régler puissance, température, humidité,
+progression… et le journal des actions de chaque carte. Aucune installation,
+rien n'est envoyé à ton Home Assistant.
+
 
 ## Ce que ça fait
 
